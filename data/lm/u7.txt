@@ -1,0 +1,79 @@
+PREGUNTA: Elementos básicos de un feed que se deben introducir en channel:
+A: Title, link y URL.
+B: Title, link e imagen.
+C: Title, URL y description.
+D: Title, link y description.
+RESPUESTA: D
+EXPLICACION: En RSS 2.0, el elemento <channel> tiene tres elementos obligatorios: <title> (nombre del canal), <link> (URL del sitio web asociado) y <description> (descripción del canal). El resto de elementos del channel (image, ttl, pubDate, language, etc.) son opcionales. No existe "URL" como elemento obligatorio propio; la URL va dentro de <link>.
+
+PREGUNTA: Entre los elementos secundarios de channel, el elemento ttl:
+A: Marca la fecha de publicación.
+B: El tipo de licencia.
+C: Marca el tiempo de actualización en el caché.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: C
+EXPLICACION: TTL (Time To Live) es un elemento opcional de <channel> en RSS 2.0 que indica el número de minutos durante los cuales un agregador puede almacenar en caché el canal antes de volver a consultarlo. Por ejemplo, <ttl>60</ttl> indica que el canal puede cachearse durante 60 minutos. La fecha de publicación se marca con <pubDate> y la licencia con <copyright>.
+
+PREGUNTA: Entre los elementos secundarios de item, el elemento pubDate designa la hora y fecha de publicación en formato:
+A: RFC 733.
+B: RFC 3501.
+C: RFC 5322.
+D: RFC 822.
+RESPUESTA: D
+EXPLICACION: En RSS 2.0, el elemento <pubDate> usa el formato de fecha RFC 822, que es el estándar de formato de fecha para correo electrónico. Ejemplo: "Mon, 01 Jan 2024 12:00:00 +0000". RFC 822 fue el estándar original de email (1982); RFC 5322 es su sucesor moderno (2008), pero RSS 2.0 especifica explícitamente RFC 822. RFC 3501 es el protocolo IMAP4.
+
+PREGUNTA: Freeware es:
+A: Un tipo de licencia para software gratuito, pero con derechos de autor.
+B: Un tipo de licencia para software de código abierto.
+C: Un tipo de licencia para software de pago.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: A
+EXPLICACION: Freeware es software gratuito (sin coste para el usuario) pero con copyright reservado: el autor mantiene todos los derechos, no se puede modificar ni redistribuir el código fuente. Se diferencia del software de código abierto (open source/free software), donde además de gratuito se puede ver y modificar el código. Ejemplos de freeware: Adobe Acrobat Reader, Skype (versión gratuita).
+
+PREGUNTA: Herramientas como FeedForAll:
+A: Es una herramienta que permite la validación de feed.
+B: Es una herramienta que permite la creación de feed.
+C: Es una herramienta que permite la distribución de feed.
+D: Todas las anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: FeedForAll es una herramienta comercial completa para la gestión de feeds RSS que permite crear feeds desde cero, editarlos, validarlos para asegurar su corrección técnica y distribuirlos/publicarlos. Este tipo de herramientas integran todo el ciclo de vida del feed en una sola aplicación, a diferencia de usar un editor de texto más validadores online separados.
+
+PREGUNTA: La sindicalización no permite:
+A: La subscripción.
+B: Evitar el spam.
+C: Acceder a noticias en tiempo real.
+D: Permite todas las anteriores.
+RESPUESTA: D
+EXPLICACION: La sindicalización de contenidos (RSS/Atom) permite las tres cosas mencionadas: el usuario puede suscribirse a fuentes de interés sin compartir su email (evita spam), recibe actualizaciones automáticas sin visitar el sitio (acceso en tiempo real), y gestiona sus suscripciones desde un agregador. La pregunta es una trampa: el enunciado dice "no permite" pero la respuesta correcta es que sí permite todas.
+
+PREGUNTA: Los agregadores pueden ser:
+A: Online.
+B: De escritorio.
+C: De clientes de correo web y navegadores web.
+D: Todas las anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: Los agregadores RSS (también llamados lectores de feeds) existen en múltiples formatos: online/web (Feedly, Inoreader), de escritorio (RSSOwl, QuiteRSS), integrados en clientes de correo (Thunderbird) y en navegadores (Firefox tenía lector RSS integrado). Todos cumplen la misma función: recuperar, almacenar y mostrar los feeds suscritos de forma centralizada.
+
+PREGUNTA: Otro tipo de sindicalización de contenido muy parecido a RSS es:
+A: FeedTe.
+B: REIS.
+C: ATOM.
+D: Todos los anteriores son incorrectos.
+RESPUESTA: C
+EXPLICACION: Atom (Atom Syndication Format) es el principal estándar alternativo a RSS para la sindicalización de contenidos web, publicado como RFC 4287. Ambos son formatos basados en XML para distribuir contenido actualizable. Atom fue diseñado para corregir algunas ambigüedades de RSS 2.0 y está mejor estandarizado (es un RFC oficial), mientras que RSS 2.0 tiene más implantación histórica.
+
+PREGUNTA: RSS hace referencia a:
+A: Really Simple Syndication.
+B: Real Sindication Simple.
+C: Real Sindicate Simplified.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: A
+EXPLICACION: RSS son las siglas de Really Simple Syndication (Sindicalización Realmente Simple). Es un formato XML estándar para distribuir contenido web actualizado frecuentemente (noticias, blogs, podcasts). La versión actual más usada es RSS 2.0 (2002). Las opciones B y C son variaciones incorrectas del nombre: el orden y las palabras exactas son "Really Simple Syndication".
+
+PREGUNTA: URI se puede definir como:
+A: Un identificador que incluye el subtipo URL.
+B: Localizador de datos.
+C: Unidad de Registro de Información.
+D: Validador de datos.
+RESPUESTA: A
+EXPLICACION: URI (Uniform Resource Identifier) es el concepto más amplio: identifica un recurso de forma única. URL (Uniform Resource Locator) es un subtipo de URI que además de identificar indica cómo localizar el recurso (incluye el protocolo y la dirección). URN (Uniform Resource Name) es otro subtipo que identifica por nombre sin indicar localización. Por tanto, toda URL es una URI, pero no toda URI es una URL.

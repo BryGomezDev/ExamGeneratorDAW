@@ -1,0 +1,79 @@
+PREGUNTA: ¿Cuál de los siguientes elementos se considera un nodo en XPath?
+A: Elemento.
+B: Texto.
+C: Atributo.
+D: Todas las anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: XPath define siete tipos de nodos: elemento, atributo, texto, namespace, instrucción de procesamiento, comentario y documento (raíz). Los tres mencionados (elemento, texto y atributo) son todos nodos válidos en el modelo de datos XPath. El árbol XPath representa el documento XML completo como una jerarquía de estos nodos navegables mediante expresiones de ruta.
+
+PREGUNTA: El valor atómico, en este tema, hace referencia a:
+A: Un tipo de base de datos.
+B: Un tipo de nodo.
+C: Un tipo de analizador sintáctico.
+D: Todos los anteriores son incorrectos.
+RESPUESTA: B
+EXPLICACION: En XPath 2.0 y XQuery, los valores atómicos son un tipo de ítem (junto con los nodos). Un valor atómico es un dato sin estructura hija, como una cadena de texto, un número o una fecha — es el resultado de extraer el valor tipado de un nodo mediante funciones como data(). Se diferencia de los nodos en que no tiene identidad de nodo ni puede tener hijos.
+
+PREGUNTA: En una dirección [last()-1] permite la selección de:
+A: El último elemento.
+B: El penúltimo elemento.
+C: Todos los elementos menos el último.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: B
+EXPLICACION: La función last() en XPath devuelve el índice del último nodo del conjunto de contexto. Por tanto, [last()] selecciona el último elemento, [last()-1] selecciona el penúltimo, y [last()-2] el antepenúltimo. Para seleccionar todos menos el último se usaría una expresión de posición diferente, como [position() < last()].
+
+PREGUNTA: En XPath "|" permite:
+A: Computar dos nodos simultáneos.
+B: Dividir los valores de dos nodos.
+C: Marcar una disyunción entre uno o más nodos entre los que elegir.
+D: Ninguna de las anteriores es correcta, ese símbolo no se emplea.
+RESPUESTA: A
+EXPLICACION: El operador | en XPath es el operador de unión de conjuntos de nodos: combina los resultados de dos expresiones de ruta en un único conjunto de nodos sin duplicados. Por ejemplo, //libro | //revista selecciona todos los nodos libro y todos los nodos revista. La opción A ("computar dos nodos simultáneos") describe correctamente esta unión, aunque la opción C también lo aproxima como disyunción.
+
+PREGUNTA: En el lenguaje XPath, la expresión de ruta "/" se utiliza para seleccionar:
+A: El nodo con un nombre específico
+B: El nodo raíz
+C: Selecciona el nodo actual
+D: Todas las anteriores son incorrectas.
+RESPUESTA: B
+EXPLICACION: En XPath, "/" sola selecciona el nodo raíz del documento (el nodo documento, que contiene al elemento raíz). Como prefijo de ruta, "/" indica que la búsqueda parte desde la raíz (ruta absoluta). El nodo actual se selecciona con ".", un nombre específico de elemento con su nombre directamente, y "//" busca en cualquier descendiente.
+
+PREGUNTA: Las bases de datos XML enabled son:
+A: Bases de datos no nativas.
+B: Bases de datos relacionales.
+C: Bases de datos que trabajan con XML.
+D: Todas las anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: Las bases de datos XML-enabled (habilitadas para XML) son bases de datos relacionales tradicionales que han añadido soporte para almacenar y consultar datos XML sin ser nativamente XML. Son por definición no nativas (usan XML como tipo de dato adicional) y relacionales en su núcleo. Se distinguen de las bases de datos XML nativas (como BaseX o eXist), que almacenan XML como modelo de datos principal.
+
+PREGUNTA: Namespace es:
+A: Un tipo de lenguaje de consulta.
+B: Un elemento de XQuery.
+C: Un nodo de XPath.
+D: Ninguna de las anteriores.
+RESPUESTA: C
+EXPLICACION: En XPath, namespace (espacio de nombres) es uno de los siete tipos de nodos del modelo de datos. Cada elemento puede tener nodos namespace asociados que definen los prefijos de namespace en su ámbito. No es un lenguaje de consulta ni un elemento de XQuery como construcción propia, sino una parte del modelo de nodos que XPath y XQuery comparten.
+
+PREGUNTA: No es una base de datos nativa XML:
+A: BaseX.
+B: BaseN.
+C: Sedna.
+D: eXist.
+RESPUESTA: B
+EXPLICACION: Las bases de datos XML nativas más conocidas son BaseX, Sedna, eXist y Oracle Berkeley DB XML. "BaseN" no existe como base de datos: es una distorsión del nombre BaseX. BaseX (open source, Java), Sedna (open source, C++) y eXist-db (open source) son todas bases de datos XML nativas reales con soporte XQuery y XPath completo.
+
+PREGUNTA: Oracle Berkeley DB XML posee una licencia:
+A: De código abierto.
+B: BSD.
+C: LGPL.
+D: Apache.
+RESPUESTA: A
+EXPLICACION: Oracle Berkeley DB XML es una base de datos XML nativa embebida que se distribuye bajo una licencia de código abierto (Affero General Public License / AGPL para uso open source, con licencia comercial para uso propietario). No usa licencia BSD, LGPL ni Apache. Es importante distinguirla de otras bases de datos XML nativas que usan licencias distintas (eXist usa LGPL, BaseX usa BSD).
+
+PREGUNTA: ¿Qué es XQuery?
+A: Lenguaje de consultas especializado en datos XML.
+B: Lenguaje de procesamiento de documentos XML.
+C: Lenguaje de verificación empleado por DTD.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: A
+EXPLICACION: XQuery es el lenguaje estándar del W3C para consultar y transformar datos XML, análogo a SQL para bases de datos relacionales. Usa expresiones FLWOR (For, Let, Where, Order by, Return) como construcción principal. Se diferencia de XSLT (que transforma documentos XML en otros formatos) y de DTD/XSD (que verifican la estructura del documento, no consultan datos).

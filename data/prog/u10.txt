@@ -1,0 +1,79 @@
+PREGUNTA: ¿Qué es una excepción?
+A: Un error producido en tiempo de ejecución y que altera el flujo normal del programa.
+B: Un evento producido en tiempo de compilación y que altera el flujo normal del programa.
+C: Un código excepcional que se usa cuando se produce un evento.
+D: Un código excepcional que se usa en casos especiales.
+RESPUESTA: A
+EXPLICACION: Una excepción es un evento anormal que ocurre en tiempo de ejecución (runtime) y que interrumpe el flujo normal del programa. Se diferencia de un error de compilación, que el compilador detecta antes de ejecutar. Cuando se produce una excepción, Java crea un objeto que representa ese error y lo lanza al sistema, que busca un manejador (catch) para tratarlo.
+
+PREGUNTA: ¿Cómo podemos capturar una excepción?
+A: Incluir el código que puede provocar una excepción dentro del bloque try.
+B: Incluir el código que puede provocar una excepción dentro del bloque catch.
+C: Incluir el código que puede provocar una excepción dentro del bloque finally.
+D: Incluir el código que puede provocar una excepción dentro de un método exclusivo.
+RESPUESTA: A
+EXPLICACION: El bloque try contiene el código que puede lanzar una excepción — es donde se "intenta" ejecutar el código potencialmente problemático. El bloque catch (que va a continuación) es donde se trata la excepción si ocurre. El bloque finally se ejecuta siempre, independientemente de si hubo excepción o no. Nunca se pone el código problemático dentro del catch ni del finally.
+
+PREGUNTA: ¿Cómo podemos tratar una excepción?
+A: Incluir el código correctivo dentro del bloque try.
+B: Incluir el código correctivo dentro del bloque catch.
+C: Incluir el código correctivo dentro del constructor.
+D: Incluir el código correctivo dentro de un método exclusivo.
+RESPUESTA: B
+EXPLICACION: El bloque catch es donde se escribe el código que trata o corrige el error cuando se produce una excepción. Recibe el objeto excepción como parámetro (ej: catch(Exception e)) y permite ejecutar lógica alternativa, mostrar mensajes de error, registrar el problema en un log, o recuperar el estado del programa. Un try puede tener varios catch para distintos tipos de excepción.
+
+PREGUNTA: Haciendo uso de throw podemos:
+A: Invocar nuevas excepciones.
+B: Capturar una excepción.
+C: Propagar excepciones en un método.
+D: Ninguna de las anteriores.
+RESPUESTA: A
+EXPLICACION: La sentencia throw (sin "s") se usa para lanzar (invocar) una excepción manualmente desde el código: throw new IllegalArgumentException("valor no válido"). Permite crear y lanzar tanto excepciones existentes de Java como excepciones propias personalizadas. No captura excepciones (eso es catch) ni propaga en la firma del método (eso es throws con "s").
+
+PREGUNTA: Indica qué recomendación NO es correcta.
+A: No abusar de excepciones.
+B: Hacer uso de excepciones genéricas.
+C: No crear nuevas excepciones y reutilizar las existentes.
+D: No hacer tratamiento de excepciones graves.
+RESPUESTA: B
+EXPLICACION: Usar excepciones genéricas (como capturar solo Exception en lugar de tipos específicos) es una mala práctica: oculta el tipo real de error, dificulta el diagnóstico y puede capturar excepciones que no debería. Las buenas prácticas son: capturar el tipo más específico posible, no abusar de excepciones para control de flujo normal, reutilizar las excepciones estándar de Java cuando sea posible, y siempre tratar las excepciones graves.
+
+PREGUNTA: La pila de llamadas se puede definir como:
+A: Una lista de métodos que podemos usar.
+B: Un contenedor de métodos que ya no se están usando.
+C: Una estructura que guarda el flujo de llamadas que se está ejecutando.
+D: Ninguna de las anteriores.
+RESPUESTA: C
+EXPLICACION: La pila de llamadas (call stack) es una estructura LIFO que registra el flujo de ejecución activo: qué métodos se han llamado y en qué orden, de forma que cuando uno termina, el control vuelve al método que lo llamó. Cuando se produce una excepción, Java muestra el stack trace (traza de la pila) indicando exactamente en qué método y línea ocurrió el error y toda la cadena de llamadas que llevó hasta ahí.
+
+PREGUNTA: ¿Qué hace finally en un bloque try/catch?
+A: Ejecuta el código de su interior cuando se produce una excepción.
+B: Ejecuta el código de su interior siempre.
+C: Ejecuta el código de su interior cuando no se produce una excepción.
+D: Finaliza el programa.
+RESPUESTA: B
+EXPLICACION: El bloque finally se ejecuta SIEMPRE al terminar el try/catch, tanto si se produjo una excepción como si no. Se usa para liberar recursos que deben cerrarse en cualquier caso: conexiones a bases de datos, ficheros abiertos, streams de red. Desde Java 7, el try-with-resources (try con paréntesis) automatiza este cierre, pero finally sigue siendo útil en muchos escenarios.
+
+PREGUNTA: ¿Qué permite hacer la palabra reservada throws?
+A: Invocar nuevas excepciones.
+B: Propagar excepciones en un método.
+C: Capturar una excepción.
+D: Ninguna de las anteriores.
+RESPUESTA: B
+EXPLICACION: throws (con "s") se declara en la firma de un método para indicar que ese método puede lanzar una excepción y que no la trata internamente: public void leerFichero() throws IOException. Esto obliga al método que lo llame a gestionar esa excepción (con try/catch) o a propagarla a su vez con otro throws. Se diferencia de throw (sin "s"), que lanza la excepción en ese momento.
+
+PREGUNTA: Todas las excepciones deben heredar de:
+A: La clase que contiene el método main o cualquier subclase.
+B: La clase Throwable o cualquier subclase.
+C: La clase System o cualquier subclase.
+D: Ninguna de las anteriores.
+RESPUESTA: B
+EXPLICACION: En Java, toda excepción debe heredar de la clase Throwable (java.lang.Throwable). De Throwable heredan dos ramas: Error (para errores graves del sistema, como OutOfMemoryError, que no se deben capturar) y Exception (para excepciones tratables). Las excepciones personalizadas deben extender Exception o RuntimeException. No hay relación con la clase main ni con System.
+
+PREGUNTA: Un tipo de excepción Checked:
+A: Es una excepción de carácter grave que no es recomendable tratar.
+B: Es una excepción de carácter grave que hay que tratar.
+C: Es una excepción de carácter leve que es obligatorio tratar.
+D: Es una excepción de carácter leve que no es recomendable tratar.
+RESPUESTA: C
+EXPLICACION: Las excepciones Checked (verificadas) son de carácter leve y el compilador obliga a tratarlas (con try/catch o declarando throws en el método): IOException, SQLException, FileNotFoundException. Se contraponen a las Unchecked (RuntimeException y subclases), como NullPointerException o ArrayIndexOutOfBoundsException, que son errores de programación más graves donde el compilador no obliga a capturarlas.

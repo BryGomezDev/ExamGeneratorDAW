@@ -1,0 +1,79 @@
+PREGUNTA: Dentro de los ERP podemos encontrar el módulo TPV, el cual permite:
+A: La exposición masiva al público.
+B: Controlar de manera eficaz la logística.
+C: Mantener el inventario actualizado.
+D: Mantener un registro de los recursos humanos.
+RESPUESTA: C
+EXPLICACION: El módulo TPV (Terminal Punto de Venta) de un ERP gestiona las ventas en tiempo real y, como efecto directo, mantiene el inventario actualizado automáticamente con cada transacción. No gestiona logística (eso es el módulo SCM), ni recursos humanos (módulo RRHH), ni publicidad. Su función principal es registrar ventas, cobros y actualizar el stock de forma integrada con el resto del sistema.
+
+PREGUNTA: El último paso de la minería de datos es:
+A: La obtención de los patrones deseados.
+B: La verificación los patrones obtenidos.
+C: Llevar a la puesta en práctica dicho patrón verificado.
+D: Comprobar los resultados de dicho patrón una vez puesto en práctica.
+RESPUESTA: B
+EXPLICACION: El proceso de minería de datos sigue estas fases: selección y preprocesamiento de datos → aplicación de algoritmos → obtención de patrones → verificación de los patrones obtenidos. La verificación es el último paso del proceso de minería propiamente dicho: se comprueba que los patrones son válidos, útiles y no son artefactos del ruido. La puesta en práctica y la comprobación de resultados pertenecen a la fase posterior de explotación del conocimiento.
+
+PREGUNTA: El intercambio y almacenamiento de datos por parte de los ERP se suele hacer en:
+A: Ficheros CSV.
+B: Ficheros XML.
+C: Documentos ofimáticos.
+D: Todas los anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: Los ERP modernos soportan múltiples formatos para el intercambio y almacenamiento de datos: CSV para datos tabulares simples (exportaciones de listados), XML para estructuras complejas e integración entre sistemas (EDI, servicios web), y documentos ofimáticos (Excel, Word, PDF) para informes y comunicaciones. La interoperabilidad entre formatos es una característica clave de los ERP actuales.
+
+PREGUNTA: El sistema de gestión CRM hace referencia a:
+A: Client Relation Management.
+B: Client Relationship Management.
+C: Customer Relationship Management.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: C
+EXPLICACION: CRM son las siglas de Customer Relationship Management (Gestión de las Relaciones con el Cliente). La palabra correcta es "Customer" (cliente en inglés) y "Relationship" (relación, con "ship" al final). Las opciones A y B son incorrectas: "Client" en lugar de "Customer" y en la opción A falta "ship" en "Relation". Ejemplos de CRM: Salesforce, SugarCRM, SalesBoom, HubSpot.
+
+PREGUNTA: La minería de datos, o data mining, permite:
+A: Hacer acopio de toda la información posible para encontrar patrones con dicha información.
+B: Encontrar datos específicos dentro de grandes bases de datos.
+C: Recopilar información, reducida, pero relevante.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: A
+EXPLICACION: La minería de datos (data mining) consiste en analizar grandes volúmenes de datos para descubrir patrones, correlaciones, anomalías y tendencias ocultas que no son evidentes a simple vista. No se trata de buscar un dato concreto (eso es una consulta SQL) ni de recopilar información reducida, sino de procesar masivamente datos existentes para extraer conocimiento nuevo y útil para la toma de decisiones.
+
+PREGUNTA: La seguridad de los ERP:
+A: No es muy alta, por lo que se deben implementar medidas por parte de la empresa.
+B: No es muy alta, pero un mínimo cuidado por parte de la empresa es suficiente.
+C: Es muy alta, por lo que no requiere de otras medidas por parte de la empresa.
+D: Es muy alta, pero, además, se recomienda que la empresa tome sus propias medidas de seguridad adicionales.
+RESPUESTA: D
+EXPLICACION: Los ERP modernos incorporan mecanismos de seguridad avanzados (cifrado, control de acceso por roles, auditorías, copias de seguridad automáticas), pero aun así se recomienda que la empresa implemente medidas adicionales propias: políticas de contraseñas, control de acceso físico, segmentación de red, formación a usuarios y planes de contingencia. La seguridad del ERP es alta, pero no exime a la empresa de su responsabilidad en la seguridad global del sistema.
+
+PREGUNTA: Los sistemas de gestión empresarial requieren de múltiples herramientas, por lo que:
+A: Se recomienda emplear múltiples herramientas específicas individuales.
+B: Se recomienda realizarlo todo en una única herramienta, aunque no sea lo ideal.
+C: Se recomienda emplear un único sistema con diversas herramientas incorporadas, para evitar problemas de incompatibilidad.
+D: Los sistemas de gestión empresarial deben hacer uso de una única herramienta.
+RESPUESTA: C
+EXPLICACION: La recomendación en gestión empresarial es usar un ERP (Enterprise Resource Planning) integrado que reúna en una sola plataforma los módulos de RRHH, contabilidad, logística, ventas, etc. Esto evita los problemas de incompatibilidad, duplicidad de datos y errores de integración que surgen al usar múltiples herramientas independientes no conectadas entre sí. La integración en un solo sistema es la esencia del concepto ERP.
+
+PREGUNTA: Los tres pilares de los CRM son:
+A: Marketing, venta y servicio postventa.
+B: Marketing, compra y servicio postventa.
+C: Marketing, venta y análisis.
+D: Marketing, compra y análisis.
+RESPUESTA: A
+EXPLICACION: Los tres pilares o áreas funcionales de un CRM son: Marketing (captación y gestión de campañas y leads), Ventas (gestión del proceso comercial, oportunidades y pipeline) y Servicio postventa (atención al cliente, soporte, fidelización). La "compra" es una función del lado del cliente, no del CRM, y el "análisis" es una capacidad transversal (Business Intelligence), no un pilar CRM en sí mismo.
+
+PREGUNTA: No es un CRM:
+A: Slack.
+B: Salesforce.
+C: SalesBoom.
+D: SugarCRM.
+RESPUESTA: A
+EXPLICACION: Slack es una herramienta de comunicación y colaboración en equipo (mensajería corporativa), no un CRM. Los CRM son plataformas específicas para gestionar la relación con clientes: Salesforce (el CRM líder del mercado), SugarCRM (open source) y SalesBoom son todos CRM reconocidos. Slack puede integrarse con un CRM, pero no es un CRM en sí mismo.
+
+PREGUNTA: OLAP es el acrónimo de:
+A: Online analytical process.
+B: Online analysis processing.
+C: Offline analytical processing.
+D: Ninguna de las anteriores.
+RESPUESTA: D
+EXPLICACION: OLAP son las siglas de Online Analytical Processing (Procesamiento Analítico en Línea). Ninguna de las tres opciones anteriores es correcta: la A dice "process" en lugar de "processing", la B dice "analysis" en lugar de "analytical", y la C dice "offline" en lugar de "online". OLAP es una tecnología de bases de datos multidimensionales que permite análisis complejos de datos en tiempo real, usada en Business Intelligence y cubos de datos.
