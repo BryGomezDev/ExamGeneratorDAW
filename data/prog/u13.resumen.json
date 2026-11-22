@@ -1,0 +1,601 @@
+{
+  "subject": "prog",
+  "unit": 13,
+  "title": "Mantenimiento de la persistencia de los datos",
+  "intro": "Con el uso de sistema de ficheros nos permite gestionar una cantidad limitada de datos, cuando disponemos de una gran cantidad de datos los sistemas de ficheros no son suficientes y necesitamos una herramienta más potente, las bases de datos.\n\nLas bases de datos permiten gestionar gran cantidad de datos ofreciendo mejores resultados y facilidad para su manejo. A su vez una base de datos se puede orientar a objetos como representación al sistema de clases en Java.",
+  "objectives": [
+    "Conoceremos las bases de datos orientadas a objetos.",
+    "Aprenderemos cómo conectarse a una base de datos.",
+    "Manejar el lenguaje JPQL.",
+    "Conocer cómo realizar consultas, inserciones, borrado, etc."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "13.1. Base de datos orientada a objetos",
+      "short": "13.1. BDOO",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Una base de datos es un sistema organizado de datos que permite almacenar o consultar información en cualquier instante independientemente del volumen de datos. Las bases de datos más usadas son las bases de datos relacionales que se ven en la asignatura de base de datos. Ahora se verá otro tipo de base de datos orientada a objetos (BDOO o OODB).\n\nLas bases de datos orientadas a objetos se diferencian de las demás por ser NoSQL, aplicar el paradigma orientado a objeto y representar la información en forma de objetos."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "13.2. Características de las bases de datos orientadas a objetos",
+      "short": "13.2. Características",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A continuación, se describen las principales características de las bases de datos orientadas a objetos:"
+        },
+        {
+          "type": "text",
+          "content": "• El acceso es más rápido, ya que es posible recuperar datos directamente sin realizar una búsqueda.\n• Se usan los mismos tipos de datos que el lenguaje de programación.\n• Se incluye algún tipo de lenguaje para realizar consultas.\n• Trabajan conjuntamente con los lenguajes de programación orientados a objetos.\n• No necesitan definir tablas o convertir objetos en registros usando SQL.\n• Son transparentes a su representación y permiten trabajar directamente."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "13.3. Instalación del gestor de bases de datos",
+      "short": "13.3. Instalación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Existen diferentes gestores de bases de datos orientadas a objetos: Object Database ++, ObjectStore, GemStone/S, DB4O, Wakanda, ObjectDB. En este capítulo trabajaremos con ObjectDB.\n\nObjectDB está diseñado para trabajar con Java. Tiene una parte de licencia gratuita y limitada para hacer uso de toda su funcionalidad. Para pequeñas aplicaciones y aprender a hacer uso de bases de datos orientadas a objetos es idóneo.\n\nPara saber más de ObjectDB: https://www.objectdb.com/\n\nPara el inicio de la instalación, nos dirigiremos a la página web de ObjectDB y nos descargaremos la última versión comprimida en un zip. La descomprimimos en una ubicación disponible."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 1. Estructura de ficheros de instalación con ObjectDB: la carpeta C:\\Software\\objectdb-2.8.7 contiene bin, db, doc, src, tutorials, license.html, objectdb.conf y readme.html."
+        },
+        {
+          "type": "table",
+          "headers": ["Fichero / directorio", "Contenido"],
+          "rows": [
+            ["objectdb.conf", "Fichero de configuración de ObjectDB."],
+            ["Carpeta bin", "Programas esenciales para la funcionalidad del servidor, librerías, etc."],
+            ["Carpeta db", "Contenedor de bases de datos; por defecto ya contiene algunas bases de datos, point.odb y world.odb."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "13.4. Creación de bases de datos",
+      "short": "13.4. Creación de BD",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Primero se tendrá que crear un proyecto Java donde se usará la base de datos. En el proyecto se añadirá la librería objectdb.jar que se encuentra en la carpeta bin del directorio de instalación de ObjectDB. La librería dotará a nuestro proyecto de toda la funcionalidad de ObjectDB."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 2. Ejemplo de proyecto con la librería objectdb.jar: en Java Build Path → Libraries → Classpath aparece objectdb.jar - C:\\Software\\objectdb-2.8.7\\bin, y en el proyecto «Ejemplo» queda en Referenced Libraries."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "13.4.1. Establecimiento de la conexión",
+      "short": "13.4.1. Conexión",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para establecer la conexión primero hay que abrir la comunicación; para ello necesitaremos crear dos objetos, el representante de la base de datos y el gestor de entidades."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "year": "1",
+              "label": "EntityManagerFactory",
+              "detail": "El representante de la base de datos (EntityManagerFactory) abrirá la base de datos que se le especifique por parámetro. Se puede especificar: usando una ruta absoluta donde se encuentra la base de datos; haciendo uso de la variable $objectdb (la variable toma de referencia el path donde se ubica la librería objectdb.jar); o indicando la URL del servidor (\"objectdb://localhost/XXX.odb;user=usuario;password=contraseña\")."
+            },
+            {
+              "year": "2",
+              "label": "EntityManager",
+              "detail": "A partir del EntityManagerFactory se creará el gestor de entidades (EntityManager) y podrá realizar cualquier acción de creación, lectura, actualización y borrado sobre la base de datos."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Imagen 3. Código para abrir y cerrar una conexión con la base de datos."
+        },
+        {
+          "type": "code",
+          "content": "String rutaBBDD = \"$objectdb/db/contactos.odb\";\n\n// Abrir conexión\nEntityManagerFactory emf = Persistence.createEntityManagerFactory(rutaBBDD);\nEntityManager em = emf.createEntityManager();\n\n\n// Cerrar conexión\nem.close();\nemf.close();"
+        },
+        {
+          "type": "text",
+          "content": "Para finalizar se tendrá que cerrar la conexión; para ello primero cerraremos el EntityManager y después el EntityManagerFactory.\n\nSi se indica una base de datos nueva, la primera vez que se ejecute la conexión creará la base de datos en la carpeta db de la instalación de ObjectDB.\n\nImagen 4. Crear nueva base de datos: en C:\\Software\\objectdb-2.8.7\\db aparece contactos.odb junto a point.odb y world.odb."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "13.5. El lenguaje de definición de objetos",
+      "short": "13.5. Lenguaje JPA",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El lenguaje para definir objetos será JPA (Java Persistence API). JPA es una herramienta de persistencia que marca el estándar para manejar datos relacionales a objetos desde Java."
+        },
+        {
+          "type": "table",
+          "headers": ["Etiqueta", "Descripción"],
+          "rows": [
+            ["@Temporal", "Define un campo tipo fecha"],
+            ["@Enumerated(EnumType.ORDINAL)", "Especifica un campo enumerado de tipo numérico"],
+            ["@Enumerated(EnumType.STRING)", "Especifica un campo enumerado de tipo cadena de caracteres"],
+            ["@Entity", "Definir una clase como persistente"],
+            ["@Entity(name=\"Nombre\")", "Definir una clase indicando el nombre"],
+            ["@Embedded", "Define que es un campo con una clase incrustada"],
+            ["@Embeddable", "Define una clase que se incrustará dentro de otra"],
+            ["@Transient", "El campo no se guardará en la base de datos"],
+            ["@Id", "Define un campo como clave primaria"],
+            ["@EmbeddedId", "Define un campo con clave compuesta por otra clase"],
+            ["@GeneratedValue", "Especifica que se generará automáticamente la clave primaria"],
+            ["@GeneratedValue(strategy=GenerationType.AUTO)", "El proveedor de persistencia escoge la forma de generar la clave primaria. Por defecto es como @GeneratedValue"],
+            ["@GeneratedValue(strategy=GenerationType.IDENTITY)", "Usa una columna interna de la base de datos con las mismas características para la clave primaria"],
+            ["@GeneratedValue(strategy=GenerationType.SEQUENCE, generator=\"seq\")", "Usa una secuencia propia para generar la clave primaria"],
+            ["@SequenceGenerator(name=\"seq\", initialValue=1, allocationSize=100)", "Define la secuencia que se usa para GenerationType.SEQUENCE"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "13.5.1. Tipos de datos",
+      "short": "13.5.1. Tipos de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los tipos de datos que se pueden definir en la base de datos son todos los tipos de datos que contempla el lenguaje de programación y que pueden aplicar la persistencia o serialización. Los tipos persistentes en JPA son:"
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo", "Descripción"],
+          "rows": [
+            ["Tipos primitivos", "int, float, byte, char, etc."],
+            ["Tipos estructurados", "array y String. En array se debe cumplir que sus elementos pueden ser nulos o instancias de tipo persistente."],
+            ["Tipos envoltorio", "Integer, Float, Double, etc."],
+            ["Tipos Math", "BigDecimal, BigInteger."],
+            ["Tipos fecha y hora", "Date, Time, Timestamp y Calendar. Se usarán los tipos del paquete java.sql; si se usan los tipos de java.util habrá que añadir la etiqueta @Temporal."],
+            ["Tipos enumerados", "Se usará la etiqueta @Enumerated especificando si su representación interna será ordinal o por su nombre: @Enumerated(EnumType.ORDINAL) o @Enumerated(EnumType.STRING)."],
+            ["Tipos que implementan Serializable", "—"],
+            ["Cualquier colección o mapa", "Siempre que sus valores puedan ser nulos o instancias de tipo persistente."],
+            ["Cualquier clase definida por el usuario", "Haciendo uso de la etiqueta @Entity."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "13.5.2. Clases",
+      "short": "13.5.2. Clases",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las clases pueden ser almacenadas en una base de datos orientada a objetos siempre y cuando cumplan las siguientes condiciones:\n• Tener un constructor sin argumentos.\n• Los campos tienen que ser privados.\n• Tener los métodos get y set por cada campo.\n• La clase y todos sus campos tienen que ser serializables.\n\nLa información que se guarda en la base de datos no es la estructura ni los métodos de la clase, sino los valores que contienen los campos.\n\nPara que la clase sea almacenada se tendrá que indicar la etiqueta @Entity o @Entity(name=\"Nombre\") antes de la definición de la clase."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 5. Ejemplo de clase usada como entidad de base de datos."
+        },
+        {
+          "type": "code",
+          "content": "@Entity\npublic class Contacto implements Serializable {\n\n    private static final long serialVersionUID = -1226598445347957691L;"
+        },
+        {
+          "type": "text",
+          "content": "Si tenemos una clase que no queremos que se guarde directamente en la base de datos, sino que se incruste dentro de otra clase como campo, usaremos @Embeddable y @Embedded."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 6. Ejemplo de clase incrustada como campo"
+        },
+        {
+          "type": "code",
+          "content": "@Embeddable\npublic class Direccion implements Serializable {\n\n    private static final long serialVersionUID = -8894324235474321173L;\n\n    private String direccion;\n    private String codigoPostal;\n    private String poblacion;\n\n@Entity\npublic class Contacto implements Serializable {\n\n    private static final long serialVersionUID = -1226598445347957691L;\n\n    private String nombre;\n\n    @Embedded\n    private Direccion direccion;"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "13.5.3. Campos",
+      "short": "13.5.3. Campos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Todos los campos de una clase se guardarán en la base de datos sin añadirles ninguna etiqueta, siempre y cuando sean del tipo descrito en el listado del punto 13.5.1. A excepción de aquellos campos que se declaren como final, static o transient, o si llevan la etiqueta @Transient, que no se guardarán en la base de datos."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 7. Ejemplo de campos"
+        },
+        {
+          "type": "code",
+          "content": "@Entity\npublic class Campos implements Serializable {\n\n    // Campos que se guardaran en base de datos\n    private int campoEntero;\n    private String campoCadena;\n    private java.sql.Date campoFechaSQL;\n    @Temporal(TemporalType.TIME)\n    private java.util.Date campoDateUtil;\n    @Enumerated(EnumType.STRING)\n    private TipoEnumerado campoEnumerado;\n\n    // Campos que no se guardaran en base de datos\n    @Transient\n    private String campoNoPersistente;\n    private final int campoNoPersistente1 = 0;\n    private static int campoNoPErsistente2;\n\n}\n\nenum TipoEnumerado {\n    VALOR1, VALOR2, VALOR3\n}"
+        },
+        {
+          "type": "text",
+          "content": "Clave primaria\n\nEn cada clase se tiene que definir un campo como identificador único o clave primaria para poder referenciar a un objeto inequívocamente. La clave primaria se define añadiendo la etiqueta @Id en el campo concreto.\n\nUna de las características de la clave primaria es que hay que definir cómo se establecen sus valores; a continuación, se detallan varias formas:"
+        },
+        {
+          "type": "table",
+          "headers": ["Forma", "Descripción"],
+          "rows": [
+            ["De forma manual", "Antes de almacenar en la base de datos, tendremos que añadir manualmente el valor de la clave primaria."],
+            ["@GeneratedValue", "Genera un valor numérico automático para cada base de datos. El valor es único y no se reutiliza."],
+            ["@GeneratedValue(strategy=GenerationType.AUTO)", "Igual que la anterior."],
+            ["@GeneratedValue(strategy=GenerationType.IDENTITY)", "Un generador de números único para cada jerarquía de tipos."],
+            ["@GeneratedValue(strategy=GenerationType.SEQUENCE, generator=\"seq\")", "Genera una secuencia definida previamente usando la etiqueta @SequenceGenerator(name=\"seq\", initialValue=1, allocationSize=100)."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ En el PDF las dos últimas etiquetas aparecen como «@Generated Value», con un espacio: así no compilan. La etiqueta es @GeneratedValue."
+        },
+        {
+          "type": "text",
+          "content": "⚠ IDENTITY aparece descrito de dos formas: el tema dice «un generador de números único para cada jerarquía de tipos» y la diapositiva 11 dice «usa una columna interna de la base de datos». No se contradicen: en JPA, IDENTITY usa una columna identity de la base de datos, y en ObjectDB (el gestor de esta unidad) se implementa como un generador aparte para cada jerarquía de tipos (documentación de ObjectDB, «JPA Generated Values»)."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 8. Ejemplo de declarar y generar una clave primaria"
+        },
+        {
+          "type": "code",
+          "content": "@Entity\npublic class Contacto implements Serializable {\n\n    private static final long serialVersionUID = -1226598445347957691L;\n\n    @Id\n    @GeneratedValue\n    private long id;\n\n    private String nombre;"
+        },
+        {
+          "type": "text",
+          "content": "Para claves primarias compuestas se tendrá que usar una clase intermedia con los campos que forman la clave primaria y añadir la etiqueta @Embeddable. Luego se declara en la clase principal, como campo, la clase con las claves primarias con la etiqueta @EmbeddedId."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 9. Ejemplo de clave primaria compuesta"
+        },
+        {
+          "type": "code",
+          "content": "@Embeddable\npublic class PK implements Serializable {\n\n    private int clave1;\n    private String clave2;\n\n}\n\n@Entity\npublic class Carrito implements Serializable {\n\n    @EmbeddedId\n    private PK identificador;\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Métodos y propiedades\n\nUna clase que se defina como entidad debe seguir las convenciones de los componentes JavaBeans.\n\nPara los métodos, JavaBeans define que cualquier campo de una clase debe ser privado y deben tener sus métodos get y set para poder consultar y establecer sus valores. La forma de definir los métodos get y set es usar el mismo nombre del campo con la primera letra mayúscula y por delante añadir get o set.\n\nSi un campo no tiene bien definidos sus métodos get y set es posible que dé errores al guardar los valores del campo en la base de datos."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "13.5.4. Constructores",
+      "short": "13.5.4. Constructores",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cada clase que se indique como entidad a ser almacenada en una base de datos es necesario que tenga un constructor vacío y sin argumentos, con visibilidad public o protected y no debe sobreescribirse. Además, se podrán añadir tantos constructores parametrizados como sea necesario."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "13.5.5. Herencia",
+      "short": "13.5.5. Herencia",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La herencia también se aplica a entidades. Como se indicó en apartados anteriores, para que una clase sea persistente todos sus elementos deben ser persistentes; eso aplica a la relación de herencia. No hay etiquetas para definir la herencia, se usa @Entity o @Embeddable para cada clase.\n\nCuando se guarde la entidad en la base de datos, los campos de la clase y sus ancestros se guardarán para mantener la relación de herencia."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "13.6. Mecanismos de consulta",
+      "short": "13.6. Mecanismos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para realizar consultas a una base de datos JPA dispone de dos mecanismos: Java Persistence Query Language (JPQL) y API Criteria."
+        },
+        {
+          "type": "table",
+          "headers": ["Mecanismo", "Descripción"],
+          "rows": [
+            ["JPQL", "Es un lenguaje parecido a SQL aportando facilidad y legibilidad a realizar cualquier consulta. Los inconvenientes de usar JPQL es que las consultas no son seguras y es necesario realizar conversiones de tipos de datos cuando se recuperan los datos."],
+            ["API Criteria", "Usa el lenguaje de programación Java para realizar las consultas, son seguras, no requieren de conversión de tipo de datos y no es necesario aprender un lenguaje nuevo. El inconveniente de usar esta API es que no aporta facilidad ni legibilidad en las consultas."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En los siguientes puntos se basará en JPQL."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "13.6.1. El lenguaje de consultas: sintaxis, expresiones, operadores",
+      "short": "13.6.1. JPQL",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El lenguaje de consultas JPQL se basa en SQL; a continuación, se hace un breve repaso de las principales sentencias."
+        },
+        {
+          "type": "table",
+          "headers": ["Sentencia", "Uso"],
+          "rows": [
+            ["SELECT", "Sentencia para realizar consultas en la base de datos."],
+            ["INSERT", "Sentencia para añadir datos en la base de datos."],
+            ["UPDATE", "Sentencia para actualizar datos en la base de datos."],
+            ["DELETE", "Sentencia para borrar datos en la base de datos."]
+          ]
+        },
+        {
+          "type": "code",
+          "content": "SELECT columna1, columna2, ...\nFROM tabla\nWHERE condicion;\n\nINSERT INTO tabla (columna1, columna2, columna3, ...)\nVALUES (valor1, valor2, valor3, ...);\n\nUPDATE tabla\nSET columna1 = valor1, columna2 = valor2, ...\nWHERE condicion;\n\nDELETE FROM tabla\nWHERE condición;"
+        },
+        {
+          "type": "text",
+          "content": "⚠ JPQL no tiene INSERT: la diapositiva 14 dice que «soporta sentencias SELECT, UPDATE y DELETE», y la Síntesis, que «a parte de consultas también soporta sentencias de actualización y borrado». Por eso, en 13.6.2 la inserción se hace con persist(), no con una query. La sintaxis de arriba es la de SQL, que es en lo que se basa JPQL."
+        },
+        {
+          "type": "text",
+          "content": "Para profundizar en las sentencias de SQL ir a la asignatura de base de datos."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "13.6.2. Inserción, recuperación, modificación y borrado de información",
+      "short": "13.6.2. CRUD",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En este apartado es necesario conocer cómo establecer la conexión a la base de datos y su cierre al finalizar las operaciones (ver el apartado 13.4.1).\n\nEn los siguientes ejemplos se usará una base de datos de contactos para almacenar la información de un contacto (id, nombre, apellido1, apellido2, email y dirección)."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 10. Entidad Contacto"
+        },
+        {
+          "type": "code",
+          "content": "@Entity\npublic class Contacto implements Serializable {\n\n    private static final long serialVersionUID = -1226598445347957691L;\n\n    @Id @GeneratedValue private long id;\n    private String nombre;\n    @Embedded private Direccion direccion;\n    private String apellido1;\n    private String apellido2;\n    private String email;\n\n    public Contacto() { }\n\n    public Contacto(String nombre, String apellido1, String apellido2, String email, Direccion direccion) {\n        this.nombre = nombre;\n        this.apellido1 = apellido1;\n        this.apellido2 = apellido2;\n        this.email = email;\n        this.direccion = direccion;\n    }\n\n    public long getId() { return id; }\n\n    public void setId(long id) { this.id = id; }\n\n    public String getNombre() { return nombre; }\n\n    public void setNombre(String nombre) { this.nombre = nombre; }\n\n    public String getApellido1() { return apellido1; }\n\n    public void setApellido1(String apellido1) { this.apellido1 = apellido1; }\n\n    public String getApellido2() { return apellido2; }\n\n    public void setApellido2(String apellido2) { this.apellido2 = apellido2; }\n\n    public String getEmail() { return email; }\n\n    public void setEmail(String email) { this.email = email; }\n\n    @Override\n    public String toString() {\n        return String.format(\"(%d, %s, %s, %s, %s, %s)\", this.id, this.nombre, this.apellido1, this.apellido2, this.email, this.direccion);\n    }\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Imagen 11. Entidad Direccion"
+        },
+        {
+          "type": "code",
+          "content": "@Embeddable\npublic class Direccion implements Serializable {\n\n    private static final long serialVersionUID = -8894324235474321173L;\n\n    private String direccion;\n    private String codigoPostal;\n    private String poblacion;\n    private String provincia;\n\n    public Direccion() { }\n\n    public Direccion(String direccion, String codigoPostal, String poblacion, String provincia) {\n        this.direccion = direccion;\n        this.codigoPostal = codigoPostal;\n        this.poblacion = poblacion;\n        this.provincia = provincia;\n    }\n\n    public String getDireccion() { return direccion; }\n\n    public void setDireccion(String direccion) { this.direccion = direccion; }\n\n    public String getCodigoPostal() { return codigoPostal; }\n\n    public void setCodigoPostal(String codigoPostal) { this.codigoPostal = codigoPostal; }\n\n    public String getPoblacion() { return poblacion; }\n\n    public void setPoblacion(String poblacion) { this.poblacion = poblacion; }\n\n    public String getProvincia() { return provincia; }\n\n    public void setProvincia(String provincia) { this.provincia = provincia; }\n\n    @Override\n    public String toString() {\n        return String.format(\"(%s, %s, %s, %s)\", this.direccion, this.codigoPostal, this.poblacion, this.provincia);\n    }\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "INSERCIÓN\n\nLa inserción o insert nos permite guardar elementos en la base de datos."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Iniciar la transacción (begin)" },
+            { "year": "2", "label": "Crear los objetos a guardar" },
+            { "year": "3", "label": "Ejecutar el guardado (persist)" },
+            { "year": "4", "label": "Finalizar la transacción (commit)" }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Las transacciones (diapositiva 15): son bloques de sentencias que se tienen que ejecutar por completo. Afectan a la inserción, la actualización y el borrado. Sintaxis: getTransaction().begin(); si todo ha ido bien, getTransaction().commit(); si ha ocurrido algún fallo, getTransaction().rollback()."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 12. Inserción de entidades contactos con persist"
+        },
+        {
+          "type": "code",
+          "content": "String rutaBBDD = \"$objectdb/db/contactos.odb\";\n\n// Abrir conexión\nEntityManagerFactory emf = Persistence.createEntityManagerFactory(rutaBBDD);\nEntityManager em = emf.createEntityManager();\n\nem.getTransaction().begin();\n\nDireccion direccion = new Direccion(\"C/ Calle, 1\",\"00822\",\"Poblacion1\",\"Provincia1\");\nContacto contacto = new Contacto(\"Laura\", \"Carrillo\", \"Gonzalez\", \"laura@email.com\",direccion);\nDireccion direccion1 = new Direccion(\"Avd. avenida, 2\",\"30123\",\"Poblacion2\",\"Provincia2\");\nContacto contacto1 = new Contacto(\"Antonio\",\"Baeza\",\"Miró\",\"antonio@email.com\",direccion1);\n\nem.persist(contacto);\nem.persist(contacto1);\n\nem.getTransaction().commit();\n\n// Cerrar conexión\nem.close();\nemf.close();"
+        },
+        {
+          "type": "text",
+          "content": "CONSULTAS\n\nLas operaciones de consultas o recuperación permiten obtener datos de la base de datos según las instrucciones que le indiquemos. Existen varias formas de consultar los datos: mediante un identificador, con una query estática o una query dinámica.\n\nMediante un identificador: cada objeto tiene un campo único, su clave primaria; conociendo el valor de la clave primaria se puede recuperar el objeto asociado a ese identificador. Para ello se usará el método .find(clase, identificador)."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 13. Ejemplo de consulta por identificador"
+        },
+        {
+          "type": "code",
+          "content": "String rutaBBDD = \"$objectdb/db/contactos.odb\";\n\n// Abrir conexión\nEntityManagerFactory emf = Persistence.createEntityManagerFactory(rutaBBDD);\nEntityManager em = emf.createEntityManager();\n\nint identificador = 1;\n\nContacto contacto = em.find(Contacto.class, identificador);\nSystem.out.println(contacto);\n\n// Cerrar conexión\nem.close();\nemf.close();"
+        },
+        {
+          "type": "text",
+          "content": "Con query estática: las query estáticas se definen previamente en la cabecera de la clase. Permite tenerlas fuera del código usando etiquetas y se pueden usar en cualquier parte del programa que tenga visibilidad a la clase.\n\nEl procedimiento es declarar la consulta con la etiqueta @NamedQuery(name=\"nombre consulta\", query=\"consulta\"). Si hubiera más de una query, las etiquetas se incluirían dentro de @NamedQueries. Una vez definidas, desde código podemos llamar a la consulta por su nombre usando el método createNamedQuery(\"nombre de la consulta\", clase del elemento)."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 14. Ejemplo de consulta con query estática."
+        },
+        {
+          "type": "code",
+          "content": "@Entity\n@NamedQueries({\n    @NamedQuery(name=\"Contacto.consultaTodos\", query=\"SELECT c FROM Contacto c\"),\n    @NamedQuery(name=\"Contacto.consultaId\", query=\"select c FROM Contacto c WHERE c.id=:identificador\")\n})\npublic class Contacto implements Serializable {\n\n    private static final long serialVersionUID = -1226598445347957691L;\n\n    @Id\n    @GeneratedValue\n    private long id;\n\n    private String nombre;\n\n    @Embedded\n    private Direccion direccion;\n\n    private String apellido1;\n    private String apellido2;\n    private String email;\n\nString rutaBBDD = \"$objectdb/db/contactos.odb\";\n\n// Abrir conexión\nEntityManagerFactory emf = Persistence.createEntityManagerFactory(rutaBBDD);\nEntityManager em = emf.createEntityManager();\n\nint identificador = 7;\nTypedQuery<Contacto> consultaAlumnos= em.createNamedQuery(\"Contacto.consultaId\", Contacto.class);\nconsultaAlumnos.setParameter(\"identificador\", identificador);\n\nList<Contacto> results = consultaAlumnos.getResultList();\n\nfor (Contacto c : results) {\n    System.out.println(c);\n}"
+        },
+        {
+          "type": "text",
+          "content": "Con query dinámica: una query dinámica es una consulta que se forma en tiempo de ejecución. Se define en el mismo código y permite flexibilidad dependiendo de los datos que pueda introducir el usuario.\n\nEl procedimiento a seguir será formar en un String la sentencia JPQL junto con los parámetros de búsqueda. Con el String de la consulta, crear la query con .createQuery(consulta, clase)."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 15. Ejemplo de consulta por query dinámica"
+        },
+        {
+          "type": "code",
+          "content": "String rutaBBDD = \"$objectdb/db/contactos.odb\";\n\n// Abrir conexión\nEntityManagerFactory emf = Persistence.createEntityManagerFactory(rutaBBDD);\nEntityManager em = emf.createEntityManager();\n\nint identificador = 7;\nString consulta = \"SELECT c FROM Contacto c WHERE id =\"+identificador;\n\nTypedQuery<Contacto> query = em.createQuery(consulta, Contacto.class);\nList<Contacto> results = query.getResultList();\nfor (Contacto c : results) {\n    System.out.println(c);\n}\n\n// Cerrar conexión\nem.close();\nemf.close();"
+        },
+        {
+          "type": "text",
+          "content": "MODIFICACIÓN\n\nLa modificación de elementos se produce cuando ya existe el elemento en la base de datos. Necesitamos conocer qué campos se modificarán y sobre qué elementos; para ello se usará su identificador único, la clave primaria.\n\nMediante un identificador: primero hay que buscar el elemento a partir de su identificador. Con el elemento obtenido se procede a la transacción y su actualización haciendo uso de los métodos set de la clase; para finalizar se confirman los cambios con el commit()."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 16. Ejemplo de actualización por identificador"
+        },
+        {
+          "type": "code",
+          "content": "String rutaBBDD = \"$objectdb/db/contactos.odb\";\n\n// Abrir conexión\nEntityManagerFactory emf = Persistence.createEntityManagerFactory(rutaBBDD);\nEntityManager em = emf.createEntityManager();\n\nint identificador = 7;\n\nContacto contacto = em.find(Contacto.class, identificador);\nem.getTransaction().begin();\ncontacto.setNombre(\"Carla\");\nem.getTransaction().commit();\n\n// Cerrar conexión\nem.close();\nemf.close();"
+        },
+        {
+          "type": "text",
+          "content": "Con una query: definimos la sentencia JPQL en un String y se construye la query mediante createQuery(sentencia JPQL); finalmente se ejecuta la query con executeUpdate()."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 17. Ejemplo de actualización por query"
+        },
+        {
+          "type": "code",
+          "content": "String rutaBBDD = \"$objectdb/db/contactos.odb\";\n\n// Abrir conexión\nEntityManagerFactory emf = Persistence.createEntityManagerFactory(rutaBBDD);\nEntityManager em = emf.createEntityManager();\n\nem.getTransaction().begin();\nint identificador = 7;\nString query = \"UPDATE Contacto SET nombre = \\\"Susana\\\" WHERE id = \"+identificador;\nQuery consulta = em.createQuery(query);\nint resultado = consulta.executeUpdate();\nem.getTransaction().commit();\n\n// Cerrar conexión\nem.close();\nemf.close();"
+        },
+        {
+          "type": "text",
+          "content": "BORRADO\n\nPermite borrar elementos de la base de datos; el procedimiento es similar al de modificación.\n\nMediante un identificador: primero hay que buscar el elemento a partir de su identificador. Con el elemento obtenido se procede a la transacción y su borrado con .remove(elemento); finalmente se confirman los cambios con commit()."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 18. Ejemplo de borrado de un elemento por identificador"
+        },
+        {
+          "type": "code",
+          "content": "String rutaBBDD = \"$objectdb/db/contactos.odb\";\n\n// Abrir conexión\nEntityManagerFactory emf = Persistence.createEntityManagerFactory(rutaBBDD);\nEntityManager em = emf.createEntityManager();\n\nContacto contacto = em.find(Contacto.class, 1);\nem.getTransaction().begin();\nem.remove(contacto);\nem.getTransaction().commit();\n\n// Cerrar conexión\nem.close();\nemf.close();"
+        },
+        {
+          "type": "text",
+          "content": "Con una query: definimos la sentencia JPQL en un String y se construye la query mediante createQuery(sentencia JPQL); finalmente se ejecuta la query con executeUpdate()."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 19. Ejemplo de borrado de un elemento por una query"
+        },
+        {
+          "type": "code",
+          "content": "String rutaBBDD = \"$objectdb/db/contactos.odb\";\n\n// Abrir conexión\nEntityManagerFactory emf = Persistence.createEntityManagerFactory(rutaBBDD);\nEntityManager em = emf.createEntityManager();\n\nem.getTransaction().begin();\nint identificador = 7;\nString query = \"DELETE FROM Contacto WHERE id = \"+identificador;\nQuery consulta = em.createQuery(query);\nint resultado = consulta.executeUpdate();\nem.getTransaction().commit();\n\n// Cerrar conexión\nem.close();\nemf.close();"
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "13.7. Explorador de objetos",
+      "short": "13.7. Explorador",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para poder visualizar de forma gráfica la base de datos, ObjectDB incorpora un explorador de base de datos. El explorador se encuentra en la carpeta bin de la ruta de instalación.\n\nCon explorer es posible ver todas las entidades que contiene nuestra base de datos y visualizar los datos que hay guardados."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 20. Ubicación de explorer de ObjectDB: la carpeta C:\\Software\\objectdb-2.8.7\\bin contiene converter.jar, enhancer.bat, enhancer.sh, explorer.exe, explorer.jar, explorer.sh, explorer-b.exe, objectdb.jar, objectdb-jee.jar, server.exe, server.sh y server-b.exe.\n\nImagen 21. Pantalla de Schema en explorer: muestra la clase Contacto (2 instancias) con la clase incrustada Direccion, y los datos de los dos contactos insertados (id 1 Laura Carrillo Gonzalez y id 2 Antonio Baeza Miró, cada uno con su dirección)."
+        },
+        {
+          "type": "text",
+          "content": "En la pestaña de Query es posible lanzar consultas JPQL y ver su resultado.\n\nImagen 22. Pantalla de Query en explorer: la consulta «select nombre, apellido1, apellido2 from Contacto» devuelve 2 resultados: [Laura, Carrillo, Gonzalez] y [Antonio, Baeza, Miró]."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "BDOO (OODB)", "def": "Base de datos orientada a objetos. Se diferencia de las demás por ser NoSQL, aplicar el paradigma orientado a objeto y representar la información en forma de objetos." },
+    { "term": "NoSQL", "def": "Tipo de base de datos no relacional, no necesita tener los datos estructurados en tablas. Se pueden clasificar en orientadas a objetos, documentales, en grafo, clave/valor y tabular." },
+    { "term": "ObjectDB", "def": "Gestor de base de datos orientado a objetos para Java." },
+    { "term": "JPA", "def": "Java Persistence API. Conjunto de herramientas para trabajar con la persistencia en base de datos." },
+    { "term": "JPQL", "def": "Java Persistence Query Language, es un lenguaje de consulta sobre bases de datos orientadas a objetos." },
+    { "term": "API Criteria", "def": "Mecanismo de consulta de JPA que usa el lenguaje de programación Java para realizar las consultas." },
+    { "term": "EntityManagerFactory", "def": "Representante de la base de datos; abre la base de datos que se le especifique por parámetro." },
+    { "term": "EntityManager", "def": "Gestor de entidades; permite realizar cualquier acción de creación, lectura, actualización y borrado sobre la base de datos." },
+    { "term": "Clave primaria", "def": "Campo identificador único para poder referenciar a un objeto inequívocamente. Se define con la etiqueta @Id." },
+    { "term": "Query", "def": "Sentencia para realizar una consulta, inserción, actualización o borrado sobre una base de datos." },
+    { "term": "Transacción", "def": "Bloque de instrucciones para realizarse de forma atómica." },
+    { "term": "Serialización", "def": "Transformación de un objeto a una secuencia de bytes." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué gestor de bases de datos orientadas a objetos se usa en la unidad?",
+      "options": ["ObjectStore", "ObjectDB", "GemStone/S", "Wakanda"],
+      "correct": 1,
+      "explanation": "En este capítulo se trabaja con ObjectDB, diseñado para trabajar con Java."
+    },
+    {
+      "question": "¿Qué etiqueta indica que una clase se almacenará en la base de datos?",
+      "options": ["@Id", "@Embedded", "@Transient", "@Entity"],
+      "correct": 3,
+      "explanation": "Para que la clase sea almacenada se indica la etiqueta @Entity o @Entity(name=\"Nombre\") antes de la definición de la clase."
+    },
+    {
+      "question": "¿Qué objeto se crea a partir del EntityManagerFactory para crear, leer, actualizar y borrar?",
+      "options": ["EntityManager", "TypedQuery", "Persistence", "Query"],
+      "correct": 0,
+      "explanation": "A partir del EntityManagerFactory se crea el gestor de entidades (EntityManager), que realiza las acciones de creación, lectura, actualización y borrado."
+    },
+    {
+      "question": "¿En qué orden se cierra la conexión?",
+      "options": ["Primero el EntityManagerFactory y después el EntityManager", "Solo se cierra el EntityManagerFactory", "Primero el EntityManager y después el EntityManagerFactory", "No hace falta cerrarla"],
+      "correct": 2,
+      "explanation": "Para cerrar la conexión, primero se cierra el EntityManager y después el EntityManagerFactory."
+    },
+    {
+      "question": "¿Cuál de estos campos NO se guarda en la base de datos?",
+      "options": ["private int campoEntero;", "private static int contador;", "private String nombre;", "private java.sql.Date fecha;"],
+      "correct": 1,
+      "explanation": "No se guardan los campos declarados como final, static o transient, ni los que llevan la etiqueta @Transient."
+    },
+    {
+      "question": "¿Qué etiqueta define la clave primaria de una entidad?",
+      "options": ["@GeneratedValue", "@Embeddable", "@NamedQuery", "@Id"],
+      "correct": 3,
+      "explanation": "La clave primaria se define añadiendo la etiqueta @Id en el campo concreto."
+    },
+    {
+      "question": "Para una clave primaria compuesta, ¿qué etiqueta lleva el campo de la clase principal?",
+      "options": ["@EmbeddedId", "@Embedded", "@Id", "@Entity"],
+      "correct": 0,
+      "explanation": "La clase con los campos de la clave lleva @Embeddable y en la clase principal se declara como campo con la etiqueta @EmbeddedId."
+    },
+    {
+      "question": "¿Qué método recupera un objeto a partir de su clave primaria?",
+      "options": ["createQuery()", "persist()", "find()", "executeUpdate()"],
+      "correct": 2,
+      "explanation": "Para consultar mediante un identificador se usa el método .find(clase, identificador)."
+    },
+    {
+      "question": "¿Con qué método se guarda un objeto nuevo dentro de una transacción?",
+      "options": ["remove()", "persist()", "find()", "createNamedQuery()"],
+      "correct": 1,
+      "explanation": "Pasos de la inserción: iniciar la transacción (begin), crear los objetos, ejecutar el guardado (persist) y finalizar la transacción (commit)."
+    },
+    {
+      "question": "¿Qué inconveniente tiene JPQL frente a API Criteria según el tema?",
+      "options": ["Hay que aprender Java", "No permite consultas", "Es menos legible", "Las consultas no son seguras y requiere conversiones de tipos"],
+      "correct": 3,
+      "explanation": "Los inconvenientes de JPQL son que las consultas no son seguras y que es necesario realizar conversiones de tipos al recuperar los datos; API Criteria es segura pero menos legible."
+    }
+  ],
+  "_sources": {
+    "intro": "PDF principal p.3",
+    "objectives": "PDF principal p.3",
+    "s1": "p.4",
+    "s2": "p.4",
+    "s3": "p.5",
+    "s4": "p.6",
+    "s5": "p.6",
+    "s6": "p.7 + diap. 11",
+    "s7": "p.7",
+    "s8": "p.8",
+    "s9": "pp.8-9 (+ diap. 11 y documentación de ObjectDB para el ⚠ de IDENTITY)",
+    "s10": "p.9",
+    "s11": "p.9",
+    "s12": "p.10",
+    "s13": "p.10 (+ diap. 14 y Síntesis para el ⚠)",
+    "s14": "pp.11-15 + diap. 15",
+    "s15": "p.16",
+    "glossary": "PDF principal + Síntesis («Conceptos fundamentales»)"
+  }
+}
