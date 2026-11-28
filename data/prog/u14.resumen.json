@@ -1,0 +1,438 @@
+{
+  "subject": "prog",
+  "unit": 14,
+  "title": "Gestión de base de datos relacionales",
+  "intro": "En la anterior unidad se introdujeron las bases de datos orientadas a objetos; ahora veremos otro tipo de base de datos, las relacionales.\n\nDesde el punto de vista de la programación, trabajar con un tipo de base de datos u otro no dista de muchas diferencias. Hay que aprender a realizar la conexión a la base de datos, aplicar el sistema de gestión de la información, insertar, consultar, modificar y eliminar datos y, por último, realizar la desconexión de la base de datos.\n\nEn esta unidad se trabajará con conceptos básicos de base de datos; los temas más específicos se pueden ver en la asignatura de base de datos.",
+  "objectives": [
+    "Conoceremos las bases de datos relacionales.",
+    "Instalaremos una base de datos.",
+    "Aprenderemos a realizar conexiones a las bases de datos mediante drivers.",
+    "Aplicaremos el lenguaje SQL desde Java.",
+    "Utilizaremos clientes de comandos y gráficos para base de datos."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "14.1. Base de datos relacional",
+      "short": "14.1. BD relacional",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las bases de datos relacionales son las más extendidas y usadas en el mercado, se diferencian de las orientadas a objetos en la forma como almacenan y dan acceso a los datos, que están relacionados entre sí, aplicando el modelo relacional."
+        },
+        {
+          "type": "text",
+          "content": "Las principales características de una base de datos relacional:\n• La información se estructura en tablas y las relaciones que la componen.\n• Cada tabla es un conjunto de campos (columnas) y registros (filas).\n• Existen claves primarias o PK dentro de una tabla que identifican inequívocamente un registro.\n• Las relaciones se establecen a partir de las claves primarias.\n• Evitan duplicidad de registros de información.\n• Garantiza la integridad referencial."
+        },
+        {
+          "type": "text",
+          "content": "Existen diferentes gestores de bases de datos relacionales: Microsoft SQL Server, Oracle, DB2, PostgreSQL, MariaDB y MySQL. Para hacer esta unidad se ha basado en la base de datos MariaDB, de licencia libre."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "14.2. Creación de bases de datos",
+      "short": "14.2. Creación de BD",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Previamente es necesario instalar el gestor de base de datos. La gran mayoría permiten desde su página web descargar un instalador con asistente; de esta manera se hace sencilla la tarea de instalarlo y configurarlo.\n\nPara saber más de MariaDB: https://mariadb.org/"
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "year": "1",
+              "label": "Componentes",
+              "detail": "Indicar qué componentes se tienen que instalar (MariaDB Server: Database instance, Client Programs, Backup utilities; Development Components; Third party tools: HeidiSQL)."
+            },
+            {
+              "year": "2",
+              "label": "Usuario root",
+              "detail": "Especificar la contraseña del usuario root y la ubicación del servidor (Data directory: C:\\Program Files\\MariaDB 10.6\\data\\)."
+            },
+            {
+              "year": "3",
+              "label": "Servicio y red",
+              "detail": "Instalar el servicio de arranque y configuración de la red (Service Name: MariaDB; TCP port: 3306)."
+            },
+            {
+              "year": "4",
+              "label": "Carpeta principal",
+              "detail": "En la carpeta principal (C:\\Program Files\\MariaDB 10.6) se encuentra el servidor y complementos: bin, data, include, lib, share…"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Una vez instalado el servidor de MariaDB se puede hacer uso de MySQL Client, un cliente en línea de comandos que nos permite trabajar directamente con el servidor y crear bases de datos, tablas, etc.\n\nEn las imágenes 2 y 3 se muestra cómo crear una base de datos y las tablas que se usarán en esta unidad."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 2. Crear una base de datos agenda. · Imagen 3. Crear las tablas contactos, tareas, histórico."
+        },
+        {
+          "type": "code",
+          "content": "MariaDB [(none)]> CREATE DATABASE agenda;\nQuery OK, 1 row affected (0.038 sec)\n\nMariaDB [(none)]> USE agenda;\nDatabase changed\n\nMariaDB [agenda]> CREATE TABLE Contactos (\n    ->     id          INT AUTO_INCREMENT PRIMARY KEY,\n    ->     nombre      VARCHAR(255) NOT NULL,\n    ->     apellido1   VARCHAR(255),\n    ->     apellido2   VARCHAR(255),\n    ->     telefono    INT,\n    ->     email       VARCHAR(255)\n    -> );\nQuery OK, 0 rows affected (0.026 sec)\n\nMariaDB [agenda]> CREATE TABLE tareas (\n    ->     id          INT AUTO_INCREMENT PRIMARY KEY,\n    ->     nombre      VARCHAR(255) NOT NULL,\n    ->     descripcion   VARCHAR(255)\n    -> );\nQuery OK, 0 rows affected (0.018 sec)\n\nMariaDB [agenda]> CREATE TABLE historico (\n    ->     id          INT AUTO_INCREMENT PRIMARY KEY,\n    ->     id_contacto INT NOT NULL,\n    ->     id_tarea    INT NOT NULL,\n    ->     fecha       DATE,\n    ->     finalizada  BOOLEAN NOT NULL DEFAULT FALSE,\n    ->     FOREIGN KEY (id_contacto) REFERENCES contactos (id),\n    ->     FOREIGN KEY (id_tarea) REFERENCES tareas (id)\n    -> );\nQuery OK, 0 rows affected (0.023 sec)"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "14.3. Establecimiento de la conexión",
+      "short": "14.3. Conexión",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para establecer cualquier conexión a una base de datos desde Java, es necesario usar un driver específico dependiendo del tipo de base de datos y proveedor. Los drivers son librerías en ficheros .jar que están disponibles en las páginas web oficiales de cada proveedor.\n\nLa librería se cargará al proyecto de Java desde el Java Build Path, pestaña Libraries.\n\nPara MariaDB el driver es mariadb-java-client-(versionXX).jar.\n\nImagen 4. Añadir la librería del driver MariaDB: en Java Build Path → Libraries → Classpath aparece mariadb-java-client-3.0.5.jar, y en el proyecto queda en Referenced Libraries."
+        },
+        {
+          "type": "table",
+          "headers": ["Fase", "Qué se hace"],
+          "rows": [
+            ["Apertura", "Abrir la conexión con la base de datos: Class.forName(DRIVER); getConnection(url, user, password)"],
+            ["Preparar consulta", "Crear sentencia SQL: createStatement(); prepareStatement()"],
+            ["Obtener resultados", "La consulta da como resultado un conjunto de filas o el número de filas afectadas: execute(); executeQuery(); executeUpdate()"],
+            ["Cierre", "Cerrar la conexión y otros elementos con la base de datos: close()"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Una vez cargada la librería con el driver específico en nuestro proyecto, se establecerá la conexión desde Java siguiendo el siguiente procedimiento:"
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "year": "1",
+              "label": "Registrar el driver",
+              "detail": "Class.forName(\"org.mariadb.jdbc.Driver\")"
+            },
+            {
+              "year": "2",
+              "label": "Montar la cadena de conexión",
+              "detail": "Es un String con la url de la base de datos, en la que se especifica el protocolo (jdbc:\"nombre motor base de datos\"), la dirección ip, el puerto y el nombre de la base de datos o esquema."
+            },
+            {
+              "year": "3",
+              "label": "Crear la conexión con DriverManager",
+              "detail": "Usando la cadena de conexión y el usuario y contraseña que usa la base de datos."
+            },
+            {
+              "year": "4",
+              "label": "Crear la declaración de trabajo (Statement)",
+              "detail": "Con la conexión, para realizar las operaciones con las bases de datos."
+            },
+            {
+              "year": "5",
+              "label": "Cerrar",
+              "detail": "Finalmente cerrar la declaración y la conexión con el método close()."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Imagen 5. Ejemplo de realizar una conexión a la base de datos"
+        },
+        {
+          "type": "code",
+          "content": "try {\n    // 1.- Registrar el driver\n    Class.forName(\"org.mariadb.jdbc.Driver\");\n\n    // 2.- Montar la cadena de conexión\n    String url = \"jdbc:mariadb://localhost:3306/agenda\";\n    String usuario = \"usuario\";\n    String contraseña = \"1234\";\n\n    // 3.- Crear la conexión\n    Connection conexion = DriverManager.getConnection (url, usuario, contraseña);\n\n    // 4.- Crear la declaración de trabajo\n    Statement declaracion = conexion.createStatement();\n\n    // REALIZAR LAS ACCIONES DE CONSULTA, INSERCIÓN, ACTUALIZACIÓN Y BORRADO\n\n    // 5.- Cerrar la declaración y la conexión\n    declaracion.close();\n    conexion.close();\n\n} catch (Exception e) {\n    System.err.print(e.getMessage());\n}"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "14.4. Ejecución de consultas sobre la base de datos",
+      "short": "14.4. Consultas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para cualquier tipo de consulta en una base de datos relacional se aplica el mismo patrón de desarrollo. Usando el objeto Statement se ejecutará la sentencia SQL con executeQuery(String) y los resultados serán tratados con el objeto ResultSet."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 6. Ejemplo de consulta sobre la tabla contactos"
+        },
+        {
+          "type": "code",
+          "content": "try {\n    Class.forName(\"org.mariadb.jdbc.Driver\");\n    String url = \"jdbc:mariadb://localhost:3306/agenda\";\n    String usuario = \"usuario\";\n    String contraseña = \"1234\";\n    Connection conexion = DriverManager.getConnection (url, usuario, contraseña);\n    Statement declaracion = conexion.createStatement();\n\n    String query = \"SELECT * FROM contactos\";\n    ResultSet resultados = declaracion.executeQuery(query);\n\n    System.out.println(\"id\" + \", \" + \"nombre\" + \", \" + \"apellido1\" + \", \"\n            + \"apellido2\" + \", \" + \"telefono\" + \", \" + \"email\");\n\n    while (resultados.next()) {\n        int id = resultados.getInt(\"id\");\n        String nombre = resultados.getString(\"nombre\");\n        String apellido1 = resultados.getString(\"apellido1\");\n        String apellido2 = resultados.getString(\"apellido2\");\n        int telefono = resultados.getInt(\"telefono\");\n        String email = resultados.getString(\"email\");\n        System.out.println( id + \", \" + nombre + \", \" + apellido1 + \", \"\n                + apellido2 + \", \" + telefono + \", \" + email);\n    }\n\n    declaracion.close();\n    conexion.close();\n\n} catch (Exception e) {\n    System.err.print(e.getMessage());\n}\n\n// Salida:\n// id, nombre, apellido1, apellido2, telefono, email\n// 1, Antonio, Gonzalez, García, 700800900, ant@email.com\n// 2, Laura, Miró, Carreño, 600600600, laura@email.com\n// 3, Carolina, Miras, Miras, 666677685, caro@email.com\n// 4, Raúl, Miranda, Gomez, 808606606, ramigo@email.com"
+        },
+        {
+          "type": "text",
+          "content": "Con Statement se puede ejecutar cualquier tipo de sentencia de SQL que previamente se ha construido como una cadena de caracteres. Otra alternativa es usar PreparedStatement, que permite construir una sentencia SQL dinámicamente, pasando parámetros a la consulta mediante métodos set."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 7. Ejemplo de consulta sobre la tabla contactos con PreparedStatement"
+        },
+        {
+          "type": "code",
+          "content": "try {\n    Class.forName(\"org.mariadb.jdbc.Driver\");\n    String url = \"jdbc:mariadb://localhost:3306/agenda\";\n    String usuario = \"usuario\";\n    String contraseña = \"1234\";\n    Connection conexion = DriverManager.getConnection (url, usuario, contraseña);\n\n    String query = \"SELECT * FROM contactos WHERE id=?\";\n    PreparedStatement declaracion = conexion.prepareStatement(query);\n    declaracion.setInt(1, 615754236);\n    ResultSet resultados = declaracion.executeQuery();\n\n    System.out.println(\"id\" + \", \" + \"nombre\" + \", \" + \"apellido1\" + \", \"\n            + \"apellido2\" + \", \" + \"telefono\" + \", \" + \"email\");\n\n    while (resultados.next()) {\n        int id = resultados.getInt(\"id\");\n        String nombre = resultados.getString(\"nombre\");\n        String apellido1 = resultados.getString(\"apellido1\");\n        String apellido2 = resultados.getString(\"apellido2\");\n        int telefono = resultados.getInt(\"telefono\");\n        String email = resultados.getString(\"email\");\n        System.out.println( id + \", \" + nombre + \", \" + apellido1 + \", \"\n                + apellido2 + \", \" + telefono + \", \" + email);\n    }\n\n    declaracion.close();\n    conexion.close();\n\n} catch (Exception e) {\n    System.err.print(e.getMessage());\n}"
+        },
+        {
+          "type": "text",
+          "content": "⚠ La consulta filtra por id=? pero le pasa 615754236, que es un teléfono (el mismo que se inserta en la Imagen 8). Con los datos de la Imagen 6 (id del 1 al 4) no devolvería ninguna fila; para buscar por id habría que pasar, por ejemplo, setInt(1, 2)."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "14.5. Mecanismos de actualización de la base de datos",
+      "short": "14.5. Actualización",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las operaciones de inserción, actualización o borrado se realizan con transacciones empleando el método executeUpdate() del objeto Statement. Este método devuelve un valor de tipo numérico especificando el número de filas que se han visto afectadas al ejecutarse.\n\nTodas las transacciones que se ejecuten mediante DriverManager son autocommit, es decir, que se realizará commit automáticamente por cada transacción sin que se pueda cancelar. Si queremos cambiar este comportamiento se tendrá que indicar mediante el método setAutoCommit(false) y ya estaremos obligados a usar commit() y rollback() para confirmar o cancelar las transacciones."
+        },
+        {
+          "type": "table",
+          "headers": ["Operación", "Sentencia SQL"],
+          "rows": [
+            ["Inserción", "Es la operación de añadir nuevas filas en las tablas de la base de datos; se usará la sentencia INSERT INTO de SQL."],
+            ["Actualización", "Se puede actualizar cualquier fila de la base de datos, usando la sentencia UPDATE de SQL."],
+            ["Borrado", "Podemos borrar cualquier registro usando la sentencia DELETE de SQL."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Imagen 8. Ejemplo de inserción"
+        },
+        {
+          "type": "code",
+          "content": "Class.forName(\"org.mariadb.jdbc.Driver\");\nString url = \"jdbc:mariadb://localhost:3306/agenda\";\nString usuario = \"usuario\";\nString contraseña = \"1234\";\nConnection conexion = DriverManager.getConnection (url, usuario, contraseña);\n\nString query = \"INSERT INTO CONTACTOS (nombre,apellido1,apellido2,telefono,email) VALUES (?,?,?,?,?)\";\nPreparedStatement declaracion = conexion.prepareStatement(query);\n\ndeclaracion.setString(1, \"Pascual\");\ndeclaracion.setString(2, \"Lozano\");\ndeclaracion.setString(3, \"García\");\ndeclaracion.setInt(4, 615754236);\ndeclaracion.setString(5, \"pascual@email.com\");\ndeclaracion.executeUpdate();\n\ndeclaracion.close();\nconexion.close();"
+        },
+        {
+          "type": "text",
+          "content": "Imagen 9. Ejemplo de actualización"
+        },
+        {
+          "type": "code",
+          "content": "Class.forName(\"org.mariadb.jdbc.Driver\");\nString url = \"jdbc:mariadb://localhost:3306/agenda\";\nString usuario = \"usuario\";\nString contraseña = \"1234\";\nConnection conexion = DriverManager.getConnection (url, usuario, contraseña);\nStatement declaracion = conexion.createStatement();\n\nString query = \"UPDATE contactos SET email='pas.lo@email.com' WHERE id=5\";\n\nint registrosActualizados = declaracion.executeUpdate(query);\nSystem.out.println(registrosActualizados);\n\ndeclaracion.close();\nconexion.close();"
+        },
+        {
+          "type": "text",
+          "content": "Imagen 10. Ejemplo de borrado"
+        },
+        {
+          "type": "code",
+          "content": "Class.forName(\"org.mariadb.jdbc.Driver\");\nString url = \"jdbc:mariadb://localhost:3306/agenda\";\nString usuario = \"usuario\";\nString contraseña = \"1234\";\nConnection conexion = DriverManager.getConnection (url, usuario, contraseña);\nStatement declaracion = conexion.createStatement();\n\nString query = \"DELETE FROM contactos WHERE id=5\";\n\nint registrosActualizados = declaracion.executeUpdate(query);\nSystem.out.println(registrosActualizados);\n\ndeclaracion.close();\nconexion.close();"
+        },
+        {
+          "type": "text",
+          "content": "Transacciones (diapositiva 10): ejemplo con setAutoCommit(false), commit() si las dos sentencias afectan a filas y rollback() si alguna no afecta a ninguna o si salta una excepción."
+        },
+        {
+          "type": "code",
+          "content": "Connection conexion = null;\nStatement declaracion = null;\n\ntry {\n    // Conexión\n    Class.forName(\"org.mariadb.jdbc.Driver\");\n    String url = \"jdbc:mariadb://localhost:3306/agenda\";\n    String usuario = \"root\";\n    String contraseña = \"1234\";\n    conexion = DriverManager.getConnection (url, usuario, contraseña);\n\n    //Establecer el control de las transacciones\n    conexion.setAutoCommit(false);\n\n    // Sentencias\n    declaracion = conexion.createStatement();\n\n    String query1 = \"INSERT INTO CONTACTOS (nombre,apellido1,apellido2,telefono,email) \"\n                + \"VALUES ('Amparo','Carrion','Gonzalez','656112233','amparo@email.com')\";\n\n    String query2 = \"INSERT INTO HISTORICO (id_contacto,id_tarea,fecha,finalizada) \"\n                + \"VALUES (\"\n                + \"        (SELECT id FROM contactos WHERE nombre='Amparo' and apellido1='carrion'),\"\n                + \"        1,'2022/06/05',false)\";\n\n    // Ejecutar sentencias\n    // executeUpdate devuelve el numero de registros afectados\n    int resultado = declaracion.executeUpdate(query1);\n    if(resultado != 0)\n        resultado = declaracion.executeUpdate(query2);\n\n    if(resultado == 0)\n        conexion.rollback();\n    else\n        conexion.commit();\n\n} catch (SQLException | ClassNotFoundException e) {\n    e.printStackTrace();\n    try { if(conexion!= null) conexion.rollback(); } catch (SQLException e1) { e1.printStackTrace();}\n} finally {\n    // Cierre\n    try {\n        if(declaracion != null) declaracion.close();\n        if(conexion != null) conexion.close();\n    } catch (SQLException e) { e.printStackTrace(); }\n}"
+        },
+        {
+          "type": "text",
+          "content": "El objeto Statement permite ejecutar lotes de sentencias para mejorar el rendimiento y que solo haya una sola llamada a la base de datos y no una por cada sentencia. Se usará addBatch(consulta) por cada sentencia y finalmente executeBatch() para lanzar todo el bloque. Para este tipo de funcionalidad hay que desactivar el autocommit para garantizar la seguridad en la base de datos."
+        },
+        {
+          "type": "text",
+          "content": "⚠ En el PDF aparece «executeBath()»; el método es executeBatch(), como en el código de la Imagen 11."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 11. Ejemplo de ejecución por lotes"
+        },
+        {
+          "type": "code",
+          "content": "try {\n\n    Class.forName(\"org.mariadb.jdbc.Driver\");\n    String url = \"jdbc:mariadb://localhost:3306/agenda\";\n    String usuario = \"usuario\";\n    String contraseña = \"1234\";\n    Connection conexion = DriverManager.getConnection (url, usuario, contraseña);\n    conexion.setAutoCommit(false);\n\n    Statement declaracion = conexion.createStatement();\n\n    String query1 = \"INSERT INTO CONTACTOS (nombre,apellido1,apellido2,telefono,email) \"\n                + \"VALUES ('Amparo','Carrion','Gonzalez','656112233','email@email.com')\";\n    String query2 = \"UPDATE contactos SET email='email1@email.com' WHERE id=4\";\n\n    declaracion.addBatch(query1);\n    declaracion.addBatch(query2);\n\n    int[] registrosAfectados = declaracion.executeBatch();\n\n    conexion.commit();\n\n    declaracion.close();\n    conexion.close();\n\n} catch (Exception e) {\n    System.err.print(e.getMessage());\n}"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "14.6. Recuperación de la información",
+      "short": "14.6. Recuperación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cualquier base de datos tiene metainformación que es necesaria para su gestión, por ejemplo, los usuarios que tienen acceso a la base de datos o los esquemas y bases de datos que contiene. Para conocer esta metainformación podemos hacer uso de sentencias SQL y ejecutarlas como hemos visto en el punto 14.4 o podemos hacer uso de DatabaseMetaData del objeto Connection."
+        },
+        {
+          "type": "text",
+          "content": "Sentencias SQL de metainformación (diapositiva 12): SHOW DATABASES; · SHOW TABLES; · SELECT * FROM mysql.user · SELECT table_name FROM INFORMATION_SCHEMA.TABLES WHERE table_schema = 'agenda'; · SELECT * FROM INFORMATION_SCHEMA.CHARACTER_SETS;"
+        },
+        {
+          "type": "text",
+          "content": "Imagen 12. Consulta de metadatos"
+        },
+        {
+          "type": "code",
+          "content": "try {\n\n    Class.forName(\"org.mariadb.jdbc.Driver\");\n    String url = \"jdbc:mariadb://localhost:3306/agenda\";\n    String usuario = \"usuario\";\n    String contraseña = \"1234\";\n    Connection conexion = DriverManager.getConnection (url, usuario, contraseña);\n\n    // USO DE DATABASEMETADATA\n    DatabaseMetaData metadatos = conexion.getMetaData();\n    ResultSet resultados = metadatos.getCatalogs();\n\n    System.out.println(\"- Obtener esquemas o base de datos:\");\n    while (resultados.next()) {\n        String basededatos = resultados.getString(\"TABLE_CAT\");\n        System.out.println(basededatos);\n    }\n\n    // USO DIRECTO CON SQL\n    Statement declaracion = conexion.createStatement();\n    String query = \"SELECT * FROM mysql.user\";\n    ResultSet res = declaracion.executeQuery(query);\n\n    System.out.println(\"- Obtener usuarios de la base de datos:\");\n    while (res.next()) {\n        String user = res.getString(\"USER\");\n        System.out.println(user);\n    }\n\n    declaracion.close();\n    conexion.close();\n\n} catch (Exception e) {\n    System.err.print(e.getMessage());\n}\n\n// Salida:\n// - Obtener esquemas o base de datos:\n// agenda\n// bbddmysql\n// information_schema\n// mysql\n// performance_schema\n// sys\n// - Obtener usuarios de la base de datos:\n// mariadb.sys\n// root\n// root\n// root\n// root\n// usuario"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "14.7. Manipulación de la información",
+      "short": "14.7. Manipulación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Igual que es posible realizar sentencias DML para manipular los datos de nuestras tablas, podemos realizar sentencias de DDL para definir los datos, crear bases de datos, tablas, vistas, etc. El procedimiento a seguir es el mismo visto en el punto 14.5."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 13. Creación de una tabla"
+        },
+        {
+          "type": "code",
+          "content": "try {\n\n    Class.forName(\"org.mariadb.jdbc.Driver\");\n    String url = \"jdbc:mariadb://localhost:3306/agenda\";\n    String usuario = \"usuario\";\n    String contraseña = \"1234\";\n    Connection conexion = DriverManager.getConnection (url, usuario, contraseña);\n    Statement declaracion = conexion.createStatement();\n\n    String query = \"CREATE TABLE Direcciones (\"\n                + \"id           INT AUTO_INCREMENT PRIMARY KEY,\"\n                + \"via          VARCHAR(50) NOT NULL,\"\n                + \"nombrevia    VARCHAR(200),\"\n                + \"localidad    VARCHAR(200),\"\n                + \"codigopostal  VARCHAR(10))\";\n\n    declaracion.executeUpdate(query);\n\n    declaracion.close();\n    conexion.close();\n\n} catch (Exception e) {\n    System.err.print(e.getMessage());\n}"
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "14.8. Utilización de asistentes",
+      "short": "14.8. Asistentes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En este tema hemos trabajado directamente desde código Java para el acceso y manipulación de una base de datos, pero en ningún momento hemos comprobado los cambios realizados en la base de datos, simplemente teníamos la respuesta de si se había ejecutado correctamente o no la sentencia.\n\nExisten herramientas para operar directamente sobre una base de datos y que nos permitan consultar que se están haciendo correctamente los cambios desde código para verificar su funcionamiento. MariaDB contiene la herramienta MySQL Client, un cliente de tipo consola para introducir comandos SQL para operar con las bases de datos MySQL."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 14. Pantalla principal de MySQL Client: tras introducir la contraseña, «show databases;» lista agenda, information_schema, mysql, performance_schema y sys (5 rows in set)."
+        },
+        {
+          "type": "text",
+          "content": "Los clientes a modo consola son herramientas sencillas; si queremos trabajar de forma gráfica tenemos otros clientes, como HeidiSQL exclusivo solo para MySQL o SQL Developer para diferentes tipos de bases de datos, por ejemplo, MySQL u Oracle."
+        },
+        {
+          "type": "text",
+          "content": "⚠ HeidiSQL no es exclusivo de MySQL: en la propia Imagen 15 está conectado a MariaDB, y su web lo presenta para MariaDB/MySQL, MSSQL, PostgreSQL, SQLite e Interbase/Firebird (heidisql.com)."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 15. Pantalla principal de HeidiSQL: conexión MariaDB, base de datos agenda con las tablas contactos, historico y tareas; se ven las columnas de contactos (id INT AUTO_INCREMENT, nombre, apellido1, apellido2, telefono, email).\n\nImagen 16. Pantalla principal de SQL Developer: conexión «BBDD MySQL» con la base de datos agenda (tablas contactos, direcciones, historico y tareas); «show databases;» devuelve 6 filas."
+        },
+        {
+          "type": "text",
+          "content": "Los clientes gráficos tienen la característica principal de tener una interfaz gráfica o asistentes para realizar cualquier operación sobre la base de datos, ocultando todo el código y sentencias SQL para dar facilidad de uso y sin tener un conocimiento alto sobre SQL; aun así, deben tener un apartado donde se puedan consultar las operaciones realizadas mediante código."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Base de datos relacional",
+      "def": "Base de datos en la que la información se estructura en tablas y las relaciones que la componen, aplicando el modelo relacional."
+    },
+    {
+      "term": "Clave primaria (PK)",
+      "def": "Clave dentro de una tabla que identifica inequívocamente un registro."
+    },
+    {
+      "term": "Driver",
+      "def": "Librería en fichero .jar, específica de cada tipo de base de datos y proveedor, necesaria para conectarse a una base de datos desde Java."
+    },
+    {
+      "term": "Cadena de conexión",
+      "def": "String con la url de la base de datos, en la que se especifica el protocolo (jdbc:\"nombre motor base de datos\"), la dirección ip, el puerto y el nombre de la base de datos o esquema."
+    },
+    {
+      "term": "Statement",
+      "def": "Objeto que permite introducir en la base de datos comandos SQL."
+    },
+    {
+      "term": "PreparedStatement",
+      "def": "Permite construir una sentencia SQL dinámicamente, pasando parámetros a la consulta mediante métodos set."
+    },
+    {
+      "term": "ResultSet",
+      "def": "Objeto con el que se tratan los resultados de executeQuery(String)."
+    },
+    {
+      "term": "DatabaseMetaData",
+      "def": "Objeto que se obtiene del objeto Connection para conocer la metainformación de la base de datos."
+    },
+    {
+      "term": "DDL",
+      "def": "Data Definition Language, lenguaje de programación para la definición de estructuras de datos, empleado en los sistemas gestores de bases de datos."
+    },
+    {
+      "term": "DML",
+      "def": "Lenguaje de Modificación de Datos. Una de las partes fundamentales del lenguaje SQL, se emplea para añadir, cambiar o eliminar datos en tablas."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué gestor de bases de datos se usa en la unidad?",
+      "options": ["Oracle", "DB2", "MariaDB", "PostgreSQL"],
+      "correct": 2,
+      "explanation": "Para hacer esta unidad se ha basado en la base de datos MariaDB, de licencia libre."
+    },
+    {
+      "question": "¿Qué se necesita para conectarse desde Java a una base de datos concreta?",
+      "options": ["Un driver específico del tipo de base de datos y proveedor", "Solo el paquete java.util", "Un servidor web", "La librería objectdb.jar"],
+      "correct": 0,
+      "explanation": "Es necesario usar un driver específico dependiendo del tipo de base de datos y proveedor; los drivers son librerías en ficheros .jar."
+    },
+    {
+      "question": "¿Qué método ejecuta una consulta SELECT y devuelve un ResultSet?",
+      "options": ["executeUpdate()", "executeQuery()", "addBatch()", "commit()"],
+      "correct": 1,
+      "explanation": "Usando el objeto Statement se ejecuta la sentencia SQL con executeQuery(String) y los resultados se tratan con el objeto ResultSet."
+    },
+    {
+      "question": "¿Qué devuelve executeUpdate()?",
+      "options": ["Un ResultSet", "Un boolean", "Un String con la sentencia", "El número de filas afectadas"],
+      "correct": 3,
+      "explanation": "executeUpdate() devuelve un valor numérico con el número de filas que se han visto afectadas al ejecutarse."
+    },
+    {
+      "question": "¿Qué permite PreparedStatement frente a Statement?",
+      "options": ["Pasar parámetros a la consulta mediante métodos set", "Ejecutar solo sentencias DDL", "Conectarse sin driver", "Evitar cerrar la conexión"],
+      "correct": 0,
+      "explanation": "PreparedStatement permite construir una sentencia SQL dinámicamente, pasando parámetros a la consulta mediante métodos set."
+    },
+    {
+      "question": "Por defecto, las transacciones ejecutadas mediante DriverManager son…",
+      "options": ["Manuales", "De solo lectura", "Autocommit", "Por lotes"],
+      "correct": 2,
+      "explanation": "Todas las transacciones que se ejecuten mediante DriverManager son autocommit; para cambiarlo se usa setAutoCommit(false)."
+    },
+    {
+      "question": "Tras setAutoCommit(false), ¿qué métodos confirman o cancelan la transacción?",
+      "options": ["open() y close()", "commit() y rollback()", "addBatch() y executeBatch()", "next() y close()"],
+      "correct": 1,
+      "explanation": "Con setAutoCommit(false) estaremos obligados a usar commit() y rollback() para confirmar o cancelar las transacciones."
+    },
+    {
+      "question": "¿Qué método añade una sentencia a un lote?",
+      "options": ["executeBatch()", "prepareStatement()", "getMetaData()", "addBatch()"],
+      "correct": 3,
+      "explanation": "Se usa addBatch(consulta) por cada sentencia y finalmente executeBatch() para lanzar todo el bloque."
+    },
+    {
+      "question": "¿De qué objeto se obtiene DatabaseMetaData?",
+      "options": ["Statement", "Connection", "ResultSet", "DriverManager"],
+      "correct": 1,
+      "explanation": "Para conocer la metainformación podemos hacer uso de DatabaseMetaData del objeto Connection (conexion.getMetaData())."
+    },
+    {
+      "question": "CREATE TABLE es una sentencia de tipo…",
+      "options": ["DML", "DCL", "DDL", "TCL"],
+      "correct": 2,
+      "explanation": "Con sentencias DDL se definen los datos: crear bases de datos, tablas, vistas, etc.; con DML se manipulan los datos de las tablas."
+    }
+  ],
+  "_sources": {
+    "intro": "PDF principal p.3",
+    "objectives": "PDF principal p.3",
+    "s1": "p.4",
+    "s2": "pp.5-6",
+    "s3": "p.7 + diap. 6",
+    "s4": "p.8",
+    "s5": "pp.9-10 + diap. 10",
+    "s6": "p.11 + diap. 12",
+    "s7": "p.11",
+    "s8": "pp.12-13 (+ heidisql.com para el ⚠)",
+    "glossary": "PDF principal + Síntesis («Conceptos fundamentales»)"
+  }
+}
