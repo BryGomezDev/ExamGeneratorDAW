@@ -1,0 +1,79 @@
+PREGUNTA: En la recursividad cruzada o indirecta:
+A: Existe una sola llamada a si mismo.
+B: Existe dos métodos distintos que se llaman entre sí.
+C: Existe más de una llamada a si misma.
+D: En la llamada a sí misma, uno de los parámetros es la propia llamada.
+RESPUESTA: B
+EXPLICACION: La recursividad cruzada o indirecta ocurre cuando dos (o más) métodos se llaman mutuamente: el método A llama al método B, y el método B llama de vuelta al método A. Se diferencia de la recursividad simple (un método se llama a sí mismo una vez), la múltiple (se llama a sí mismo más de una vez) y la anidada (un parámetro de la llamada es la propia llamada recursiva).
+
+PREGUNTA: En la recursividad nos vamos a encontrar siempre:
+A: Una condición de terminación o caso base.
+B: Un método que se llama a sí mismo una o más veces, o indirectamente entre métodos.
+C: La opción a) y b) es correcta.
+D: Ninguna de las opciones es correcta.
+RESPUESTA: C
+EXPLICACION: Todo algoritmo recursivo correcto debe tener obligatoriamente dos elementos: el caso base (condición de terminación que detiene la recursión y evita el bucle infinito) y el caso recursivo (donde el método se llama a sí mismo, directa o indirectamente, con un problema más pequeño). Sin el caso base, la recursión produce un StackOverflowError.
+
+PREGUNTA: La complejidad algorítmica se puede medir:
+A: Con la anotación Big-O (Notación Asintótica o Notación Landau).
+B: Con la anotación cromática.
+C: En unidades de tiempo.
+D: En unidades métricas.
+RESPUESTA: A
+EXPLICACION: La complejidad algorítmica se mide con la notación Big-O (también llamada Notación Asintótica o Notación de Landau), que describe cómo crece el tiempo de ejecución o el uso de memoria de un algoritmo en función del tamaño de entrada (n). No se mide en segundos ni metros porque eso dependería del hardware concreto; Big-O es una medida abstracta e independiente de la máquina.
+
+PREGUNTA: La diferencia entre la recursividad simple y múltiple depende de:
+A: El número de llamadas.
+B: Si en los parámetros de una de las llamadas se incluye al menos una propia llamada.
+C: La cantidad de métodos que hacen las llamadas.
+D: Ninguna de las anteriores.
+RESPUESTA: A
+EXPLICACION: La recursividad simple hace una sola llamada recursiva por ejecución del método (ej: factorial), mientras que la recursividad múltiple hace dos o más llamadas recursivas por ejecución (ej: Fibonacci, que llama a fib(n-1) y fib(n-2)). La diferencia es simplemente el número de llamadas recursivas, no la cantidad de métodos involucrados ni los parámetros.
+
+PREGUNTA: ¿Qué orden de complejidad es el peor?
+A: O(1)
+B: O(n log n)
+C: O(n²)
+D: O(log n)
+RESPUESTA: C
+EXPLICACION: De mayor a menor eficiencia (de mejor a peor): O(1) constante → O(log n) logarítmico → O(n) lineal → O(n log n) lineal-logarítmico → O(n²) cuadrático. O(n²) es el peor de los listados: para n=1000, O(log n) ≈ 10 operaciones, O(n log n) ≈ 10.000, pero O(n²) = 1.000.000. Aparece en algoritmos con dos bucles anidados, como la burbuja o selección.
+
+PREGUNTA: ¿Qué reglas básicas ayudan a calcular el orden de complejidad de un algoritmo?
+A: En la recursividad la orden de complejidad depende del caso base y de los recurrentes.
+B: Las sentencias if/else su orden se cogerá de la mayor de cualquiera de sus partes condicionales.
+C: En los bucles anidados se partirá de O(n²) a O(nᵃ) según el nivel de anidamiento.
+D: Todas las anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: Las tres reglas son válidas: en recursividad se analiza cuántas veces se llama y cómo decrece el problema (caso base y recurrente); en if/else se toma el peor caso de las ramas posibles; en bucles anidados cada nivel de anidamiento añade un exponente (un bucle = O(n), dos anidados = O(n²), tres = O(n³)). Estas reglas permiten estimar la complejidad sin ejecutar el algoritmo.
+
+PREGUNTA: ¿Qué tipos de recursividad existen?
+A: Simple, múltiple, cruzada o anidada.
+B: Simple, múltiple, cruzada o anillada.
+C: Doble, unificada, indirecta o anillada.
+D: Doble, anillada, simple o cruzada.
+RESPUESTA: A
+EXPLICACION: Los cuatro tipos de recursividad son: simple (una llamada a sí mismo), múltiple (dos o más llamadas a sí mismo, como Fibonacci), cruzada o indirecta (dos métodos que se llaman entre sí) y anidada (donde un parámetro de la llamada recursiva es la propia llamada, como en la función de Ackermann). Las opciones B, C y D incluyen el término incorrecto "anillada", que no existe.
+
+PREGUNTA: ¿Qué ventaja NO aporta la recursividad?
+A: Se emplea en patrones muy concretos.
+B: Apenas consume memoria.
+C: Hace más sencillo el algoritmo.
+D: Evita el abuso de sentencias de control y bucles.
+RESPUESTA: B
+EXPLICACION: La recursividad SÍ consume más memoria que la iteración, porque cada llamada recursiva añade un frame a la pila de llamadas (call stack) con sus variables locales. Este es precisamente uno de sus inconvenientes. Las ventajas reales son: simplifica el código para ciertos problemas (C), evita bucles complejos (D) y es especialmente adecuada para patrones como árboles, grafos o divide y vencerás (A).
+
+PREGUNTA: Se puede definir la recursividad como:
+A: Una técnica de resolver determinados problemas siguiendo un flujo lineal, con diferentes llamadas a distintos métodos.
+B: Una técnica de resolver cualquier problema siguiendo un flujo lineal, con diferentes llamadas a distintos métodos.
+C: Una técnica de resolver determinados problemas siguiendo un flujo cíclico, extrayendo partes más pequeñas y uniéndolas en una sola.
+D: Una técnica de resolver determinados problemas siguiendo un flujo cíclico, dividiendo el problema en partes más pequeñas hasta una condición de finalización.
+RESPUESTA: D
+EXPLICACION: La recursividad es una técnica para resolver ciertos problemas (no cualquiera) mediante un flujo cíclico (el método se llama a sí mismo repetidamente) que divide el problema en subproblemas más pequeños hasta alcanzar una condición de finalización (caso base). La opción C es similar pero incorrecta porque dice "extrayendo y uniendo" en lugar de "dividiendo hasta la condición de parada".
+
+PREGUNTA: Según el código "for(int i = 100; i>0; i/=2) { }", ¿qué orden de complejidad le corresponde?
+A: O(1)
+B: O(log n)
+C: O(n³)
+D: O(n log n)
+RESPUESTA: B
+EXPLICACION: En este bucle i empieza en 100 y se divide entre 2 en cada iteración (100→50→25→12→6→3→1), lo que da unas 7 iteraciones independientemente del valor inicial. Cuando el tamaño del problema se reduce a la mitad en cada paso, la complejidad es O(log n) — el mismo patrón que la búsqueda binaria. Si el bucle fuera i-- sería O(n); si fuera i*=2 con condición i<n también sería O(log n).
