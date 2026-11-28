@@ -1,0 +1,409 @@
+{
+  "subject": "prog",
+  "unit": 15,
+  "title": "Creación de interfaces gráficas",
+  "intro": "Todas las aplicaciones deben disponer de una interfaz para que el usuario pueda interactuar con la aplicación.\n\nHasta ahora se ha interactuado con las aplicaciones mediante una consola de comandos y haciendo uso de cadenas de texto; esta forma es válida para ciertos sistemas que no requieran una parte gráfica o por temas de rendimiento. Lo cierto es que la gran mayoría de aplicaciones tienen una interfaz gráfica, aportando facilidad y sencillez a la comunicación entre el usuario y la aplicación.\n\nJava dispone de dos tecnologías, AWT y Swing, que permiten hacer diseños de interfaces gráficas para nuestras aplicaciones.",
+  "objectives": [
+    "Aprenderemos conceptos básicos del desarrollo de interfaces.",
+    "Conoceremos las librerías gráficas para el diseño.",
+    "Aprenderemos el uso de los distintos elementos gráficos en una interfaz.",
+    "Desarrollaremos conceptos de eventualidad y accionadores.",
+    "Usaremos herramientas gráficas para el desarrollo de interfaces."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "15.1. Librería AWT",
+      "short": "15.1. AWT",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Java AWT, Abstract Window Toolkit, es la librería más nativa que permite la creación de interfaces gráficas con el paquete java.awt, al darnos acceso a la clase común Component, las cuales definen los controles y la pantalla de la aplicación en desarrollo respectivamente."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "15.1.1. Contenedores y controles",
+      "short": "15.1.1. Contenedores",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La clase raíz Component contiene todos los elementos (a partir de ahora componentes) que intervienen en una interfaz gráfica. Los componentes pueden ser contenedores o controles.\n\nLos contenedores hacen uso de la clase principal Container; son componentes que definen la estructura de ventanas de una aplicación y pueden albergar otros componentes o controles en su interior. A continuación, se detallan los principales:"
+        },
+        {
+          "type": "table",
+          "headers": ["Contenedor", "Descripción"],
+          "rows": [
+            ["Windows", "Contenedor en forma de ventana sin bordes, título ni barras de menú."],
+            ["Frame", "Ventana que hace uso del contenedor Windows y tiene barra de título y menú."],
+            ["Dialog", "Ventana que hace uso del contenedor Windows y tiene borde y título."],
+            ["FileDialog", "Ventana de diálogo que permite al usuario seleccionar archivos."],
+            ["Panel", "Contenedor que hace uso de la Ventana Frame y permite agrupar controles dentro de él."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ La clase de AWT se llama Window, no «Windows»: así aparece en las diapositivas 4 y 5. Lo mismo pasa en 15.1.2: el evento es WindowEvent y el método addWindowListener, como en el código de la Imagen 2."
+        },
+        {
+          "type": "text",
+          "content": "Los controles son componentes contenidos en un contenedor que permiten definir acciones o visualizar contenido en una interfaz. Los más destacados:"
+        },
+        {
+          "type": "table",
+          "headers": ["Control", "Descripción"],
+          "rows": [
+            ["Button", "Botón con título, permite realizar ciertas acciones, como hacer click encima de él."],
+            ["Checkbox", "Botón de selección. Permite seleccionar varias opciones."],
+            ["Choice", "Desplegable con diferentes opciones."],
+            ["Label", "Etiqueta de información."],
+            ["TextField", "Campo para introducir texto."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Tanto los contenedores como los controles disponen de métodos para definir aspectos visuales o comportamientos, como, por ejemplo, las dimensiones, posición, si está visible o no, etc.\n\nImagen 1. Contenedor Frame y controles."
+        },
+        {
+          "type": "code",
+          "content": "public static void main(String[] args) {\n\n    Frame marco = new Frame();\n    marco.setSize(400,400);\n    marco.setLayout(null);\n    marco.setVisible(true);\n\n    Label label = new Label(\"Etiqueta\");\n    label.setBounds(100, 100, 100, 20);\n\n    TextField campo = new TextField();\n    campo.setBounds(200, 100, 100, 20);\n\n    Button boton = new Button(\"Botón\");\n    boton.setBounds(175, 200, 60, 40);\n\n    marco.add(label);\n    marco.add(campo);\n    marco.add(boton);\n\n}\n\n// Resultado: ventana de 400x400 con la etiqueta «Etiqueta», un campo de texto y el botón «Botón»."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "15.1.2. Eventos",
+      "short": "15.1.2. Eventos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los eventos son acciones que se producen cuando un usuario interactúa con un componente. La principal clase que contiene la funcionalidad de los eventos es EventObject y a partir de ella existen varias subclases dependiendo de la acción: ActionEvent, ComponentEvent, KeyEvent, MouseEvent, InputEvent, ItemEvent, TextEvent, WindowsEvent."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "El usuario realiza una acción concreta sobre el componente" },
+            { "year": "2", "label": "Se captura la acción concreta" },
+            { "year": "3", "label": "Se realiza la funcionalidad de la acción" },
+            { "year": "4", "label": "Se devuelven los resultados" }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para añadir un capturador de eventos al componente se realiza mediante el método addXListener(new xListener), donde X es la acción concreta: Action, Windows, etc.\n\nImagen 2. Eventos de cierre de frame y acción de botón"
+        },
+        {
+          "type": "code",
+          "content": "public static void main(String[] args) {\n\n    Frame marco = new Frame();\n    marco.setSize(400,400);\n    marco.setLayout(null);\n    marco.setVisible(true);\n\n    marco.addWindowListener(new WindowAdapter() {\n        @Override\n        public void windowClosing(WindowEvent e) {\n            marco.dispose();\n        }\n    });\n\n    Label label = new Label(\"Etiqueta\");\n    label.setBounds(100, 100, 100, 20);\n\n    TextField campo = new TextField();\n    campo.setBounds(200, 100, 100, 20);\n\n    Button boton = new Button(\"Botón\");\n\n    boton.addActionListener(new ActionListener() {\n        public void actionPerformed(ActionEvent e) {\n            campo.setText(\"Acción del botón\");\n        }\n    });\n    boton.setBounds(175, 200, 60, 40);\n\n    marco.add(label);\n    marco.add(campo);\n    marco.add(boton);\n\n}\n\n// Resultado: al pulsar «Botón», el campo de texto muestra «Acción del botón»."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "15.1.3. Layouts",
+      "short": "15.1.3. Layouts",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los contenedores pueden tener asociado un Layout, traducido como manejador de componentes. Los LayoutManager permiten modificar la localización de los componentes y su tamaño, con el fin de que estos se coloquen donde son necesarios, ya que en caso de no especificarse los componentes ocuparán una posición absoluta.\n\nExisten distintos layout de los cuales podemos hacer uso en función de nuestras necesidades."
+        },
+        {
+          "type": "table",
+          "headers": ["Layout", "Descripción"],
+          "rows": [
+            ["BorderLayout", "Permite colocar elementos en el centro de la ventana, así como en los cuatro bordes. Empezando por el superior y girando en el sentido de las agujas del reloj se denominan NORTH, SOUTH, EAST y WEST, con CENTER como el que se encuentra en el centro."],
+            ["CardLayout", "Gestiona los componentes en el mismo espacio. Se añaden en una lista y se pueden ir mostrando haciendo uso del método .next()."],
+            ["FlowLayout", "Coloca cada componente horizontalmente de izquierda a derecha. Si sobrepasa la fila comienza en la siguiente."],
+            ["GridLayout", "Similar a FlowLayout pero esta vez sigue el patrón de una tabla, yendo de izquierda a derecha y de arriba hacia abajo, distribuyendo cada elemento en filas y columnas."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Empezando por arriba y en el sentido de las agujas del reloj, el orden es NORTH, EAST, SOUTH y WEST (la Imagen 3 muestra EAST a la derecha y SOUTH abajo). El temario los enumera como NORTH, SOUTH, EAST y WEST."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 3. BorderLayout"
+        },
+        {
+          "type": "code",
+          "content": "public static void main(String[] args) {\n\n    Frame frame = new Frame();\n    frame.setSize(400,400);\n\n    BorderLayout borderLayout = new BorderLayout();\n    frame.setLayout(borderLayout);\n\n    frame.add(new Button(\"NORTH\"),BorderLayout.NORTH);\n    frame.add(new Button(\"SOUTH\"),BorderLayout.SOUTH);\n    frame.add(new Button(\"EAST\"),BorderLayout.EAST);\n    frame.add(new Button(\"WEST\"),BorderLayout.WEST);\n    frame.add(new Button(\"CENTER\"),BorderLayout.CENTER);\n\n    frame.setVisible(true);\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Imagen 4. CardLayout"
+        },
+        {
+          "type": "code",
+          "content": "public static void main(String[] args) {\n\n    Frame frame = new Frame();\n    frame.setSize(100,100);\n\n    CardLayout cardLayout = new CardLayout();\n    frame.setLayout(cardLayout);\n\n    Button button = new Button(\"Botón 1\");\n    button.addActionListener(new ActionListener() {\n        public void actionPerformed(ActionEvent e) {\n            cardLayout.next(frame);\n        }\n    });\n    frame.add(button);\n    Button button2 = new Button(\"Botón 2\");\n\n    button2.addActionListener(new ActionListener() {\n        public void actionPerformed(ActionEvent e) {\n            cardLayout.next(frame);\n        }\n    });\n    frame.add(button2);\n\n    frame.setVisible(true);\n\n}\n\n// Resultado: se ve «Botón 1»; al pulsarlo pasa a «Botón 2»."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 5. FlowLayout"
+        },
+        {
+          "type": "code",
+          "content": "public static void main(String[] args) {\n\n    Frame frame = new Frame();\n    frame.setSize(100,100);\n\n    FlowLayout flowLayout = new FlowLayout();\n    frame.setLayout(flowLayout);\n\n    frame.add(new Button(\"1\"));\n    frame.add(new Button(\"2\"));\n    frame.add(new Button(\"3\"));\n    frame.add(new Button(\"4\"));\n    frame.add(new Button(\"5\"));\n\n\n    frame.setVisible(true);\n\n}\n\n// Resultado: botones 1, 2, 3 y 4 en la primera fila y el 5 en la siguiente."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 6. GridLayout"
+        },
+        {
+          "type": "code",
+          "content": "public static void main(String[] args) {\n\n    Frame frame = new Frame();\n    frame.setSize(100,100);\n\n    GridLayout GridLayout = new GridLayout();\n    GridLayout.setColumns(2);\n    GridLayout.setRows(3);\n    frame.setLayout(GridLayout);\n\n    frame.add(new Button(\"1\"));\n    frame.add(new Button(\"2\"));\n    frame.add(new Button(\"3\"));\n    frame.add(new Button(\"4\"));\n    frame.add(new Button(\"5\"));\n\n    frame.setVisible(true);\n\n}\n\n// Resultado: tabla de 3 filas y 2 columnas: 1 2 / 3 4 / 5."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "15.1.4. Menús",
+      "short": "15.1.4. Menús",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Otro componente disponible son los menús. Los menús se sitúan en la parte de arriba de la ventana y permiten organizar acciones de la aplicación. La clase principal para desarrollar un menú es MenuComponent y sus posibles controles son: MenuBar, Menu, MenuItem, MenuShortcut, PopupMenu, CheckboxMenuItem.\n\nImagen 7. Ejemplo de menú"
+        },
+        {
+          "type": "code",
+          "content": "public static void main(String[] args) {\n\n    Frame frame = new Frame();\n    frame.setSize(220,200);\n    frame.setVisible(true);\n\n    MenuBar menuBar = new MenuBar();\n\n    Menu menuFile = new Menu(\"File\");\n    MenuItem itemNew = new MenuItem(\"New\");\n    MenuItem itemOpen = new MenuItem(\"Open\");\n    MenuItem itemSave = new MenuItem(\"Save\");\n    menuFile.add(itemNew);\n    menuFile.add(itemOpen);\n    menuFile.add(itemSave);\n\n    Menu menuEdit = new Menu(\"Edit\");\n    MenuItem itemSelectA = new MenuItem(\"Select All\");\n    menuEdit.add(itemSelectA);\n\n    Menu menuExit = new Menu(\"Exit\");\n\n    menuBar.add(menuFile);\n    menuBar.add(menuEdit);\n    menuBar.add(menuExit);\n\n    frame.setMenuBar(menuBar);\n\n}\n\n// Resultado: barra con File, Edit y Exit; File despliega New, Open y Save."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "15.2. Librería Swing",
+      "short": "15.2. Swing",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Swing es una evolución de AWT que incorpora nuevas herramientas al tiempo que elimina algunas limitaciones, dándonos una mayor libertad de trabajo. La principal diferencia es que Swing dispone de todos los controles e incluso puede definir nuevos permitiendo desde Java que los pueda manejar; en cambio, AWT usa los controles nativos del sistema operativo sin poder hacerlos propios.\n\nLa gran mayoría de componentes descritos para AWT existen para Swing y se pueden diferenciar al apreciar la letra J delante del nombre de la clase del componente. Por ejemplo, JButton es de Swing y Button de AWT.\n\nEl paquete para el uso de Swing es javax.swing."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "15.2.1. Contenedores y controles",
+      "short": "15.2.1. Contenedores",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Swing también se distinguen entre contenedores y controles. La gran mayoría son los mismos que AWT solo añadiendo la letra J delante."
+        },
+        {
+          "type": "table",
+          "headers": ["Contenedor", "Descripción"],
+          "rows": [
+            ["JFrame", "Ventana que hace uso del contenedor Windows y tiene barra de título y menú."],
+            ["JDialog", "Ventana que hace uso del contenedor Windows y tiene borde y título."],
+            ["JPanel", "Contenedor que hace uso de la Ventana Frame y permite agrupar controles dentro de él."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "A parte de los controles de AWT se amplía con los siguientes:"
+        },
+        {
+          "type": "table",
+          "headers": ["Control", "Descripción"],
+          "rows": [
+            ["JComboBox", "Lista de opciones seleccionables."],
+            ["JColorChooser", "Permite seleccionar una paleta de colores."],
+            ["JPasswordField", "Es un campo de texto, pero lo que se escriba se oculta con «*»."],
+            ["JProgressBar", "Una barra de progreso."],
+            ["JTable", "Representa una tabla para mostrar datos."],
+            ["JTabbedPane", "Agrupación de pestañas y por cada pestaña una agrupación de controles."],
+            ["JTree", "Representa una estructura en jerarquía."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ En el PDF y en la Síntesis aparece «JPaswordFiel»; la clase es JPasswordField, como en el código de la Imagen 8."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 8. JFrame con diferentes controladores"
+        },
+        {
+          "type": "code",
+          "content": "public static void main(String[] args) {\n\n    JFrame jFrame =  new JFrame();\n    jFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n    jFrame.setSize(200,200);\n    jFrame.setVisible(true);\n\n    JTabbedPane panelSolapas = new JTabbedPane();\n    JPanel jPanel1 = new JPanel();\n\n    JLabel JLabel = new JLabel(\"JLabel1\");\n    JTextField campo = new JTextField(\"JTextField\");\n    JLabel JLabel1 = new JLabel(\"JPasswordField\");\n    JPasswordField passwordField = new JPasswordField(\"JPasswordField\");\n    JButton boton = new JButton(\"Botón\");\n\n    jPanel1.add(JLabel);\n    jPanel1.add(campo);\n    jPanel1.add(JLabel1);\n    jPanel1.add(passwordField);\n    jPanel1.add(boton);\n\n    panelSolapas.add(\"Pestaña1\", jPanel1);\n\n    JPanel jPanel2 = new JPanel();\n    DefaultMutableTreeNode raiz = new DefaultMutableTreeNode(\"JTree\");\n    DefaultMutableTreeNode n1 = new DefaultMutableTreeNode(\"Node 1\");\n    DefaultMutableTreeNode ns1 = new DefaultMutableTreeNode(\"Node 1.1\");\n    raiz.add(n1);\n    n1.add(ns1);\n    JTree arbol = new JTree(raiz);\n    jPanel2.add(arbol);\n\n    JProgressBar progressBar = new JProgressBar(0,100);\n    progressBar.setValue(25);\n    jPanel2.add(progressBar);\n\n    panelSolapas.add(\"Pestaña2\",jPanel2);\n\n    jFrame.getContentPane().add(panelSolapas);\n\n}\n\n// Resultado: dos pestañas. Pestaña1: JLabel1, JTextField, JPasswordField (oculto con puntos) y Botón. Pestaña2: el árbol JTree > Node 1 y una barra de progreso al 25 %."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "15.2.2. Eventos",
+      "short": "15.2.2. Eventos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El procedimiento de eventos es idéntico a AWT. Mirar el punto 15.1.2."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "15.2.3. Layouts",
+      "short": "15.2.3. Layouts",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Igual que sucedía en AWT, los layouts cumplen la misma funcionalidad de organización de los controles de un contenedor. Existen los mismos Layouts que en AWT y para Swing vamos a explicar los nuevos layouts más usados.\n\nGridBagLayout\n\nEs mucho más flexible que GridLayout, permitiendo colocar cada componente en la celda deseada de una cuadrícula ya hecha, al tiempo que se le asocia otro componente de tipo GridBagConstraints. Las columnas y filas de la cuadrícula se encuentran numeradas comenzando desde cero.\n\nImagen 9. GridBagLayout: en el editor gráfico se elige la celda («column 6, row 3») y el componente «New button» queda colocado en ella."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "15.2.4. Modificando la apariencia",
+      "short": "15.2.4. Apariencia",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Swing permite cambiar la apariencia con que se muestran los controles. Esta característica se denomina Look & Feel y es posible cambiarla a 5 estilos predefinidos:\n• MetalLookAndFeel\n• NimbusLookAndFeel\n• MotifLookAndFeel\n• WindowsLookAndFeel\n• WindowsClassicLookAndFeel\n\nEl estilo por defecto es el MetalLookAndFeel y es posible cambiarlo con la siguiente línea: UIManager.setLookAndFeel(estilo)\n\nImagen 10. Aplicación de estilos"
+        },
+        {
+          "type": "code",
+          "content": "public static void main(String[] args) {\n\n    JFrame frame = new JFrame();\n    frame.setBounds(100, 100, 450, 300);\n    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n    frame.getContentPane().setLayout(null);\n\n    try {\n        UIManager.setLookAndFeel(\"com.sun.java.swing.plaf.motif.MotifLookAndFeel\");\n\n    } catch (ClassNotFoundException | InstantiationException | IllegalAccessException\n            | UnsupportedLookAndFeelException e2) {\n        e2.printStackTrace();\n    }\n\n    JLabel lblNewLabel = new JLabel(\"JLabel\");\n    lblNewLabel.setBounds(74, 64, 81, 39);\n\n    JTextField txtJtextfield = new JTextField();\n    txtJtextfield.setText(\"JTextField\");\n    txtJtextfield.setBounds(176, 61, 119, 42);\n    txtJtextfield.setColumns(10);\n\n    JButton btnNewButton = new JButton(\"JButton\");\n    btnNewButton.setBounds(113, 123, 131, 42);\n\n    frame.getContentPane().add(lblNewLabel);\n    frame.getContentPane().add(txtJtextfield);\n    frame.getContentPane().add(btnNewButton);\n\n    frame.setVisible(true);\n\n}\n\n// La imagen muestra la misma ventana con tres estilos:\n// javax.swing.plaf.metal.MetalLookAndFeel\n// com.sun.java.swing.plaf.windows.WindowsLookAndFeel\n// com.sun.java.swing.plaf.motif.MotifLookAndFeel"
+        },
+        {
+          "type": "text",
+          "content": "Otra posibilidad para cambiar el aspecto de algunos controles es incrustar código HTML embebido. De esta forma es posible aplicar los estilos procedentes de HTML a nuestros controles.\n\nImagen 11. Estilos con HTML"
+        },
+        {
+          "type": "code",
+          "content": "public static void main(String[] args) {\n\n    JFrame frame = new JFrame();\n    frame.setBounds(100, 100, 400, 400);\n    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n    frame.getContentPane().setLayout(null);\n\n    String html = \"<html>\"\n                + \"<p>\"\n                + \"<font face=\\\"Comic Sans MS,arial,verdana\\\" size=\\\"5\\\" color=\\\"green\\\">Ejemplo de estilo HTML</font>\"\n                + \"</p>\"\n                + \"</html>\";\n\n    JLabel lblNewLabel = new JLabel(html);\n    lblNewLabel.setBounds(74, 64, 350, 150);\n\n    frame.getContentPane().add(lblNewLabel);\n\n    frame.setVisible(true);\n\n}\n\n// Resultado: «Ejemplo de estilo HTML» en verde y con la fuente Comic Sans MS."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "15.3. Herramientas gráficas",
+      "short": "15.3. Herramientas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Trabajar directamente interfaces gráficas es costoso debido a la cantidad de código que se genera, la multitud de controles y propiedades que existen. Existen herramientas gráficas que nos facilitan esta tarea permitiendo hacer drag and drop de los controles y que se genere automáticamente el código.\n\nPor defecto NetBeans ya tiene un módulo que nos ofrece tener la herramienta gráfica para el desarrollo de interfaces. Con Eclipse, si no lleva el módulo instalado, será necesario instalarnos la herramienta WindowBuilder desde el Marketplace ubicado en el menú de ayuda."
+        },
+        {
+          "type": "table",
+          "headers": ["IDE", "Herramienta gráfica"],
+          "rows": [
+            ["NetBeans", "No necesita instalación. Está incorporado en el IDE. Se habilita al generar un fichero fuente del tipo Swing o AWT."],
+            ["Eclipse", "WindowBuilder. Instalación: Help/Eclipse Marketplace. Se habilita al pulsar botón secundario sobre el fichero fuente y elegir Open With WindowBuilder Editor."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Imagen 12. Instalación WindowBuilder desde Eclipse: en Eclipse Marketplace se busca «windows builder» y aparece WindowBuilder 1.9.8 (Eclipse Foundation), ya instalado.\n\nIndependientemente de que se use NetBeans o Eclipse, el funcionamiento de la herramienta gráfica es idéntico. Por cada clase nos permitirá tener dos pestañas activas, una vista de código (Source) y una vista gráfica (Design)."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 13. Pestaña Design del modo gráfico para diseño de interfaces: a la izquierda Structure (Components: frame > getContentPane() con lblNewLabel, txtJtextfield y btnNewButton) y Properties; en el centro la Palette (System, Containers, Layouts, Components…); a la derecha la ventana en diseño."
+        },
+        {
+          "type": "text",
+          "content": "Imagen 14. Pestaña Source para diseño de interfaces (código generado en Estilos.java; la captura llega hasta la línea 47):"
+        },
+        {
+          "type": "code",
+          "content": "package com.main;\n\nimport java.awt.EventQueue;\n\npublic class Estilos {\n\n    private JFrame frame;\n    private JTextField txtJtextfield;\n\n    /**\n     * Launch the application.\n     */\n    public static void main(String[] args) {\n        EventQueue.invokeLater(new Runnable() {\n            public void run() {\n                try {\n                    Estilos window = new Estilos();\n                    window.frame.setVisible(true);\n                } catch (Exception e) {\n                    e.printStackTrace();\n                }\n            }\n        });\n    }\n\n    /**\n     * Create the application.\n     */\n    public Estilos() {\n        initialize();\n    }\n\n    /**\n     * Initialize the contents of the frame.\n     */\n    private void initialize() {\n        frame = new JFrame();\n        frame.setBounds(100, 100, 450, 300);"
+        },
+        {
+          "type": "text",
+          "content": "Como se puede ver en las imágenes anteriores, en la pestaña Design existen tres partes de edición:\n• Una paleta con los principales contenedores y controles, pudiendo hacer drag and drop de cada uno de ellos sobre la ventana.\n• A la vez, por el contenedor o control seleccionado podemos ver sus propiedades para poder aplicar estilos y los eventos que pueden producir.\n• Y a modo resumen tenemos una jerarquía de todos los contenedores y controles que contiene la ventana activa.\n\nAutomáticamente, por cada acción que se realice en el modo gráfico se genera el código correspondiente en la pestaña Source.\n\nEs posible trabajar directamente tanto sobre la pestaña Design como sobre Source; cualquier cambio que se realice se replica en ambas pestañas."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "AWT", "def": "Abstract Window Toolkit. Librería más nativa de Java para la creación de interfaces gráficas, con el paquete java.awt." },
+    { "term": "Swing", "def": "Evolución de AWT que incorpora nuevas herramientas al tiempo que elimina algunas limitaciones. Paquete javax.swing; sus componentes empiezan por J." },
+    { "term": "Contenedor", "def": "Componente que define la estructura de ventanas de una aplicación y puede albergar otros componentes o controles en su interior. Usa la clase principal Container." },
+    { "term": "Control", "def": "Componente contenido en un contenedor que permite definir acciones o visualizar contenido en una interfaz." },
+    { "term": "Evento", "def": "Acción que se produce cuando un usuario interactúa con un componente. La clase principal es EventObject." },
+    { "term": "Listener", "def": "Elemento que capta un evento producido, por ejemplo, pulsando un botón, e inicia la acción consecuente." },
+    { "term": "Layout", "def": "Manejador de componentes: permite modificar la localización de los componentes y su tamaño; si no se especifica, los componentes ocupan una posición absoluta." },
+    { "term": "Look & Feel", "def": "Característica de Swing que permite cambiar la apariencia con que se muestran los controles." },
+    { "term": "Design", "def": "Pestaña de IDE como NetBeans o Eclipse donde podemos diseñar una interfaz mediante el empleo de una interfaz gráfica." },
+    { "term": "Source", "def": "Pestaña de IDE como NetBeans o Eclipse donde podemos diseñar una interfaz mediante el empleo de una vista de código." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué paquete usa Swing?",
+      "options": ["java.awt", "javax.swing", "java.swing.ui", "javax.awt"],
+      "correct": 1,
+      "explanation": "El paquete para el uso de Swing es javax.swing; AWT usa java.awt."
+    },
+    {
+      "question": "¿Cómo se distinguen los componentes de Swing de los de AWT?",
+      "options": ["Llevan la letra J delante del nombre", "Terminan en Swing", "Empiezan por S", "No se distinguen"],
+      "correct": 0,
+      "explanation": "Se pueden diferenciar al apreciar la letra J delante del nombre de la clase del componente: JButton es de Swing y Button de AWT."
+    },
+    {
+      "question": "¿Qué clase principal usan los contenedores?",
+      "options": ["EventObject", "MenuComponent", "Container", "LayoutManager"],
+      "correct": 2,
+      "explanation": "Los contenedores hacen uso de la clase principal Container."
+    },
+    {
+      "question": "¿Qué ocurre si un contenedor no tiene layout?",
+      "options": ["No se puede mostrar", "Usa siempre BorderLayout", "Lanza una excepción", "Los componentes ocupan una posición absoluta"],
+      "correct": 3,
+      "explanation": "En caso de no especificarse un layout, los componentes ocuparán una posición absoluta."
+    },
+    {
+      "question": "¿Qué layout coloca los componentes de izquierda a derecha y pasa a la fila siguiente si no caben?",
+      "options": ["FlowLayout", "BorderLayout", "CardLayout", "GridBagLayout"],
+      "correct": 0,
+      "explanation": "FlowLayout coloca cada componente horizontalmente de izquierda a derecha; si sobrepasa la fila comienza en la siguiente."
+    },
+    {
+      "question": "¿Qué layout muestra los componentes en el mismo espacio, uno tras otro, con .next()?",
+      "options": ["GridLayout", "CardLayout", "FlowLayout", "BorderLayout"],
+      "correct": 1,
+      "explanation": "CardLayout gestiona los componentes en el mismo espacio; se añaden en una lista y se pueden ir mostrando con el método .next()."
+    },
+    {
+      "question": "¿Qué método añade un capturador de eventos de acción a un botón?",
+      "options": ["setActionCommand()", "addEvent()", "addActionListener()", "setListener()"],
+      "correct": 2,
+      "explanation": "Para añadir un capturador de eventos se usa addXListener(new xListener), donde X es la acción concreta; para la acción del botón, addActionListener (Imagen 2)."
+    },
+    {
+      "question": "¿Cuál es el Look & Feel por defecto de Swing?",
+      "options": ["NimbusLookAndFeel", "MotifLookAndFeel", "WindowsLookAndFeel", "MetalLookAndFeel"],
+      "correct": 3,
+      "explanation": "El estilo por defecto es MetalLookAndFeel y se cambia con UIManager.setLookAndFeel(estilo)."
+    },
+    {
+      "question": "¿Qué layout de Swing coloca cada componente en una celda concreta usando GridBagConstraints?",
+      "options": ["GridBagLayout", "GridLayout", "CardLayout", "FlowLayout"],
+      "correct": 0,
+      "explanation": "GridBagLayout es más flexible que GridLayout: coloca cada componente en la celda deseada asociándole un GridBagConstraints; filas y columnas se numeran desde cero."
+    },
+    {
+      "question": "¿Qué herramienta hay que instalar en Eclipse para diseñar interfaces de forma gráfica?",
+      "options": ["Marketplace", "NetBeans", "WindowBuilder", "Look & Feel"],
+      "correct": 2,
+      "explanation": "Con Eclipse, si no lleva el módulo instalado, hay que instalar WindowBuilder desde el Marketplace del menú de ayuda; NetBeans ya lo trae."
+    }
+  ],
+  "_sources": {
+    "intro": "PDF principal p.3",
+    "objectives": "PDF principal p.3",
+    "s1": "p.4 (+ diap. 4-5 para el ⚠)",
+    "s2": "p.4 (+ diap. 4-5 para el ⚠)",
+    "s3": "p.5",
+    "s4": "pp.6-7",
+    "s5": "pp.6-7",
+    "s6": "p.8",
+    "s7": "pp.8-9",
+    "s8": "p.9",
+    "s9": "p.9",
+    "s10": "p.10",
+    "s11": "pp.11-12 + diap. 3",
+    "glossary": "PDF principal + Síntesis («Conceptos fundamentales»)"
+  }
+}
