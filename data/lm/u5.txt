@@ -1,0 +1,79 @@
+PREGUNTA: ¿Cuál es el símbolo faltante, marcado con (...), en esta etiqueta xsl: <xsl(...)value-of?
+A: =, igual.
+B: ?, interrogación.
+C: _, barra baja.
+D: :, dos puntos.
+RESPUESTA: D
+EXPLICACION: La sintaxis correcta de la etiqueta es <xsl:value-of>, donde los dos puntos (:) separan el prefijo del espacio de nombres "xsl" del nombre local del elemento "value-of". Este es el patrón estándar en XML para los prefijos de namespace: prefijo:nombreLocal. La etiqueta <xsl:value-of select="expresión"/> extrae y muestra el valor de texto de un nodo seleccionado mediante una expresión XPath.
+
+PREGUNTA: El concepto de paquete en XSLT:
+A: No existe en XSLT.
+B: Se introduce en la versión 2.0.
+C: Se introduce en la versión 3.0.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: B
+EXPLICACION: Los paquetes (packages) se introducen en XSLT 2.0, permitiendo agrupar y reutilizar componentes de hojas de estilo de forma modular. XSLT 1.0 (1999) no tenía este concepto; XSLT 2.0 (2007) lo introdujo junto con otras mejoras como tipos de datos XPath 2.0 y funciones de agrupación; XSLT 3.0 (2017) amplió los paquetes con visibilidad pública/privada y mejor soporte para streaming.
+
+PREGUNTA: En las hojas de estilo XSL, el símbolo / en solitario indica:
+A: Un comentario.
+B: Un atributo.
+C: Un valor.
+D: Todos los anteriores son correctos.
+RESPUESTA: C
+EXPLICACION: En XSL/XPath, el símbolo "/" en solitario representa el nodo raíz del documento (el valor desde la raíz). Como separador de ruta indica un paso de navegación (hijo directo), pero solo (sin nada antes ni después) selecciona el nodo documento completo. Los comentarios en XSL se escriben con <!-- --> y los atributos se seleccionan con el símbolo @.
+
+PREGUNTA: La etiqueta <xsl:choose> permite:
+A: Delimitar un elemento seleccionado.
+B: Seleccionar un elemento seleccionado.
+C: Seleccionar diversos elementos.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: C
+EXPLICACION: <xsl:choose> es la estructura condicional múltiple de XSLT, equivalente al switch/case de otros lenguajes. Contiene múltiples <xsl:when test="condición"> (cada uno con su condición) y un <xsl:otherwise> final para el caso por defecto. Permite seleccionar entre diversos elementos o salidas según diferentes condiciones, a diferencia de <xsl:if> que solo gestiona una condición simple.
+
+PREGUNTA: La transformación XSLT da como resultado:
+A: Un solo documento de salida.
+B: Dos documentos de salida.
+C: Tres documentos de salida.
+D: XSLT no produce transformaciones.
+RESPUESTA: A
+EXPLICACION: Una transformación XSLT toma como entrada un documento XML y una hoja de estilo XSL, y produce un único documento de salida. Ese documento puede ser HTML (para presentación web), XML (para conversión de formatos), texto plano, o cualquier otro formato de texto. XSLT 2.0 introdujo <xsl:result-document> para generar múltiples ficheros de salida, pero la transformación principal sigue siendo un único árbol de resultado.
+
+PREGUNTA: Oxygen XML Editor permite:
+A: La edición estructurada de XML.
+B: El empleo de herramientas de validación.
+C: Depuración de XSLT.
+D: Todas las anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: Oxygen XML Editor es un IDE completo para XML que integra las tres funcionalidades: edición estructurada (con vista en árbol, texto y autor), validación contra DTD y XML Schema con resaltado de errores en tiempo real, y depuración de transformaciones XSLT con breakpoints, inspección de variables y seguimiento paso a paso. Es la herramienta profesional de referencia para trabajar con XML/XSLT/XQuery.
+
+PREGUNTA: Saxon es:
+A: Es un procesador XSLT.
+B: Una herramienta para validar con XML.
+C: Una herramienta para trabajar con XHTML.
+D: Ninguna de las anteriores, Saxon no existe.
+RESPUESTA: A
+EXPLICACION: Saxon es el procesador XSLT y XQuery de referencia, desarrollado por Saxonica. Existe en varias ediciones: Saxon-HE (Home Edition, open source), Saxon-PE (Professional) y Saxon-EE (Enterprise). Implementa XSLT 2.0 y 3.0, XPath 2.0/3.0 y XQuery. Se usa desde línea de comandos, como librería Java/C# o integrado en editores como Oxygen XML Editor. No es un validador ni una herramienta XHTML.
+
+PREGUNTA: Una style sheet es:
+A: Una hoja de estilo.
+B: Un estilo de escritura.
+C: Un estilo de codificación.
+D: Es style sheeps no style sheets.
+RESPUESTA: A
+EXPLICACION: Style sheet (hoja de estilo) es el término inglés para los archivos que definen cómo se presenta o transforma un documento. En el contexto de XML: XSL (eXtensible Stylesheet Language) es el lenguaje de hojas de estilo para XML, que engloba XSLT (transformación) y XSL-FO (formateo para impresión). La opción D es incorrecta tanto en el nombre ("sheeps" no existe) como en el concepto.
+
+PREGUNTA: XSL-FOR son las siglas de:
+A: Extensible stylesheet language formatting.
+B: Extensible stylesheet language formatting objects reload.
+C: XML stylesheets language for transformation.
+D: XSL-FOR no existe.
+RESPUESTA: D
+EXPLICACION: XSL-FOR no existe como acrónimo. Las siglas correctas relacionadas son: XSL = eXtensible Stylesheet Language; XSLT = XSL Transformations; XSL-FO = XSL Formatting Objects (para generar documentos paginados como PDF). XSL-FOR es un término inventado que no forma parte del estándar W3C. No debe confundirse con XSL-FO, que sí existe y se usa para maquetación de documentos impresos.
+
+PREGUNTA: XSLT requiere la entrada de:
+A: Una hoja de estilo.
+B: Dos hojas de estilo.
+C: Una hoja de estilo y un documento XML.
+D: Dos documentos XML.
+RESPUESTA: C
+EXPLICACION: El procesador XSLT necesita exactamente dos entradas: el documento XML fuente (los datos a transformar) y la hoja de estilo XSL (las instrucciones de transformación). Con ambas entradas produce un documento de salida. La hoja de estilo sola no tiene datos que transformar, y dos documentos XML sin hoja de estilo no tienen instrucciones de transformación; ambos son imprescindibles.
