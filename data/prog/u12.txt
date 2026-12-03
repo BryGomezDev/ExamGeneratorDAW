@@ -1,0 +1,79 @@
+PREGUNTA: ¿Cómo podemos comprobar si un fichero o directorio existe?
+A: Usando isFile()
+B: Usando isDirectory()
+C: Usando exists()
+D: Usando getPath()
+RESPUESTA: C
+EXPLICACION: El método exists() de la clase File devuelve true si el fichero o directorio existe en el sistema de archivos, independientemente de si es un fichero o un directorio. isFile() comprueba si existe Y es un fichero regular; isDirectory() comprueba si existe Y es un directorio; getPath() simplemente devuelve la ruta como String sin comprobar nada. exists() es la comprobación genérica de existencia.
+
+PREGUNTA: Con FileWriter podemos:
+A: Escribir para un flujo de caracteres.
+B: Escribir para un flujo de bytes.
+C: Escribir para un flujo predeterminado.
+D: Escribir o leer un flujo de bytes.
+RESPUESTA: A
+EXPLICACION: FileWriter es una clase de escritura orientada a caracteres (extiende OutputStreamWriter → Writer). Escribe texto carácter a carácter en un fichero, manejando automáticamente la codificación de caracteres. Para flujos de bytes se usa FileOutputStream. FileWriter no lee (solo escribe) y no trabaja con bytes directamente. Suele combinarse con BufferedWriter para mejorar el rendimiento.
+
+PREGUNTA: En Java un flujo se denomina:
+A: Flush
+B: Stream
+C: Eoa
+D: Ninguna de las anteriores.
+RESPUESTA: B
+EXPLICACION: En Java, un flujo de datos se denomina Stream (corriente o flujo en inglés). Los streams representan una secuencia de datos que fluyen desde una fuente hasta un destino. Flush es una operación (vaciar el búfer), no un flujo. Java organiza sus flujos en la jerarquía de clases del paquete java.io: InputStream/OutputStream para bytes y Reader/Writer para caracteres.
+
+PREGUNTA: Es habitual trabajar directamente con ficheros de tipo de datos:
+A: De bytes o caracteres.
+B: De enteros.
+C: De cadena de caracteres.
+D: De hexadecimal.
+RESPUESTA: A
+EXPLICACION: Los dos tipos fundamentales de flujos de ficheros en Java son: flujos de bytes (InputStream/OutputStream y subclases como FileInputStream/FileOutputStream), para datos binarios como imágenes o archivos ejecutables; y flujos de caracteres (Reader/Writer y subclases como FileReader/FileWriter), para texto. Los enteros, cadenas y hexadecimal son tipos de datos, no tipos de flujo de fichero.
+
+PREGUNTA: La serialización consiste en:
+A: Guardar y leer datos de tipo primitivo en un fichero.
+B: Guardar y leer objetos de un fichero.
+C: Guardar y leer serie de datos en un fichero.
+D: Guardar y leer cadena de caracteres.
+RESPUESTA: B
+EXPLICACION: La serialización en Java es el mecanismo para convertir un objeto completo en una secuencia de bytes para guardarlo en un fichero o enviarlo por red, y la deserialización hace el proceso inverso (reconstruir el objeto). Para serializar, la clase debe implementar la interfaz Serializable. Se usa ObjectOutputStream para escribir y ObjectInputStream para leer. No es para primitivos sueltos ni para texto plano.
+
+PREGUNTA: Las etapas de la utilización de flujos son:
+A: Transmisión y cierre.
+B: Apertura, transmisión y cierre.
+C: Apertura y transmisión.
+D: Ninguna de las anteriores.
+RESPUESTA: B
+EXPLICACION: El ciclo de vida completo de un flujo tiene tres etapas obligatorias: apertura (crear el objeto stream, que establece la conexión con el fichero o recurso), transmisión (leer o escribir datos) y cierre (llamar a close(), que libera el recurso del sistema operativo). Olvidar el cierre provoca fugas de recursos. Java 7 introdujo try-with-resources para garantizar el cierre automático.
+
+PREGUNTA: Los flujos predeterminados:
+A: Son flujos que ya están creados y no es necesario definirlos.
+B: Son flujos no habituales.
+C: Son flujos que hay que crearlos y definirlos.
+D: Ninguna de las anteriores.
+RESPUESTA: A
+EXPLICACION: Java tiene tres flujos predeterminados (estándar) ya disponibles sin necesidad de crearlos: System.in (entrada estándar, teclado), System.out (salida estándar, consola) y System.err (salida de error, consola). Son instancias de InputStream y PrintStream disponibles desde el inicio del programa. Son los flujos más habituales en aplicaciones de consola y no requieren apertura ni cierre explícito.
+
+PREGUNTA: Para crear un directorio usaremos:
+A: createNewFile()
+B: createDirectory()
+C: File(String ruta)
+D: mkdir()
+RESPUESTA: D
+EXPLICACION: El método mkdir() de la clase File crea el directorio representado por la ruta del objeto File. Devuelve true si lo creó con éxito. Para crear directorios intermedios que no existan, se usa mkdirs() (con s). createNewFile() crea un fichero vacío (no un directorio). File(String ruta) solo crea el objeto Java que representa la ruta, sin crear nada en el sistema de archivos. createDirectory() no existe en java.io.File.
+
+PREGUNTA: ¿Qué clase se utilizará para acceder directamente a una parte de un fichero?
+A: FileReader
+B: RandomAccessFile
+C: BufferedReader
+D: File
+RESPUESTA: B
+EXPLICACION: RandomAccessFile permite acceder a cualquier posición de un fichero directamente mediante el método seek(long pos), sin necesidad de leer desde el principio. Es útil para ficheros de acceso aleatorio donde se necesita leer o escribir en posiciones concretas. FileReader y BufferedReader solo permiten lectura secuencial. File representa la ruta pero no tiene capacidad de lectura/escritura directa.
+
+PREGUNTA: ¿Qué clasificaciones se pueden encontrar en los flujos?
+A: Según el tipo de datos, dirección del flujo y la forma de acceso.
+B: Según el canal del medio y la codificación.
+C: Según el uso al que está destinado.
+D: Según su acceso.
+RESPUESTA: A
+EXPLICACION: Los flujos en Java se clasifican por tres criterios: tipo de datos (bytes con InputStream/OutputStream, o caracteres con Reader/Writer), dirección del flujo (entrada/input para leer, salida/output para escribir) y forma de acceso (secuencial, que lee de principio a fin, o aleatorio, con RandomAccessFile que permite seek). Esta triple clasificación estructura toda la jerarquía de clases del paquete java.io.

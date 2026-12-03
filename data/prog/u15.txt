@@ -1,0 +1,80 @@
+PREGUNTA: AWT:
+A: Es una librería anterior que ha permitido la creación de otras como Swing.
+B: AWT y Swing se encuentran al mismo nivel, sin influenciarse la una a la otra.
+C: AWT es una evolución de Swing.
+D: Ninguna de las anteriores es correcta
+RESPUESTA: A
+EXPLICACION: AWT (Abstract Window Toolkit) es la librería gráfica original de Java, incluida desde Java 1.0, que usa componentes nativos del sistema operativo. Swing se construyó sobre AWT como una evolución más potente y portable, con componentes dibujados en Java (ligeros) en lugar de nativos. Por eso AWT es anterior y base de Swing, no al revés. La opción C invierte incorrectamente la relación temporal.
+
+PREGUNTA: Coloca cada componente horizontalmente de izquierda a derecha. Si sobrepasa la fila comienza en la siguiente.:
+A: BorderLayout.
+B: CardLayout.
+C: FlowLayout.
+D: GridLayout.
+RESPUESTA: C
+EXPLICACION: FlowLayout es el gestor de disposición que coloca los componentes en fila horizontal de izquierda a derecha, y cuando no caben más en la fila actual, pasa a la siguiente. Es el layout por defecto de los JPanel. BorderLayout divide el contenedor en 5 zonas (Norte, Sur, Este, Oeste, Centro). CardLayout muestra un componente a la vez como cartas. GridLayout organiza en cuadrícula de filas y columnas iguales.
+
+PREGUNTA: Deberemos instalar WindowBuilder si:
+A: NetBeans no cuenta con un módulo para la herramienta gráfica.
+B: Eclipse no cuenta con un módulo para la herramienta gráfica.
+C: MySQL no cuenta con un módulo para la herramienta gráfica.
+D: Ninguna de las anteriores.
+RESPUESTA: B
+EXPLICACION: WindowBuilder es un plugin de diseño visual de interfaces gráficas para Eclipse. Eclipse no incluye un editor visual de interfaces Swing/AWT de forma nativa, por lo que hay que instalar WindowBuilder como plugin adicional. NetBeans sí incluye su propio editor visual GUI (Matisse) de forma integrada. MySQL es un gestor de base de datos y no tiene relación con herramientas gráficas Java.
+
+PREGUNTA: Elemento que capta un evento producido, por ejemplo, pulsando un botón, e inicia la acción consecuente:
+A: Driver.
+B: Listener.
+C: Writer.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: B
+EXPLICACION: Un Listener (escuchador) es una interfaz que implementa el patrón Observer para capturar y responder a eventos de la interfaz gráfica. Por ejemplo, ActionListener captura clics en botones, MouseListener captura eventos del ratón, KeyListener captura pulsaciones de teclado. Se registra en un componente con addXxxListener(). Driver es para bases de datos y Writer es para escritura de ficheros.
+
+PREGUNTA: GridBagLayout:
+A: No existe.
+B: Es de AWT.
+C: Es de Swing.
+D: Aparece en ambos.
+RESPUESTA: C
+EXPLICACION: GridBagLayout es el gestor de layout más flexible y complejo de Swing, que permite colocar componentes en una cuadrícula irregular con control preciso sobre posición, tamaño y márgenes mediante objetos GridBagConstraints. Pertenece al paquete java.awt pero se usa principalmente en contextos Swing, ya que AWT usa sus propios layouts más simples. El temario lo clasifica como de Swing.
+
+PREGUNTA: Los componentes con una letra J delante del nombre:
+A: Necesitan la instalación de ambas librerías AWT y Swing.
+B: Requieren ser incorporados mediante código.
+C: Son componentes de prueba, se verán en la IDE, pero no en la interfaz real.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: D
+EXPLICACION: Los componentes con J inicial (JButton, JLabel, JTextField, JFrame, etc.) son los componentes ligeros de Swing. No requieren instalar librerías adicionales (están incluidas en el JDK), pueden añadirse tanto visualmente en el editor como por código, y son componentes reales que aparecen tanto en la IDE como en la aplicación ejecutada. Ninguna de las opciones A, B o C describe correctamente su naturaleza.
+
+PREGUNTA: Los eventos de Swing se diferencian en los de AWT en que:
+A: Deben incluir una J inicial.
+B: No requieren listener.
+C: Requieren que se diseñen en la pestaña Design.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: D
+EXPLICACION: Los eventos de Swing y AWT funcionan con el mismo mecanismo de listeners y no se diferencian en las formas que describen las opciones. Ambos usan listeners (ActionListener, MouseListener, etc.). Los eventos no tienen prefijo J (los componentes sí, pero no los eventos). No es obligatorio diseñarlos en ninguna pestaña específica; pueden gestionarse completamente por código. El modelo de eventos es compartido entre AWT y Swing.
+
+PREGUNTA: MotifLookAndFeel es un:
+A: Layout.
+B: Componente.
+C: Estilo para controles.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: C
+EXPLICACION: MotifLookAndFeel es uno de los Look and Feel disponibles en Swing, que define el estilo visual (apariencia y comportamiento) de todos los controles de la interfaz. Imita el aspecto del entorno Motif de Unix/X11. Swing permite cambiar el Look and Feel completo de una aplicación con UIManager.setLookAndFeel(). Otros Look and Feel incluyen Metal (por defecto), Nimbus, Windows y System (nativo del SO). No es un layout ni un componente individual.
+
+PREGUNTA: No es un tipo de control de menús:
+A: MenuBar.
+B: ShortMenuCut.
+C: MenuItem.
+D: PopupMenu.
+RESPUESTA: B
+EXPLICACION: ShortMenuCut no existe como clase ni concepto en la API de menús de Swing/AWT. Los controles de menús reales son: JMenuBar (barra de menús horizontal), JMenu (menú desplegable dentro de la barra), JMenuItem (elemento individual dentro de un menú), JPopupMenu (menú contextual que aparece al hacer clic derecho) y JCheckBoxMenuItem/JRadioButtonMenuItem. Los atajos de teclado se configuran con KeyStroke/setAccelerator(), no con una clase "ShortMenuCut".
+
+PREGUNTA: Una interfaz gráfica permite emplear:
+A: Listener.
+B: Drag and drop.
+C: JTree.
+D: Ninguna de las anteriores.
+RESPUESTA: B
+EXPLICACION: La pregunta pide qué permite emplear una interfaz gráfica como característica propia de la interacción visual. El Drag and Drop (arrastrar y soltar) es una capacidad específica de las interfaces gráficas, implementada en Java mediante TransferHandler y la API de DnD. JTree es un componente, no una capacidad. Los Listeners son un mecanismo de programación de eventos, no exclusivo de interfaces gráficas. El Drag and Drop es la respuesta que describe una funcionalidad de interacción gráfica.
+

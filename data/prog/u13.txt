@@ -1,0 +1,80 @@
+PREGUNTA: ¿Qué es JPA?
+A: Un lenguaje de programación.
+B: Un conjunto de herramientas para trabajar la persistencia en base de datos en Java.
+C: Un conjunto de herramientas para trabajar la persistencia en base de datos en cualquier plataforma.
+D: Ninguna de las anteriores.
+RESPUESTA: B
+EXPLICACION: JPA (Java Persistence API) es una especificación de Java que define un conjunto de interfaces y anotaciones para gestionar la persistencia de objetos en bases de datos relacionales y orientadas a objetos. Es específica de Java (no multiplataforma como indica la opción C). Las implementaciones más conocidas de JPA son Hibernate, EclipseLink y OpenJPA.
+
+PREGUNTA: ¿Qué gestor de base de datos aplica orientado a objetos?
+A: Microsoft SQL Server
+B: MySQL
+C: ObjectDB
+D: MongoDB
+RESPUESTA: C
+EXPLICACION: ObjectDB es una base de datos orientada a objetos pura para Java que implementa JPA directamente, almacenando objetos Java de forma nativa sin mapeo objeto-relacional. MySQL y SQL Server son bases de datos relacionales (tablas y filas). MongoDB es NoSQL orientada a documentos (JSON/BSON), no orientada a objetos en el sentido JPA.
+
+PREGUNTA: Con el método .createQuery(String) podemos
+A: Crear una query de consulta, actualización o borrado pasada como String por parametro.
+B: Crear una query de solo consulta pasada como String por parametro.
+C: Crear una query de inserción pasada como String por parametro.
+D: Crear una query de actualización o borrado pasada como String por parametro.
+RESPUESTA: A
+EXPLICACION: El método createQuery(String jpql) del EntityManager crea una instancia de Query a partir de una cadena JPQL (Java Persistence Query Language). Puede usarse para SELECT (consultas), UPDATE y DELETE. No soporta INSERT directamente mediante JPQL — las inserciones se hacen con persist(). Es el método más flexible de EntityManager para operaciones de lectura y modificación masiva.
+
+PREGUNTA: Que campos de una clase no se guardaran en una base de datos orientada a objetos
+A: Todos los campos se guardan siempre.
+B: Los campos que se declaren como final, static, transient o lleve la etiqueta @Transient
+C: Los que tengan visibilidad privada.
+D: Los que lleven la etiqueta @FieldNotIncluded.
+RESPUESTA: B
+EXPLICACION: En una base de datos orientada a objetos con JPA, los campos que NO se persisten son: los declarados como static (pertenecen a la clase, no al objeto), final (no pueden ser modificados por el motor de persistencia), transient (palabra reservada Java que excluye el campo), o anotados con @Transient (anotación JPA equivalente). La visibilidad privada no impide la persistencia; @FieldNotIncluded no existe en JPA.
+
+PREGUNTA: Que caracteristica es la correcta en una base de datos orientada a objetos
+A: Su acceso es lento.
+B: Usan los mismos tipos de datos que el lenguaje de programación.
+C: Se basan en relaciones.
+D: Trabaja con tablas.
+RESPUESTA: B
+EXPLICACION: La característica distintiva de las bases de datos orientadas a objetos es que usan los mismos tipos de datos que el lenguaje de programación (clases, objetos, herencia, polimorfismo), eliminando el desajuste de impedancia objeto-relacional. Las bases relacionales trabajan con tablas y relaciones (opciones C y D). El rendimiento no es inherentemente lento (opción A es falsa).
+
+PREGUNTA: Que condición tiene que cumplir una clase para que se pueda guardar en una base de datos orientada a objetos
+A: Tiene que tener un constructor sin argumentos.
+B: Los campos de la clase deben ser publicos.
+C: No es necesario tener los métodos get y set por cada campo.
+D: La clase no se debe serializar.
+RESPUESTA: A
+EXPLICACION: El requisito fundamental para que una clase sea persistible en JPA/bases de datos orientadas a objetos es tener un constructor sin argumentos (no-arg constructor), que el motor de persistencia usa para instanciar los objetos al recuperarlos. Los campos pueden ser privados (con getters/setters). JPA no exige ni prohíbe la serialización, aunque es recomendable. La opción C es ambigua: JPA sí necesita acceso a los campos, habitualmente mediante getters/setters.
+
+PREGUNTA: Que hace el método .persist(Object) de EntityManager
+A: Mantiene el objeto en memoria.
+B: Aplica persistencia al objeto con serialización.
+C: Permite iniciar una transacción con el objeto.
+D: Guardar el objeto pasado como parametro en la base de datos.
+RESPUESTA: D
+EXPLICACION: El método persist(Object entity) del EntityManager marca el objeto como gestionado y lo inserta en la base de datos al hacer commit de la transacción activa. No es serialización (mecanismo diferente). No inicia transacciones (eso es entityManager.getTransaction().begin()). No es solo memoria: el objeto pasa al contexto de persistencia y se persiste al finalizar la transacción.
+
+PREGUNTA: Que hace el siguiente método entityManager.find(Persona.class, 1)
+A: Busca en la base de datos un elemento Persona que tiene como clave primaria el valor 1.
+B: Busca en la base de datos una persona.
+C: Busca en la base de datos una persona y la sustituye por el valor 1.
+D: Ninguna de las anteriores.
+RESPUESTA: A
+EXPLICACION: El método find(Class<T>, Object primaryKey) del EntityManager busca en la base de datos la entidad del tipo indicado (Persona.class) cuya clave primaria (@Id) coincide con el valor proporcionado (1). Devuelve la instancia del objeto si existe, o null si no se encuentra. Es el método estándar de JPA para recuperar una entidad por su identificador único.
+
+PREGUNTA: Se puede usar JPQL para
+A: Definir objetos en base de datos.
+B: Inserción de datos.
+C: Consultas, actualización y borrado de datos.
+D: Ninguna de las anteriores.
+RESPUESTA: C
+EXPLICACION: JPQL (Java Persistence Query Language) es el lenguaje de consultas de JPA, orientado a objetos en lugar de a tablas. Soporta operaciones SELECT (consultas), UPDATE y DELETE. No soporta INSERT directamente mediante JPQL (las inserciones se realizan con persist()). No define el esquema de la base de datos (eso lo hacen las anotaciones como @Entity, @Table). Es similar a SQL pero opera sobre entidades Java.
+
+PREGUNTA: Una base de datos orientada a objetos...
+A: La información la representa en forma de objetos.
+B: Aplica el paradigma orientado a objetos.
+C: Se caracteriza por ser NoSQL.
+D: Todas las opciones son correctas.
+RESPUESTA: D
+EXPLICACION: Las tres afirmaciones son correctas para una base de datos orientada a objetos: representa la información como objetos (con atributos y métodos), aplica el paradigma OOP (herencia, encapsulamiento, polimorfismo), y es NoSQL al no usar el modelo relacional de tablas y SQL estándar. Ejemplos: ObjectDB, db4o, Versant. Se distinguen de las bases de datos objeto-relacionales (como PostgreSQL) que combinan ambos modelos.
+

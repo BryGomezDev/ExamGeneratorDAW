@@ -1,0 +1,80 @@
+PREGUNTA: DELETE de SQL.:
+A: Borrar filas.
+B: Borrar registros.
+C: Borrar columnas.
+D: Las dos primeras son correctas.
+RESPUESTA: D
+EXPLICACION: DELETE en SQL elimina filas de una tabla. "Fila" y "registro" son sinónimos en el modelo relacional: ambos términos se refieren al mismo concepto (una entrada completa en la tabla). Por eso las opciones A y B son ambas correctas. DELETE nunca elimina columnas (eso lo hace ALTER TABLE DROP COLUMN). Sintaxis: DELETE FROM tabla WHERE condición.
+
+PREGUNTA: Existen claves primarias o PK dentro de una tabla que identifican inequívocamente:
+A: Un campo.
+B: Una columna.
+C: Un registro.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: C
+EXPLICACION: La clave primaria (Primary Key, PK) es un campo o conjunto de campos que identifica de forma única e inequívoca cada registro (fila) de una tabla. No puede haber dos filas con el mismo valor de PK, ni puede ser NULL. Un campo y una columna son la misma cosa (definición estructural), pero la PK no los identifica a ellos, sino al registro completo al que pertenecen.
+
+PREGUNTA: Lenguaje de programación para la definición de estructuras de datos, empleado en los sistemas gestores de bases de datos.:
+A: DDL.
+B: DML.
+C: DCL.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: A
+EXPLICACION: DDL (Data Definition Language) es el subconjunto de SQL para definir y modificar estructuras de datos: CREATE TABLE, ALTER TABLE, DROP TABLE, CREATE INDEX. DML (Data Manipulation Language) opera sobre los datos: SELECT, INSERT, UPDATE, DELETE. DCL (Data Control Language) gestiona permisos: GRANT, REVOKE. Para definir estructuras, siempre DDL.
+
+PREGUNTA: Los drivers son librerías en ficheros .jar:
+A: .jar.
+B: .xml.
+C: .iso.
+D: Ninguna de las anteriores es correcta
+RESPUESTA: A
+EXPLICACION: Los drivers JDBC (Java Database Connectivity) son librerías Java empaquetadas en ficheros .jar (Java ARchive). Por ejemplo, el driver de MySQL se distribuye como mysql-connector-j-X.X.X.jar y el de MariaDB como mariadb-java-client-X.X.X.jar. Se añaden al classpath o como dependencia en Maven/Gradle. Los ficheros .xml son configuración y .iso son imágenes de disco, no drivers.
+
+PREGUNTA: MariaDB es:
+A: Una librería.
+B: Un gestor de base de datos relacionales.
+C: Un objeto de SQL.
+D: Un tipo de base de datos orientada a objetos.
+RESPUESTA: B
+EXPLICACION: MariaDB es un sistema gestor de bases de datos relacionales (SGBDR) open source, creado como fork de MySQL por los fundadores originales de MySQL tras su adquisición por Oracle. Es compatible con MySQL a nivel de protocolo y SQL. Se usa ampliamente en entornos de producción y es el sustituto de MySQL en muchas distribuciones Linux. No es una librería ni está orientada a objetos.
+
+PREGUNTA: MariaDB permite introducir comandos SQL mediante:
+A: Client Command.
+B: Command MySQL.
+C: MySQL Client.
+D: Ninguna de las anteriores.
+RESPUESTA: C
+EXPLICACION: MariaDB incluye el cliente de línea de comandos llamado MySQL Client (el ejecutable mysql o mariadb), que permite conectarse al servidor e introducir comandos SQL de forma interactiva o ejecutar scripts. Es el cliente CLI estándar heredado de MySQL. Las opciones A y B son nombres inventados. Desde Java se accede mediante JDBC con el driver correspondiente, no con el cliente CLI.
+
+PREGUNTA: Para establecer cualquier conexión a una base de datos desde Java, es necesario:
+A: Emplear un driver específico.
+B: Emplear el objeto statement.
+C: Emplear una librería con ficheros .iso.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: A
+EXPLICACION: Para conectar Java con cualquier base de datos mediante JDBC es imprescindible un driver específico para ese SGBD. El driver actúa como puente entre la API JDBC (java.sql.*) y el protocolo nativo del gestor. Sin el driver en el classpath, DriverManager.getConnection() lanza una excepción. El objeto Statement se usa después de establecer la conexión, no para establecerla. Los .iso son imágenes de disco, no drivers.
+
+PREGUNTA: Podemos ejecutar sentencias SQL en las bases de datos mediante el empleo de:
+A: El objeto statement.
+B: El objeto abstract.
+C: El objeto execute.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: A
+EXPLICACION: El objeto Statement (java.sql.Statement) es la interfaz JDBC para ejecutar sentencias SQL contra la base de datos. Se obtiene a partir de una Connection: Statement stmt = connection.createStatement(). Para ejecutar se usa executeQuery() (SELECT) o executeUpdate() (INSERT/UPDATE/DELETE). También existen PreparedStatement (consultas con parámetros) y CallableStatement (procedimientos almacenados). "abstract" y "execute" no son objetos JDBC.
+
+PREGUNTA: Tras emplear setAutoCommit(false) deberemos emplear:
+A: commit().
+B: rollback().
+C: Las dos anteriores son correctas.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: C
+EXPLICACION: Al desactivar el autocommit con connection.setAutoCommit(false), el programador gestiona manualmente las transacciones. Tras ejecutar las operaciones SQL, se llama a connection.commit() para confirmar los cambios de forma permanente, o a connection.rollback() para deshacer todos los cambios de la transacción en caso de error. Ambos métodos son necesarios para un control correcto de las transacciones.
+
+PREGUNTA: UPDATE de SQL permite:
+A: Introducir nuevas filas.
+B: Actualizar filas.
+C: Introducir columnas.
+D: Actualizar columnas.
+RESPUESTA: B
+EXPLICACION: UPDATE modifica los valores de las columnas en filas existentes de una tabla. Sintaxis: UPDATE tabla SET columna=valor WHERE condición. No introduce filas nuevas (eso es INSERT). No introduce ni actualiza la estructura de columnas (eso es ALTER TABLE). La cláusula WHERE es fundamental: sin ella, UPDATE afecta a todas las filas de la tabla.
+
