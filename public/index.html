@@ -590,7 +590,7 @@
     <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
     <div class="exam-header">
       <span class="exam-counter" id="exam-counter"></span>
-      <span class="score-badge" id="score-badge">Nota: —</span>
+      <span class="score-badge" id="score-badge" style="display:none">Nota: —</span>
     </div>
     <div class="question-card">
       <div class="question-text" id="question-text"></div>
@@ -1022,7 +1022,7 @@ async function startMixedExam(subj) {
   $('question-text').textContent = 'Cargando preguntas…';
   try {
     const all = await fetchAllQuestions(subj.name);
-    beginExam(shuffle(all));
+    beginExam(shuffle(all).slice(0, 40));
   } catch (e) {
     $('question-text').textContent = 'Error: ' + e.message;
   }
