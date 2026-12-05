@@ -630,7 +630,9 @@
     <div class="result-actions">
       <button class="btn btn-secondary" id="btn-review">Repasar respuestas</button>
       <button class="btn btn-secondary" id="btn-restart">Reiniciar examen</button>
-      <button class="btn btn-primary" id="btn-home">Volver al menú</button>
+      <button class="btn btn-secondary" id="btn-pick">Elegir otro test</button>
+      <button class="btn btn-primary" id="btn-next-test" style="display:none">Siguiente test →</button>
+      <button class="btn btn-secondary" id="btn-home">Volver al menú</button>
     </div>
   </div>
 </div>
@@ -997,6 +999,7 @@ function showUnitSelector(subj) {
 function startUnitExam(subj, unitFile, questions) {
   const isPs = unitFile.toLowerCase() === 'ps.txt';
   const label = isPs ? 'Prueba Semestral' : `Unidad ${unitFile.match(/\d+/)[0]}`;
+  state.currentSubject = subj;
   state.currentMode = 'unit';
   state.currentUnit = unitFile;
   setBreadcrumb(
@@ -1196,9 +1199,38 @@ function showResults() {
     scoringEl.className = 'scoring-badge no-penalty';
   }
 
-  setBreadcrumb({ label: 'Inicio', onClick: loadLanding }, { label: 'Resultados' });
+  const subj = state.currentSubject;
+  setBreadcrumb(
+    { label: 'Inicio', onClick: loadLanding },
+    ...(subj ? [{ label: subjectName(subj.name), onClick: pickTest }] : []),
+    { label: 'Resultados' }
+  );
+  $('btn-pick').style.display = subj ? '' : 'none';
+  $('btn-next-test').style.display = nextUnitFile() ? '' : 'none';
 
   saveToHistory(nota, correct, wrong, blank);
+}
+
+// Back to the subject's test selection (modes + unit grid open)
+function pickTest() {
+  loadModeScreen(state.currentSubject);
+  showUnitSelector(state.currentSubject);
+}
+
+// Next unit file after the current one (u1 → u2 … → ps.txt), or null
+function nextUnitFile() {
+  const s = state.currentSubject;
+  if (!s || state.currentMode !== 'unit' || state.currentUnit === 'ps.txt') return null;
+  const i = s.units.indexOf(state.currentUnit);
+  if (i < 0) return null;
+  return s.units[i + 1] || (s.hasPs ? 'ps.txt' : null);
+}
+
+async function startNextTest() {
+  const s = state.currentSubject, file = nextUnitFile();
+  if (!file) return;
+  try { startUnitExam(s, file, await fetchUnitQuestions(s.name, file)); }
+  catch (e) { alert('Error: ' + e.message); }
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -1379,6 +1411,8 @@ $('btn-review').addEventListener('click', showReview);
 $('btn-review-back').addEventListener('click', showResults);
 $('btn-restart').addEventListener('click', () => { if (state.lastQuestions) beginExam(shuffle(state.lastQuestions)); });
 $('btn-home').addEventListener('click', loadLanding);
+$('btn-pick').addEventListener('click', pickTest);
+$('btn-next-test').addEventListener('click', startNextTest);
 $('btn-history-nav').addEventListener('click', loadHistoryScreen);
 $('btn-clear-history').addEventListener('click', clearHistory);
 
