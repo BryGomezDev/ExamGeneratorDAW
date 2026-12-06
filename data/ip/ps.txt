@@ -1,0 +1,320 @@
+PREGUNTA: Choose the correct answer:
+A: I think it goes to snow tonight.
+B: We are going travel to Rome next month.
+C: They are going to buy a new house.
+D: She is go to study harder this semester.
+RESPUESTA: C
+EXPLICACION: "Going to" expresses a planned future intention and requires the structure: subject + am/is/are + going to + base verb. Option C is correct: "They are going to buy." Option A is wrong (it goes → it is going to), B omits "to" (going travel → going to travel), and D uses "is go" instead of "is going to."
+
+PREGUNTA: Choose the correct passive form of the sentence: "Shakespeare wrote Romeo and Juliet."
+A: Romeo and Juliet was wrote by Shakespeare.
+B: Romeo and Juliet is written by Shakespeare.
+C: Romeo and Juliet was written by Shakespeare.
+D: Romeo and Juliet written by Shakespeare.
+RESPUESTA: C
+EXPLICACION: The active sentence is in Past Simple, so the passive uses was/were + past participle. "Write" → past participle "written" (irregular verb). "Was wrote" is incorrect (double past form). "Is written" uses Present Simple passive. Option D has no auxiliary verb. The correct form is "was written."
+
+PREGUNTA: Choose the correct prepositions of place for this sentence: "The keys are ________ the table, ________ the living room."
+A: in / on
+B: at / under
+C: on / in
+D: over / at
+RESPUESTA: C
+EXPLICACION: "On the table" is correct because keys rest on a surface (on = contact with a surface). "In the living room" is correct because a room is an enclosed space (in = inside a space). The combination is on/in. "In the table" would mean inside the table's material, which is wrong. "At" refers to a specific point or location, not surfaces or rooms in this context.
+
+PREGUNTA: Choose the correct reported version of the following command: "Don't shout!", the teacher said to us.
+A: The teacher told us not to shout.
+B: The teacher said to us don't shout.
+C: The teacher told us to not shouting.
+D: The teacher told to us not to shout.
+RESPUESTA: A
+EXPLICACION: Negative imperatives in reported speech use: tell + object + not + to-infinitive. "Told us not to shout" is the correct structure. Option B keeps the direct form (wrong). Option C uses "shouting" (gerund, wrong after "to"). Option D adds an incorrect "to" after "told" — the correct verb is "tell someone" (no preposition): "told us," not "told to us."
+
+PREGUNTA: Choose the correct Second Conditional sentence:
+A: If she knew the answer, she will tell you.
+B: If she knows the answer, she would tell you.
+C: If she known the answer, she would tell you.
+D: If she knew the answer, she would tell you.
+RESPUESTA: D
+EXPLICACION: The Second Conditional describes hypothetical/unlikely present or future situations. Structure: If + Past Simple, would + base verb. Option D is correct: "If she knew... she would tell." Option A mixes past with "will" (First Conditional result). Option B uses Present Simple in the if-clause (wrong). Option C uses "known" (past participle, not Past Simple).
+
+PREGUNTA: Choose the correct sentence in the Past Simple tense:
+A: We bought a new car last month.
+B: She buyed a new car last month.
+C: They did bought a new car last month.
+D: I buy a new car last month.
+RESPUESTA: A
+EXPLICACION: "Buy" is an irregular verb; its Past Simple form is "bought" (not "buyed"). Option A is correct. Option B incorrectly adds -ed to an irregular verb. Option C incorrectly combines "did" with the past participle "bought" — after the auxiliary "did," the base form "buy" must be used. Option D uses the base form "buy" with a past time marker (wrong).
+
+PREGUNTA: Choose the correct sentence using the verb To Be in the past tense:
+A: You was very angry yesterday.
+B: She weren't at school.
+C: They were excited about the trip.
+D: I were the best student in my class.
+RESPUESTA: C
+EXPLICACION: Past Simple of "to be": I/he/she/it = was; you/we/they = were. "They were" is correct (option C). Option A: "You was" is wrong (you → were). Option B: "She weren't" is wrong — wasn't is the correct negative (weren't = were not, used with you/we/they). Option D: "I were" is wrong (I → was).
+
+PREGUNTA: Choose the correct superlative adjective to complete the sentence: "This is _________ book I have read this year!"
+A: the most best
+B: the best
+C: the bestest
+D: the goodest
+RESPUESTA: B
+EXPLICACION: "Good" is an irregular adjective: comparative = better, superlative = the best. "The most best" is a double superlative (incorrect). "The bestest" and "the goodest" do not exist in standard English. Only "the best" is correct — it is an irregular superlative that does not follow the -est or most + adjective pattern.
+
+PREGUNTA: Choose the INCORRECT sentence:
+A: We should leave early to catch the train.
+B: You must to wear a uniform at school.
+C: She might not come to the party tonight.
+D: Can you help me with this heavy box?
+RESPUESTA: B
+EXPLICACION: Modal verbs (must, should, might, can, will, etc.) are always followed by the base infinitive WITHOUT "to." "Must to wear" is incorrect — it should be "must wear." All other options are correct: "should leave" (no to), "might not come" (no to), "can help" (no to). The error "must to" is a very common interference from languages where the equivalent structure uses an infinitive marker.
+
+PREGUNTA: Choose the right answer:
+A: They be my friends.
+B: They is my friends.
+C: They am my friends.
+D: They are my friends.
+RESPUESTA: D
+EXPLICACION: Present Simple of "to be" conjugation: I am / You are / He-She-It is / We-You-They are. "They" always uses "are." "They be" is not a conjugated form (bare infinitive). "They is" and "They am" use the wrong person conjugations. Only "They are" is grammatically correct.
+
+PREGUNTA: Choose the right relative pronoun below:
+A: The man which stole my wallet has been caught.
+B: The restaurant when we had dinner is very expensive.
+C: The book that I am reading is fascinating.
+D: The woman whose lives next door is a doctor.
+RESPUESTA: C
+EXPLICACION: "That" can refer to things or people as a subject/object relative pronoun, and option C is correct. Option A: "which" refers to things, not people — use "who" for people. Option B: "when" refers to time, not places — use "where" for places. Option D: "whose" shows possession (whose book, whose car) — here "who" is correct since it introduces a relative clause, not possession.
+
+PREGUNTA: Choose the sentence with the most natural word order for the adverb of frequency:
+A: He reads usually before bed.
+B: He usually read before bed.
+C: He usually reads before bed.
+D: Usually he read before bed.
+RESPUESTA: C
+EXPLICACION: Adverbs of frequency (always, usually, often, sometimes, rarely, never) go before the main verb but after the verb "to be." Here "reads" is the main verb, so "usually" goes before it: "He usually reads." Option A places "usually" after the verb (wrong). Option B uses "read" instead of "reads" (wrong 3rd person singular). Option D places "usually" at the start and also uses "read" instead of "reads."
+
+PREGUNTA: Choose the WRONG sentence:
+A: She hasn't got any sisters.
+B: Do you have a pen?
+C: We don't have enough money.
+D: Has you got a new car?
+RESPUESTA: D
+EXPLICACION: "Has you got" is incorrect. The question form with "have got" inverts the auxiliary: Have/Has + subject. For "you" the auxiliary is "have," not "has" (has = he/she/it). The correct form is "Have you got a new car?" Options A, B, and C are all correct: "hasn't got" (3rd person negative), "Do you have" (standard question), "don't have" (negative with "have").
+
+PREGUNTA: Choose the WRONG sentence:
+A: She is late never for class.
+B: They hardly ever go to the cinema.
+C: I am always happy to see you.
+D: We usually eat dinner at 8 pm.
+RESPUESTA: A
+EXPLICACION: Adverbs of frequency go before the main verb or after the verb "to be." In option A, "never" is placed at the end between "late" and "for class," which is incorrect. The correct order is "She is never late for class" (after "is," before the adjective). Options B, C, and D all have correct adverb placement: "hardly ever go" (before main verb), "am always happy" (after "am"), "usually eat" (before main verb).
+
+PREGUNTA: Complete the sentence using the Past Simple and the Past Continuous (not necessarily in that order): "I _________ my homework when the lights _________ out."
+A: did / was going
+B: was doing / went
+C: doing / go
+D: was doing / was going
+RESPUESTA: B
+EXPLICACION: This sentence describes a longer background action interrupted by a sudden event. Structure: Past Continuous (longer action) + when + Past Simple (sudden event). "I was doing my homework" (ongoing action) + "when the lights went out" (sudden interruption). Option A uses Past Simple first (wrong order of tenses). Option C lacks auxiliaries. Option D uses two Past Continuous forms (no sudden event).
+
+PREGUNTA: Complete the sentence using the Present Simple to talk about a future event: "The match ________ at 8:45 p.m. tonight."
+A: starts
+B: starting
+C: is start
+D: start
+RESPUESTA: A
+EXPLICACION: Present Simple can be used to describe scheduled future events (timetables, programmes, fixtures). The subject "the match" is 3rd person singular, so the verb takes the -s ending: "starts." "Starting" is a gerund/present participle (needs auxiliary "is"). "Is start" is incorrect (mix of auxiliary + base form without -ing). "Start" is the base form without the required 3rd person -s.
+
+PREGUNTA: Complete the sentence with a suitable indefinite pronoun: "Is there _________ in the office?"
+A: nowhere
+B: everyone
+C: everywhere
+D: anyone
+RESPUESTA: D
+EXPLICACION: In questions and negative sentences, we use "any-" compounds: anyone (people), anything (things), anywhere (places). "Anyone" is correct for asking about people. "Everyone" is used in affirmative sentences. "Nowhere" and "everywhere" refer to places, not people. The question is asking whether there is a person present, so "anyone" is the right indefinite pronoun.
+
+PREGUNTA: Complete the sentence: "Before moving to the city, they _________ in a small village."
+A: use to live
+B: was used to live
+C: using to live
+D: used to live
+RESPUESTA: D
+EXPLICACION: "Used to + base verb" expresses a past habit or state that no longer exists. The correct form is "used to live" — fixed expression in Past Simple. "Use to live" omits the -d (only correct in questions/negatives with "did": "Did they use to live...?"). "Was used to" means "was accustomed to" and requires a gerund: "was used to living." "Using to" does not exist.
+
+PREGUNTA: Complete the sentence: "Have you _________ to Paris?"
+A: never be
+B: ever go
+C: never went
+D: ever been
+RESPUESTA: D
+EXPLICACION: "Have you ever been to...?" is the standard Present Perfect question for life experiences. "Been" is the past participle of "be/go" in this context (go to a place → have been to a place). "Ever" is used in questions about experiences. "Never be" uses the base form (wrong). "Ever go" uses the base form (wrong after "have"). "Never went" uses Past Simple (wrong with "have").
+
+PREGUNTA: Complete the sentence: "He will text you as soon as he _________."
+A: will arrive
+B: arriving
+C: arrives
+D: arrived
+RESPUESTA: C
+EXPLICACION: After time conjunctions (as soon as, when, after, before, until, once) referring to the future, English uses Present Simple — NOT "will." This is a key grammar rule: "as soon as he arrives" (not "will arrive"). Option A incorrectly uses "will" after the time conjunction. Option B is a present participle with no auxiliary. Option D uses Past Simple (wrong time frame).
+
+PREGUNTA: Complete this sentence with a question tag: "She is a great singer, ________?"
+A: isn't she
+B: doesn't she
+C: did she
+D: hasn't she
+RESPUESTA: A
+EXPLICACION: Question tags use the auxiliary of the main clause, reversed in polarity. The main clause uses "is" (affirmative), so the tag uses "isn't" (negative). The subject "she" stays the same. "Isn't she?" is correct. "Doesn't she" would be used if the main verb were a non-be verb in Present Simple. "Did she" is Past Simple. "Hasn't she" uses a Perfect auxiliary not present in the main clause.
+
+PREGUNTA: Fill in the gap with the connector that expresses contrast: "It was raining heavily. __________, we decided to go for a walk."
+A: Therefore
+B: However
+C: Because
+D: In addition
+RESPUESTA: B
+EXPLICACION: "However" is a contrast connector meaning "despite this" or "nevertheless" — it introduces an idea that contrasts with the previous one. Going for a walk despite heavy rain is a contrast. "Therefore" expresses consequence/result. "Because" expresses cause. "In addition" (Furthermore) adds information. Only "however" shows the unexpected contrast between the bad weather and the decision to walk.
+
+PREGUNTA: Fill in the gap with the correct comparative form of the adjective "far": "The train station is _________ than the bus stop."
+A: further
+B: farer
+C: more far
+D: farthest
+RESPUESTA: A
+EXPLICACION: "Far" has two irregular comparative forms: "further" (more common, used for both literal distance and figurative meaning) and "farther" (mainly US English, literal distance only). "Farer" does not exist. "More far" is incorrect — irregular adjectives do not use "more." "Farthest" is the superlative form (not comparative). For this comparative sentence, "further than" is correct.
+
+PREGUNTA: Find the correct sentence:
+A: Is there any water in the glass?
+B: There are some water in the glass.
+C: Is there many waters in the glass?
+D: There isn't no water in the glass.
+RESPUESTA: A
+EXPLICACION: "Water" is an uncountable noun. Option A uses "any" in a question — correct (any is used in questions and negatives with uncountable nouns). Option B: "there are" is wrong (uncountable → "there is"); "some" is correct but the verb is wrong. Option C: "many" is for countable nouns; "waters" is incorrect (water is uncountable). Option D is a double negative ("isn't no" = isn't any) which is non-standard in English.
+
+PREGUNTA: Find the incorrect question:
+A: How often do you visit your grandparents?
+B: Where you went last weekend?
+C: Why is she crying?
+D: Who did you see at the party?
+RESPUESTA: B
+EXPLICACION: Option B lacks the auxiliary verb required in English questions. In Past Simple questions with a wh-word, the structure is: Wh-word + did + subject + base verb. The correct form is "Where did you go last weekend?" (not "went" — after "did" use the base form). Options A, C, and D all have correct question structures with proper inversion and auxiliary verbs.
+
+PREGUNTA: Find the INCORRECT sentence:
+A: I didn't see anyone at the park.
+B: I saw no one at the park.
+C: I didn't see no one at the park.
+D: I saw someone at the park.
+RESPUESTA: C
+EXPLICACION: "I didn't see no one" contains a double negative, which is grammatically incorrect in standard English. In English, one negative element per clause is the rule: either "I didn't see anyone" (negative auxiliary + any-) or "I saw no one" (affirmative auxiliary + no-). Combining both creates an ungrammatical double negative. Options A, B, and D are all correct ways to express the same ideas.
+
+PREGUNTA: Identify the sentence that correctly uses the imperative form:
+A: You must turn left at the corner.
+B: Turn left at the corner.
+C: Should you turn left at the corner.
+D: You are turning left at the corner.
+RESPUESTA: B
+EXPLICACION: The imperative form uses the base verb directly, without a subject. "Turn left at the corner" is a classic imperative: direct instruction with the base verb "turn" and no subject. Option A uses the modal "must" (not an imperative). Option C uses "should" with inverted order (a conditional or question structure). Option D is Present Continuous (a description, not an instruction).
+
+PREGUNTA: Pick the correct preposition of movement to complete the sentence: "The dog ran _________ the tunnel."
+A: through
+B: onto
+C: between
+D: at
+RESPUESTA: A
+EXPLICACION: "Through" expresses movement from one side to the other of an enclosed space or passage, which perfectly describes running inside and out the other end of a tunnel. "Onto" means moving to the top of a surface. "Between" refers to position in the middle of two things. "At" refers to direction toward a point but not passage through it. "Through the tunnel" correctly captures the idea of entering and exiting.
+
+PREGUNTA: What is the most appropriate connector for adding information?
+A: However
+B: Although
+C: Despite
+D: Furthermore
+RESPUESTA: D
+EXPLICACION: "Furthermore" (also: moreover, in addition, also) is an additive connector used to add extra supporting information to a previous point. "However" expresses contrast. "Although" expresses concession/contrast (subordinating conjunction). "Despite" expresses contrast/concession (preposition, followed by a noun/gerund). When the goal is to add information — not contrast or concede — "furthermore" is the correct choice.
+
+PREGUNTA: Which gerund form is correct?
+A: Writeing
+B: Getting
+C: Lieing
+D: Swiming
+RESPUESTA: B
+EXPLICACION: "Getting" is the correct gerund of "get" — consonant-vowel-consonant pattern → double the final consonant + -ing. "Writeing" is wrong: "write" ends in -e, so drop the -e before -ing → "writing." "Lieing" is wrong: "lie" → "lying" (ie → y + ing). "Swiming" is wrong: "swim" → double the m → "swimming." Only "getting" follows the doubling rule correctly.
+
+PREGUNTA: Which is the right adjective?
+A: The instructions were very confusing.
+B: The instructions were very confused.
+C: The instructions were very confuse.
+D: The instructions were very confusion.
+RESPUESTA: A
+EXPLICACION: Participial adjectives: -ing adjectives describe the cause of a feeling (the thing that causes it); -ed adjectives describe the person/thing experiencing the feeling. Instructions cause confusion → "confusing." If a person feels confused → "confused." "Confuse" is a verb (not an adjective). "Confusion" is a noun. So "the instructions were confusing" (they caused confusion) is correct.
+
+PREGUNTA: Which of the following is NOT a use of the Present Continuous?
+A: To describe actions happening right now.
+B: To express general truths and facts.
+C: To describe temporary situations.
+D: To talk about fixed arrangements in the near future.
+RESPUESTA: B
+EXPLICACION: Expressing general truths and facts is a use of the Present Simple (e.g., "Water boils at 100°C," "The sun rises in the east"). The Present Continuous is used for: actions happening right now (A), temporary situations (C), and fixed future arrangements (D). Never for timeless facts or general truths — that is exclusively Present Simple territory.
+
+PREGUNTA: Which of these indefinite pronouns refers to people?
+A: Nowhere
+B: Nothing
+C: Everything
+D: Everyone
+RESPUESTA: D
+EXPLICACION: Indefinite pronouns are formed with every-, some-, any-, no- + body/one (people), thing (things), where (places). "Everyone" (= every person) refers to people. "Nowhere" refers to places. "Nothing" refers to things. "Everything" refers to things. Only "everyone" (or "everybody") refers specifically to people. The pattern: -one/-body = people; -thing = things; -where = places.
+
+PREGUNTA: Which of these words is a possessive pronoun?
+A: Your
+B: My
+C: Ours
+D: Us
+RESPUESTA: C
+EXPLICACION: Possessive pronouns stand alone and replace a noun (mine, yours, his, hers, ours, theirs). Possessive adjectives come before a noun (my, your, his, her, our, their). "Your" and "my" are possessive adjectives (they need a noun after them: "your book," "my car"). "Us" is an object pronoun. "Ours" stands alone ("This car is ours") — it is a possessive pronoun.
+
+PREGUNTA: Which option refers to reporting someone's words indirectly, often with a change in verb tense?
+A: Direct speech
+B: Quotation speech
+C: Reported speech
+D: Passive speech
+RESPUESTA: C
+EXPLICACION: Reported speech (also called indirect speech) is the grammatical structure used to relay what someone said without quoting their exact words. It typically involves a tense shift (backshift): say → said, is → was, will → would, can → could, etc. Direct speech uses the speaker's exact words in quotation marks. "Quotation speech" and "passive speech" are not standard grammatical terms.
+
+PREGUNTA: Which quantifier can be used with both uncountable and countable nouns?
+A: A lot of
+B: Many
+C: A few
+D: Several
+RESPUESTA: A
+EXPLICACION: "A lot of" (and "lots of") works with both countable plural and uncountable nouns: "a lot of chairs" (countable), "a lot of water" (uncountable). "Many" is only for countable nouns ("many chairs," NOT "many water"). "A few" is only for countable nouns ("a few chairs," NOT "a few water" — for uncountable use "a little"). "Several" is only for countable nouns.
+
+PREGUNTA: Which quantifier would you use to express that an amount is NOT sufficient?
+A: We have too many chairs.
+B: We don't have enough chairs.
+C: We have a little chairs.
+D: We have plenty of chairs.
+RESPUESTA: B
+EXPLICACION: "Not enough" expresses that the quantity is insufficient or below what is needed. "We don't have enough chairs" = we need more chairs than we have. "Too many" means an excessive amount (more than needed — the opposite problem). "A little" is for uncountable nouns (wrong with "chairs"). "Plenty of" means more than sufficient (opposite meaning). Only "not enough" expresses insufficiency.
+
+PREGUNTA: Which sentence correctly uses a stative verb?
+A: I am knowing the answer.
+B: She understands the problem.
+C: We are believing you.
+D: He is preferring tea to coffee.
+RESPUESTA: B
+EXPLICACION: Stative verbs (know, understand, believe, prefer, like, hate, want, need, etc.) describe states, not actions, and are NOT normally used in continuous forms. "She understands" (Present Simple) is correct. Options A, C, and D wrongly put stative verbs into the continuous form: "am knowing," "are believing," "is preferring" are all incorrect. Stative verbs stay in simple tenses.
+
+PREGUNTA: Which sentence is an example of the First Conditional?
+A: If it snows, water freezes.
+B: If I were you, I would apologize.
+C: If we leave now, we will catch the train.
+D: We go to the beach if it is sunny.
+RESPUESTA: C
+EXPLICACION: First Conditional describes real/possible future conditions: If + Present Simple, will + base verb. Option C is correct: "If we leave now, we will catch the train." Option A uses two Present Simple verbs — this is the Zero Conditional (general truths). Option B uses Past Simple + would — this is the Second Conditional (hypothetical). Option D inverts the clause order but also lacks "will" in the result clause.
+
+PREGUNTA: Which sentence is correct?
+A: I ate too many cake at the party.
+B: I have too much work to do today.
+C: There is too many noise in this room.
+D: She gave me too much apples.
+RESPUESTA: B
+EXPLICACION: "Too much" is for uncountable nouns; "too many" is for countable plural nouns. "Work" is uncountable → "too much work" (option B, correct). "Cake" can be uncountable → needs "too much cake," not "too many cake" (A is wrong). "Noise" is uncountable → "too much noise," not "too many noise" (C is wrong). "Apples" is countable plural → needs "too many apples," not "too much apples" (D is wrong).
+
