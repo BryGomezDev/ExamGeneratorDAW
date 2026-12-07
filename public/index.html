@@ -219,6 +219,19 @@
     margin-bottom: 24px;
     color: var(--text);
   }
+  .question-text pre {
+    font-family: var(--font-mono);
+    background: var(--surface-container-high);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 8px 0;
+    white-space: pre;
+  }
+  .question-text pre code { font-family: inherit; }
 
   .options-list { display: flex; flex-direction: column; gap: 10px; }
 
@@ -767,6 +780,16 @@ function subjectIcon(code) { return SUBJECT_ICONS[code.toLowerCase()] || '📚';
 function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
+function renderQuestionText(s) {
+  const parts = String(s).split(/(```[\s\S]*?```)/);
+  return parts.map(part => {
+    if (part.startsWith('```')) {
+      const code = part.replace(/^```\w*\n?/, '').replace(/\n?```$/, '');
+      return '<pre><code>' + esc(code) + '</code></pre>';
+    }
+    return esc(part).replace(/\n/g, '<br>');
+  }).join('');
+}
 
 // ═══════════════════════════════════════════════════════════════════
 // Breadcrumb
@@ -1068,7 +1091,7 @@ function renderQuestion() {
   $('progress-bar').style.width = ((state.qi + 1) / total * 100) + '%';
   $('exam-counter').textContent = `Pregunta ${state.qi + 1} de ${total}`;
   updateScoreBadge();
-  $('question-text').textContent = q.question;
+  $('question-text').innerHTML = renderQuestionText(q.question);
 
   const optIndices = shuffle(q.options.map((_, i) => i));
   q._shuffledIndices = optIndices;
@@ -1258,7 +1281,7 @@ function showReview() {
 
     card.innerHTML = `
       <div class="review-q-num">Pregunta ${qi + 1} · ${statusLabel}</div>
-      <div class="review-q-text">${esc(q.question)}</div>
+      <div class="review-q-text">${renderQuestionText(q.question)}</div>
     `;
 
     const indices = q._shuffledIndices || q.options.map((_, i) => i);

@@ -25,7 +25,17 @@ function parseQuestionsNew(content) {
     const fields = {};
     let currentKey = null;
 
+    let inCodeBlock = false;
     for (const line of lines) {
+      if (line.startsWith('```')) {
+        inCodeBlock = !inCodeBlock;
+        if (currentKey) fields[currentKey] += '\n' + line;
+        continue;
+      }
+      if (inCodeBlock) {
+        if (currentKey) fields[currentKey] += '\n' + line;
+        continue;
+      }
       const m = line.match(/^(PREGUNTA|A|B|C|D|RESPUESTA|EXPLICACION):\s*(.*)/);
       if (m) {
         currentKey = m[1];

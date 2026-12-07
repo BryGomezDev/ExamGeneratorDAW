@@ -46,7 +46,19 @@ D: Ninguna de las anteriores es correcta.
 RESPUESTA: A
 EXPLICACION: "break" interrumpe inmediatamente la ejecución del bucle (for, while, do-while) o del switch más cercano, y transfiere el control a la primera instrucción después del bloque. La opción B describe a "continue", que salta solo la iteración actual y continúa con la siguiente. "break" no detiene la aplicación; para eso se usaría System.exit(). También puede usarse con etiquetas para salir de bucles anidados.
 
-PREGUNTA: Qué hace el siguiente código: switch(opciones) con cases 'a', 'b', 'c' que imprimen "Opción incorrecta" y case 'd' que imprime "Opción correcta", cada uno con break.
+PREGUNTA: Qué hace el siguiente código:
+```java
+switch(opciones) {
+    case 'a': System.out.println("Opción incorrecta");
+        break;
+    case 'b': System.out.println("Opción incorrecta");
+        break;
+    case 'c': System.out.println("Opción incorrecta");
+        break;
+    case 'd': System.out.println("Opción correcta");
+        break;
+}
+```
 A: Según el valor de la variable opciones ejecutará solo el código de uno de los valores 'a', 'b', 'c' o 'd'.
 B: Según el valor de la variable opciones ejecutará solo el código de uno de los valores que no sean ni 'a', 'b', 'c' y 'd'.
 C: Ejecutará el código de las opciones 'a', 'b', 'c' y 'd'.
@@ -54,7 +66,17 @@ D: Si la variable opciones es verdadera, ejecutará cada parte de las opciones.
 RESPUESTA: A
 EXPLICACION: La estructura switch evalúa el valor de la variable "opciones" y salta directamente al case que coincida, ejecutando SOLO ese bloque. Si opciones vale 'd', imprime "Opción correcta"; si vale 'a', 'b' o 'c', imprime "Opción incorrecta". El "break" al final de cada case es clave: evita el fall-through (ejecución en cascada al siguiente case). Sin break, se ejecutarían todos los cases desde el que coincide hasta el final. Switch no evalúa booleanos, sino el valor de la variable.
 
-PREGUNTA: Qué hace el siguiente código: for (int i=10; i<10; i++) { System.out.println(i); } seguido de int i=10; do { i++; } while(i<10);
+PREGUNTA: Qué hace el siguiente código:
+```java
+for (int i=10; i<10; i++) {
+    System.out.println(i);
+}
+
+int i = 10;
+do {
+    i++;
+} while(i<10);
+```
 A: Solo se ejecutará la instrucción i++.
 B: Se imprimirá por pantalla 10 veces.
 C: Se ejecutará 10 veces la instrucción de imprimir y 10 veces la instrucción i++.
