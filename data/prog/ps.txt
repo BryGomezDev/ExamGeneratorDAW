@@ -1,0 +1,320 @@
+PREGUNTA: ¿Como podemos cerrar una conexión de la base de datos?
+A: No hay mecanismos para cerrar la conexión.
+B: Haciendo uso del método .close() sobre el objeto Connection
+C: Estableciendo en la conexión que se autocierre cuando no se use.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: B
+EXPLICACION: En JDBC, la conexión a la base de datos se cierra explícitamente llamando al método .close() sobre el objeto Connection: connection.close(). Es una buena práctica hacerlo en un bloque finally o usando try-with-resources para garantizar que siempre se libera el recurso, independientemente de si ocurrió un error. No existe ningún mecanismo de autocierre automático por inactividad en JDBC estándar.
+
+PREGUNTA: ¿Como podemos comprobar si un fichero o directorio existe?
+A: Usando isFile()
+B: Usando isDirectory()
+C: Usando exists()
+D: Usando getPath()
+RESPUESTA: C
+EXPLICACION: El método exists() de la clase File devuelve true si el fichero o directorio representado por la ruta existe en el sistema de ficheros, y false si no existe. isFile() comprueba si es un fichero (y además existe), isDirectory() comprueba si es un directorio (y además existe), y getPath() simplemente devuelve la ruta como String sin comprobar nada. exists() es el método correcto para verificar existencia sin importar el tipo.
+
+PREGUNTA: ¿Cuál es la palabra reservada que convierte a un campo en común entre todos los objetos de una clase?
+A: Static.
+B: getter.
+C: setter.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: A
+EXPLICACION: La palabra reservada static hace que un campo pertenezca a la clase en lugar de a cada instancia. Todos los objetos de la clase comparten la misma variable estática: si un objeto la modifica, el cambio es visible para todos los demás. getter y setter no son palabras reservadas de Java, son convenciones de nomenclatura para métodos de acceso a atributos privados.
+
+PREGUNTA: ¿Es posible cambiar el tamaño de un array durante su ejecución?
+A: Sí.
+B: Sí, solo cuando tenga un primer valor asignado.
+C: Sí, en cualquier momento.
+D: No, solo se puede indicar su tamaño en la declaración inicial.
+RESPUESTA: D
+EXPLICACION: Los arrays en Java tienen tamaño fijo: una vez declarados con un tamaño concreto (por ejemplo, int[] nums = new int[10]), ese tamaño no puede modificarse durante la ejecución. Si se necesita una estructura de tamaño dinámico, se deben usar colecciones como ArrayList, que sí permiten añadir y eliminar elementos sin restricción de tamaño.
+
+PREGUNTA: ¿Qué es una colección?
+A: Una estructura estática que almacena elementos de forma secuencial con un tamaño ilimitado de valores.
+B: Una estructura estática que almacena elementos con un tamaño limitado de valores.
+C: Una estructura dinámica que almacena un grupo de elementos limitado.
+D: Una estructura dinámica que almacena un grupo de elementos ilimitado.
+RESPUESTA: D
+EXPLICACION: Una colección en Java es una estructura dinámica (su tamaño cambia en tiempo de ejecución) que puede almacenar un grupo de elementos sin límite predefinido, a diferencia de los arrays cuyo tamaño es fijo. El framework de colecciones de Java (java.util) incluye interfaces como List, Set y Map con implementaciones como ArrayList, HashSet y HashMap.
+
+PREGUNTA: ¿Qué es una excepción?
+A: Un error producido en tiempo de ejecución y que altera el flujo normal del programa.
+B: Un evento producido en tiempo de compilación y que altera el flujo normal del programa.
+C: Un código excepcional que se usa cuando se produce un evento.
+D: Un código excepcional que se usa en casos especiales.
+RESPUESTA: A
+EXPLICACION: Una excepción es un evento anormal que ocurre durante la ejecución del programa (en tiempo de ejecución, no de compilación) y que interrumpe el flujo normal de instrucciones. Java proporciona el mecanismo try-catch-finally para capturarlas y manejarlas sin que el programa termine abruptamente. Ejemplos: NullPointerException, ArrayIndexOutOfBoundsException, SQLException.
+
+PREGUNTA: ¿Qué tipo de colección hace uso de una clave como identificador?
+A: HashMap.
+B: ArrayList.
+C: HashSet.
+D: ArrayDeque.
+RESPUESTA: A
+EXPLICACION: HashMap implementa la interfaz Map y almacena pares clave-valor (key-value). Cada elemento se identifica por una clave única que permite acceder al valor asociado de forma eficiente (O(1) en promedio). ArrayList es una lista ordenada por índice. HashSet almacena elementos únicos sin clave explícita. ArrayDeque es una cola doble. Solo HashMap (y otras implementaciones de Map) usa clave como identificador.
+
+PREGUNTA: Al capturar una excepción que realiza este método printStackTrace()
+A: Imprime la causa del error.
+B: Obtiene el código de error de la excepción
+C: Obtiene el mensaje de la excepción
+D: Imprime el flujo de llamadas donde ocurrió el error.
+RESPUESTA: D
+EXPLICACION: printStackTrace() imprime en la consola la traza de pila (stack trace): la secuencia completa de llamadas a métodos que llevaron hasta el punto donde se produjo la excepción. Es muy útil para depurar y localizar el origen del error. Para obtener solo el mensaje se usa getMessage() y para la causa getCause(). La traza muestra nombre de la excepción, mensaje, y cada frame del stack con clase, método y número de línea.
+
+PREGUNTA: Código traducido para que pueda ser interpretado por el microprocesador:
+A: Código fuente.
+B: Código máquina.
+C: Código intermedio.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: B
+EXPLICACION: El código máquina es el conjunto de instrucciones en binario que el microprocesador puede ejecutar directamente. El código fuente es el que escribe el programador en un lenguaje de alto nivel (como Java). En Java existe un paso intermedio: el compilador genera bytecode (.class), que es código intermedio interpretado por la JVM (Java Virtual Machine), que a su vez lo traduce a código máquina según el sistema operativo.
+
+PREGUNTA: Coloca cada componente horizontalmente de izquierda a derecha. Si sobrepasa la fila comienza en la siguiente.:
+A: BorderLayout.
+B: CardLayout.
+C: FlowLayout.
+D: GridLayout.
+RESPUESTA: C
+EXPLICACION: FlowLayout es el gestor de disposición que coloca los componentes en fila horizontal de izquierda a derecha, y cuando no caben más en la fila actual, pasa a la siguiente. Es el layout por defecto de los JPanel. BorderLayout divide el contenedor en 5 zonas (Norte, Sur, Este, Oeste, Centro). CardLayout muestra un componente a la vez como cartas. GridLayout organiza en cuadrícula de filas y columnas iguales.
+
+PREGUNTA: Como podemos capturar una excepción
+A: Incluir el código que puede provocar una excepción dentro del bloque try.
+B: Incluir el código que puede provocar una excepción dentro del bloque catch.
+C: Incluir el código que puede provocar una excepción dentro del bloque finally.
+D: Incluir el código que puede provocar una excepción dentro de un método exclusivo.
+RESPUESTA: A
+EXPLICACION: El bloque try contiene el código que puede lanzar una excepción. Si se produce, la ejecución salta al bloque catch correspondiente, donde se maneja. El bloque finally se ejecuta siempre al final, haya o no excepción, y se usa para liberar recursos. El código que puede fallar va en try, no en catch ni finally, ya que estos son bloques de respuesta y limpieza, no de ejecución normal.
+
+PREGUNTA: El código fuente en java se identifica por:
+A: Usar la extensión .class
+B: Usar la extensión .doc
+C: Usar la extensión .ear
+D: Usar la extensión .java
+RESPUESTA: D
+EXPLICACION: Los ficheros de código fuente Java tienen la extensión .java. Son los archivos que escribe el programador y que contienen las clases en lenguaje Java. Al compilarlos con javac, se generan ficheros .class (bytecode). La extensión .ear es para aplicaciones empresariales Java EE (Enterprise Application aRchive) y .doc es de documentos Word.
+
+PREGUNTA: El código intermedio compilado en java se identifica por:
+A: Usar la extensión .class
+B: Usar la extensión .doc
+C: Usar la extensión .ear
+D: Usar la extensión .java
+RESPUESTA: A
+EXPLICACION: Al compilar el código fuente .java con el compilador javac, se genera un fichero .class que contiene bytecode: el código intermedio de Java. Este bytecode no es ejecutable directamente por el procesador, sino que lo interpreta la JVM (Java Virtual Machine), lo que permite que el mismo .class funcione en cualquier sistema operativo que tenga JVM instalada ("Write once, run anywhere").
+
+PREGUNTA: El Pseudocódigo es
+A: Un lenguaje de programación
+B: Un lenguaje descriptivo para desarrollar algoritmos.
+C: Código binario o hexadecimal.
+D: Una estructura de control.
+RESPUESTA: B
+EXPLICACION: El pseudocódigo es un lenguaje informal y descriptivo que sirve para diseñar y representar algoritmos de forma legible por humanos, sin seguir la sintaxis estricta de ningún lenguaje de programación concreto. Permite planificar la lógica de un programa antes de codificarlo. No puede ser ejecutado por un ordenador ni es código binario; es una herramienta de análisis y diseño.
+
+PREGUNTA: En la utilización de los sistemas de ficheros, ¿Qué hace el método listFiles()?
+A: Comprueba si la ruta existe.
+B: Comprueba si es un directorio
+C: Obtiene un listado de ficheros que hay en la ruta.
+D: Obtiene el directorio padre.
+RESPUESTA: C
+EXPLICACION: El método listFiles() de la clase File devuelve un array de objetos File con todos los ficheros y subdirectorios que contiene el directorio representado. Si la ruta no es un directorio o no existe, devuelve null. Para comprobar existencia se usa exists(), para verificar si es directorio isDirectory(), y para obtener el directorio padre getParentFile().
+
+PREGUNTA: En una aplicación en java:
+A: Tiene que haber una clase denominada .x
+B: Es obligatorio usar paquetes.
+C: Tiene que haber un método main.
+D: Puede no haber ninguna clase.
+RESPUESTA: C
+EXPLICACION: Toda aplicación Java ejecutable debe tener al menos un método main con la firma exacta public static void main(String[] args), que es el punto de entrada de la JVM al iniciar la aplicación. No es obligatorio usar paquetes (aunque es buena práctica). Siempre tiene que haber al menos una clase (todo en Java está dentro de clases). No existe ninguna clase especial obligatoria llamada ".x".
+
+PREGUNTA: Es habitual trabajar directamente con ficheros de tipo de datos
+A: De bytes o caracteres.
+B: De enteros.
+C: De cadena de caracteres.
+D: De hexadecimal.
+RESPUESTA: A
+EXPLICACION: La API de I/O de Java se divide en dos grandes familias según el tipo de dato que manejan: streams de bytes (InputStream/OutputStream y sus subclases, para datos binarios) y streams de caracteres (Reader/Writer y sus subclases, para texto). Estas son las dos categorías fundamentales con las que se trabaja en el sistema de ficheros. No existen streams específicos de enteros ni hexadecimal en la API estándar de ficheros.
+
+PREGUNTA: Estos, char, int, boolean y double, son:
+A: Constantes.
+B: Tipos de datos primitivos.
+C: Operadores.
+D: Ninguna de las anteriores.
+RESPUESTA: B
+EXPLICACION: Java tiene 8 tipos de datos primitivos: byte, short, int, long (enteros), float, double (decimales), char (carácter) y boolean (verdadero/falso). Son tipos básicos que no son objetos y se almacenan directamente en la pila (stack), no en el heap. Se diferencian de las clases envolventes (Integer, Double, Boolean) que sí son objetos. No son constantes (que se declaran con final) ni operadores.
+
+PREGUNTA: Indica que controlador permite introducir texto en un campo
+A: Button.
+B: Label.
+C: Checkbox.
+D: TextField.
+RESPUESTA: D
+EXPLICACION: TextField (o JTextField en Swing) es el componente que permite al usuario introducir y editar texto en un campo de una sola línea. Button (JButton) es un botón que ejecuta acciones al pulsarlo. Label (JLabel) muestra texto de solo lectura sin posibilidad de edición. Checkbox (JCheckBox) permite seleccionar o deseleccionar una opción. Solo TextField está diseñado para la entrada de texto por parte del usuario.
+
+PREGUNTA: La estructura basada en bucles es:
+A: Secuencial.
+B: Alternativa.
+C: Iterativa.
+D: Ninguna de las anteriores.
+RESPUESTA: C
+EXPLICACION: Las estructuras de control en programación se clasifican en tres tipos: secuencial (instrucciones una tras otra), alternativa (if, switch — toma decisiones según condiciones) e iterativa (for, while, do-while — repite un bloque de código mientras se cumpla una condición). Los bucles pertenecen a la estructura iterativa, ya que "iterar" significa repetir. También se llaman estructuras repetitivas o de repetición.
+
+PREGUNTA: La estructura de una clase está compuesta por:
+A: Solo variables
+B: Solo métodos
+C: Campos y métodos.
+D: Métodos y funciones.
+RESPUESTA: C
+EXPLICACION: Una clase en Java está compuesta por campos (también llamados atributos o variables de instancia, que almacenan el estado del objeto) y métodos (que definen el comportamiento del objeto). En Java no existen "funciones" como tal fuera de una clase — lo que en otros lenguajes se llama función, en Java se llama método. Una clase puede tener también constructores, bloques de inicialización y clases anidadas.
+
+PREGUNTA: La estructura if
+A: Permite hacer saltos incondicionales
+B: Permite ejecutar una parte de código según una condición.
+C: Permite ejecutar varias veces una parte de código.
+D: Solo se ejecuta una vez.
+RESPUESTA: B
+EXPLICACION: La estructura if es una estructura de control alternativa que evalúa una condición booleana y ejecuta un bloque de código solo si dicha condición es verdadera. Opcionalmente puede incluir else (si la condición es falsa) y else if (para múltiples condiciones). No hace saltos incondicionales (eso sería break o goto en otros lenguajes) ni repite código (eso sería un bucle). La afirmación "solo se ejecuta una vez" es incompleta y no la define correctamente.
+
+PREGUNTA: La notación Big-O
+A: Es un tipo de dato
+B: Permite medir la complejidad algorítmica.
+C: Es una herramienta para calcular los usuarios que puede soportar una aplicación
+D: Es una estructura de programación
+RESPUESTA: B
+EXPLICACION: La notación Big-O es una notación matemática usada en informática para describir la complejidad algorítmica: cómo crece el tiempo de ejecución o el uso de memoria en función del tamaño de la entrada. Por ejemplo, O(1) es constante, O(n) es lineal, O(n²) es cuadrática. Permite comparar la eficiencia de algoritmos y predecir su comportamiento ante grandes volúmenes de datos, independientemente del hardware.
+
+PREGUNTA: Las clases abstractas:
+A: Pueden ser instanciadas normalmente.
+B: Pueden ser instanciadas per requieren de la palabra reservada abstract.
+C: No puede ser instanciada ni empleada de otro modo.
+D: No puede ser instanciada, pero sí empleada para la herencia.
+RESPUESTA: D
+EXPLICACION: Una clase abstracta (declarada con abstract) no puede ser instanciada directamente con new, pero sirve como plantilla base para otras clases mediante herencia. Las subclases que hereden de ella deben implementar sus métodos abstractos. Es útil cuando se quiere definir una interfaz común con alguna implementación parcial. Si se declara abstract pero no se puede usar de ninguna forma, no tendría sentido; por eso la opción C es incorrecta.
+
+PREGUNTA: No es una forma de polimorfismo:
+A: Asignación polimorfa.
+B: Ejecución polimorfa.
+C: Herencia polimorfa.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: C
+EXPLICACION: Las formas reconocidas de polimorfismo en POO son: polimorfismo de asignación (una variable de tipo padre puede referenciar un objeto hijo), polimorfismo de ejecución o dinámico (el método ejecutado se decide en tiempo de ejecución según el tipo real del objeto, mediante sobreescritura) y polimorfismo de inclusión. "Herencia polimorfa" no es una categoría estándar de polimorfismo — la herencia es el mecanismo que lo habilita, pero no es un tipo de polimorfismo en sí mismo.
+
+PREGUNTA: Para establecer cualquier conexión a una base de datos desde Java, es necesario:
+A: Emplear un driver específico.
+B: Emplear el objeto statement.
+C: Emplear una librería con ficheros .iso.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: A
+EXPLICACION: Para conectar Java con cualquier base de datos mediante JDBC es imprescindible un driver específico para ese SGBD. El driver actúa como puente entre la API JDBC (java.sql.*) y el protocolo nativo del gestor. Sin el driver en el classpath, DriverManager.getConnection() lanza una excepción. El objeto Statement se usa después de establecer la conexión, no para establecerla. Los .iso son imágenes de disco, no drivers.
+
+PREGUNTA: Para indicar a una clase que se almacene a una base de datos orientada a objetos, usaremos la etiqueta.
+A: @Entity
+B: @Embedded
+C: @Transient
+D: @Id
+RESPUESTA: A
+EXPLICACION: La anotación @Entity de JPA marca una clase Java para que sea una entidad persistible, es decir, que sus instancias se almacenarán en la base de datos. Es la anotación fundamental de JPA. @Embedded indica que un objeto se almacena como parte de otra entidad (sin tabla propia). @Transient excluye un campo de la persistencia (lo contrario de lo que se pide). @Id marca el campo que actúa como clave primaria.
+
+PREGUNTA: Para montar la cadena de conexión ¿Qué datos necesitamos?
+A: Solo el nombre de la base de datos.
+B: La URL de la base de datos, el usuario y la contraseña.
+C: El nombre de la base de datos y la tabla que queremos consultar.
+D: No hace falta ningún dato, el driver ya dispone de los datos para conectarse.
+RESPUESTA: B
+EXPLICACION: Para establecer una conexión JDBC con DriverManager.getConnection() se necesitan tres datos: la URL de conexión (que incluye el protocolo, host, puerto y nombre de la base de datos, por ejemplo jdbc:mysql://localhost:3306/mibd), el nombre de usuario y la contraseña. La URL sola no es suficiente si la base de datos requiere autenticación, que es el caso habitual en entornos reales.
+
+PREGUNTA: Podemos decir de la herencia:
+A: Es una relación jerárquica entre una clase padre y una clase hija.
+B: En java solo se puede heredar de una superclase o clase padre.
+C: Las clases hijas o subclases heredan toda la funcionalidad de la clase padre.
+D: Todas las anteriores son correctas
+RESPUESTA: D
+EXPLICACION: Las tres afirmaciones son correctas sobre la herencia en Java: es una relación jerárquica (A), Java solo permite herencia simple de clases — una clase solo puede extender una superclase (B, aunque puede implementar múltiples interfaces), y las subclases heredan todos los campos y métodos no privados de la clase padre (C). Por eso "todas las anteriores son correctas" es la respuesta correcta.
+
+PREGUNTA: Que campos de una clase no se guardaran en una base de datos orientada a objetos
+A: Todos los campos se guardan siempre.
+B: Los campos que se declaren como final, static, transient o lleve la etiqueta @Transient
+C: Los que tengan visibilidad privada.
+D: Los que lleven la etiqueta @FieldNotIncluded.
+RESPUESTA: B
+EXPLICACION: En JPA, los campos que NO se persisten son los declarados como static (pertenecen a la clase, no al objeto), final (el motor de persistencia no puede modificarlos), transient (palabra reservada Java que excluye el campo de la serialización y persistencia), o anotados con @Transient (anotación JPA equivalente). La visibilidad privada no impide la persistencia. @FieldNotIncluded no existe en JPA.
+
+PREGUNTA: Que tipos de recursividad existen:
+A: Simple, multiple, cruzada o anidada.
+B: Simple, multiple, cruzada o anillada.
+C: Doble, unificada, indirecta o anillada.
+D: Doble, anillada, simple o cruzada.
+RESPUESTA: A
+EXPLICACION: Los tipos de recursividad son: simple (el método se llama a sí mismo una vez por iteración), múltiple (el método se llama a sí mismo más de una vez, como en Fibonacci), cruzada o mutua (dos o más métodos se llaman entre sí) y anidada (el argumento de la llamada recursiva es también una llamada recursiva). "Anillada" no es un término correcto — la forma correcta es "anidada".
+
+PREGUNTA: Queremos realizar las acciones de un semáforo, Verde para continuar, Amarillo y Rojo para parar. ¿Cómo se puede hacer?
+A: Con una estructura switch
+B: Con una estructura if-else
+C: Con una estructura if-else if
+D: Todas las anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: El comportamiento de un semáforo (3 estados: verde, amarillo, rojo) puede implementarse con cualquiera de las tres estructuras: switch (un caso por color), if-else (si verde → continuar, sino → parar) o if-else if (si verde → continuar, si amarillo → parar, si rojo → parar). Las tres son válidas para resolver este problema de control de flujo alternativo, aunque switch o if-else if son más expresivas con múltiples estados.
+
+PREGUNTA: Queremos sumar los 10 primeros números para que dé como resultado 55 ¿Qué código es correcto?
+A: for (int i = 1; i <= 10; i++) { resultado += i; }
+B: int i=1; while(i<10) { resultado += i; }
+C: int i=1;do { i++; resultado +=i; } while(i<=10);
+D: Todas las anteriores son correctas.
+RESPUESTA: A
+EXPLICACION: Solo la opción A suma correctamente del 1 al 10. La B usa i<10 (llega solo hasta 9) y además no incrementa i dentro del while (bucle infinito). La C incrementa i antes de sumar, así suma del 2 al 11 en lugar del 1 al 10. El for de la opción A itera con i desde 1 hasta 10 inclusive (i<=10) y acumula cada valor en resultado, obteniendo 1+2+3+...+10 = 55.
+
+PREGUNTA: Se considera la plantilla o estructura del elemento principal de POO:
+A: Clase.
+B: Campo.
+C: Objeto.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: A
+EXPLICACION: En la Programación Orientada a Objetos, la clase es la plantilla o molde que define la estructura y el comportamiento de un tipo de elemento: qué campos (atributos) tiene y qué métodos puede ejecutar. El objeto es una instancia concreta de una clase (creada con new). Un campo es un elemento de la clase. La clase es el concepto fundamental sobre el que se construye todo lo demás en POO.
+
+PREGUNTA: Se puede decir de un constructor que...
+A: Se encarga de crear instancias de objetos.
+B: Se encarga de destruir instancias de objetos.
+C: Un método personalizado que realizar una función concreta, por ejemplo, una suma.
+D: Es un atributo de una clase.
+RESPUESTA: A
+EXPLICACION: El constructor es un método especial de una clase que se invoca automáticamente al crear un objeto con new y se encarga de inicializar sus atributos. Tiene el mismo nombre que la clase y no tiene tipo de retorno. No destruye objetos (en Java eso lo hace el Garbage Collector). No es un método de propósito general ni un atributo. Una clase puede tener varios constructores con diferentes parámetros (sobrecarga de constructores).
+
+PREGUNTA: Si queremos acceder al primer elemento de un array, usaremos...
+A: array[1]
+B: array[array.length]
+C: array[0]
+D: array[1][1]
+RESPUESTA: C
+EXPLICACION: Los arrays en Java (y en la mayoría de lenguajes) usan indexación base 0: el primer elemento está en el índice 0 (array[0]), el segundo en el índice 1, y el último en array[array.length - 1]. array[1] accede al segundo elemento. array[array.length] daría ArrayIndexOutOfBoundsException (el índice válido máximo es length-1). array[1][1] es sintaxis para arrays bidimensionales.
+
+PREGUNTA: Todas las excepciones deben de heredar de:
+A: La clase que contiene el método main o cualquier subclase.
+B: La clase Throwable o cualquier subclase.
+C: La clase System o cualquier subclase.
+D: Ninguna de las anteriores.
+RESPUESTA: B
+EXPLICACION: En Java, toda excepción debe heredar de la clase Throwable, que es la raíz de la jerarquía de excepciones. De Throwable heredan Error (errores graves del sistema, como OutOfMemoryError, que no se suelen capturar) y Exception (excepciones que sí deben manejarse, como IOException, SQLException). RuntimeException hereda de Exception y agrupa las excepciones no verificadas. No hay relación con el método main ni con la clase System.
+
+PREGUNTA: TreeSet
+A: No existe este tipo de colección
+B: Es una colección que permite tener elementos duplicados
+C: Los datos se organizan en forma de árbol jerárquico
+D: Usa la interfaz map.
+RESPUESTA: C
+EXPLICACION: TreeSet es una implementación de la interfaz Set que almacena los elementos ordenados según su orden natural o un Comparator proporcionado, y los organiza internamente en una estructura de árbol rojo-negro (árbol binario de búsqueda balanceado). Por eso el acceso tiene complejidad O(log n). No permite duplicados (es un Set). No usa la interfaz Map (eso lo hace TreeMap). La afirmación correcta es que los datos se organizan en forma de árbol.
+
+PREGUNTA: Un caso base es
+A: Una plantilla para hacer recursividad
+B: Una condición de terminación de la recursividad.
+C: Un ejemplo de recursividad.
+D: Ninguna de las anteriores
+RESPUESTA: B
+EXPLICACION: En recursividad, el caso base es la condición que detiene las llamadas recursivas. Sin un caso base bien definido, la recursión sería infinita y acabaría con un StackOverflowError. Por ejemplo, en el factorial: el caso base es factorial(0) = 1, que devuelve un valor sin hacer más llamadas recursivas. No es una plantilla ni un ejemplo; es el criterio de parada que hace que la recursión termine correctamente.
+
+PREGUNTA: Una aplicación...
+A: No necesita manejar información.
+B: Necesita el manejo de información dependiendo de la funcionalidad.
+C: Necesita el manejo de información existiendo solo una entrada de datos.
+D: Necesita el manejo de información existiendo una entrada y salida de datos.
+RESPUESTA: D
+EXPLICACION: Toda aplicación, por definición, procesa información: recibe datos de entrada (input), los procesa y produce resultados de salida (output). Este modelo entrada-proceso-salida (IPO) es fundamental en informática. La opción B es parcialmente correcta pero incompleta. La opción C limita incorrectamente a una sola entrada. La opción D es la más completa y correcta: toda aplicación tiene entrada y salida de datos.
+
