@@ -729,6 +729,9 @@ function shuffle(arr) {
   return a;
 }
 
+const META_OPT = /\b(todas|ninguna|ninguno|ambas|ambos)\b|\b[a-d]\) ?y ?[a-d]\)|\b[a-d] y [a-d]\b/i;
+const hasMetaOption = opts => opts.some(o => META_OPT.test(o));
+
 function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
 
 function isPenaltyMode() {
@@ -1094,7 +1097,8 @@ function renderQuestion() {
   updateScoreBadge();
   $('question-text').innerHTML = renderQuestionText(q.question);
 
-  const optIndices = shuffle(q.options.map((_, i) => i));
+  const idx = q.options.map((_, i) => i);
+  const optIndices = hasMetaOption(q.options) ? idx : shuffle(idx);
   q._shuffledIndices = optIndices;
   q._shuffledCorrect = optIndices.indexOf(q.correct);
 
