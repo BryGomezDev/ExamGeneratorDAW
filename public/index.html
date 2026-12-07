@@ -730,7 +730,8 @@ function shuffle(arr) {
 }
 
 const META_OPT = /\b(todas|ninguna|ninguno|ambas|ambos)\b|\b[a-d]\) ?y ?[a-d]\)|\b[a-d] y [a-d]\b/i;
-const hasMetaOption = opts => opts.some(o => META_OPT.test(o));
+const EXPL_LETTERS = /\b(opci[oó]n(es)?|respuestas?|alternativas?)\s+[A-D]\b|\b[A-D]\)|\b[A-D] (y|o|e) [A-D]\b|\b[A-D], [A-D]\b/;
+const keepOrder = q => q.options.some(o => META_OPT.test(o)) || EXPL_LETTERS.test(q.explanation || '');
 
 function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
 
@@ -1098,7 +1099,7 @@ function renderQuestion() {
   $('question-text').innerHTML = renderQuestionText(q.question);
 
   const idx = q.options.map((_, i) => i);
-  const optIndices = hasMetaOption(q.options) ? idx : shuffle(idx);
+  const optIndices = keepOrder(q) ? idx : shuffle(idx);
   q._shuffledIndices = optIndices;
   q._shuffledCorrect = optIndices.indexOf(q.correct);
 
