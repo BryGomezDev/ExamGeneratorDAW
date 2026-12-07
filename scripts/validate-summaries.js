@@ -173,5 +173,25 @@ files.forEach(f => {
   console.log(errors === before ? 'OK' : '');
 });
 
+// Fence parity check: an odd number of ``` lines means an unclosed fence.
+// The parser silently drops that question, so we warn here.
+const dataDir2 = path.join(__dirname, '..', 'data');
+fs.readdirSync(dataDir2).forEach(subject => {
+  const subDir = path.join(dataDir2, subject);
+  if (!fs.statSync(subDir).isDirectory()) return;
+  fs.readdirSync(subDir).filter(f => f.endsWith('.txt')).forEach(name => {
+    const txtPath = path.join(subDir, name);
+    const rel = path.relative(process.cwd(), txtPath);
+    try {
+      const lines = fs.readFileSync(txtPath, 'utf8').split('\n');
+      const fences = lines.filter(l => l.startsWith('```')).length;
+      if (fences % 2 !== 0)
+        console.warn(`  WARN [${rel}] Fence sin cerrar: ${fences} líneas con \`\`\` (impar)`);
+    } catch (e) {
+      console.warn(`  WARN [${rel}] No se pudo leer: ${e.message}`);
+    }
+  });
+});
+
 console.log(`\n${errors === 0 ? '✓ Todo correcto.' : `✗ ${errors} error(es) encontrado(s).`}`);
 process.exit(errors > 0 ? 1 : 0);

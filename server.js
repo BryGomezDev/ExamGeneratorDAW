@@ -7,7 +7,6 @@ const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.join(__dirname, 'data');
 
 app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.json());
 
 // ── Parser ─────────────────────────────────────────────────────────────────
 

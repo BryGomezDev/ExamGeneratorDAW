@@ -1,19 +1,32 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Auditoría antes de publicar</title><style>
-body{font-family:Arial,sans-serif;max-width:900px;margin:0 auto;padding:24px 16px;line-height:1.55;color:#1f2937;background:#fff}
-h1{color:#1E3A5F}h2{background:#D5E8F0;color:#1E3A5F;padding:6px 10px;border-radius:4px;margin-top:32px}h3{color:#2E75B6}
-table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th{background:#2E75B6;color:#fff;text-align:left}th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:top}
-code{font-family:'Courier New',monospace;background:#F2F2F2;padding:1px 4px;border-radius:3px}
-</style></head><body><h1>Auditoría antes de publicar — Generador de Exámenes DAW</h1>
-<p><strong>Fecha:</strong> 24/10/2026 · <strong>Alcance:</strong> cambios pendientes de push, que son la funcionalidad "Test extra" (<code>extraQuiz</code>) y el resumen prog/u6. Esta auditoría actualiza la del 10/10/2026. Del resto del código revisado entonces no ha cambiado nada relevante.
-<strong>Destino:</strong> Vercel (<code>vercel.json</code> enruta todo a <code>server.js</code>). Publicar = <code>git push</code> a <code>master</code>.</p>
-<p>En cada hallazgo se indica si está <strong>(comprobado)</strong>, es decir, visto en el código con archivo y línea, o si es <strong>(interpretación)</strong>, es decir, mi lectura del riesgo.</p>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría antes de publicar — Generador de Exámenes DAW</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:920px;margin:0 auto;padding:24px 16px;color:#1b1f2a;background:#fff}
+h1{font-size:1.7rem}h2{margin-top:2.2em;border-bottom:2px solid #d8dbe6;padding-bottom:4px}h3{margin-top:1.8em}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:1em 0}
+th,td{border:1px solid #d8dbe6;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f1f2f8}
+pre{background:#f4f5fa;border-radius:6px;padding:12px 14px;overflow-x:auto}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:#f4f5fa;padding:1px 4px;border-radius:4px}pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid #d8dbe6;margin:2em 0}
+@media (max-width:600px){body{padding:16px 12px}h1{font-size:1.4rem}}
+</style></head><body>
+<h1 id="auditoría-antes-de-publicar--generador-de-exámenes-daw">Auditoría antes de publicar — Generador de Exámenes DAW</h1>
+<p><strong>Fecha:</strong> 07/12/2026 · <strong>Alcance:</strong> repositorio completo (sin <code>node_modules</code> ni <code>.git</code>) más el cambio de hoy: bloques de código en las preguntas (<code>server.js</code>, <code>public/index.html</code>, <code>data/prog/u5.txt</code>). <strong>Destino:</strong> Vercel (<code>vercel.json</code> enruta todo a <code>server.js</code>). El repositorio es <code>github.com/BryGomezDev/ExamGeneratorDAW</code>.</p>
+<p>En cada hallazgo se indica si está <strong>(comprobado)</strong>, es decir, visto en el código o en una petición real, con archivo y línea, o si es <strong>(interpretación)</strong>, es decir, mi lectura del riesgo.</p>
+<p><strong>Cómo se ha hecho y qué límites tiene.</strong> He leído todos los archivos de texto del repo, he ejecutado <code>npm audit</code> sobre <code>package-lock.json</code> y he hecho peticiones puntuales a producción. No he podido ejecutar <code>git</code> (no puedo revisar el historial de commits) ni abrir el sitio en un navegador a 375, 768 y 1440 px. Esta skill está pensada para webs estáticas y tu app tiene servidor Express, así que he añadido la revisión de dependencias y de la API.</p>
 <hr />
-<h2>Resumen ejecutivo</h2>
-<p><strong>No hay hallazgos críticos, altos ni medios.</strong> Solo tres de severidad baja, que no bloquean el push.</p>
+<h2 id="lo-primero-que-debes-saber">Lo primero que debes saber</h2>
+<ol type="1">
+<li><strong>El cambio ya está publicado.</strong> La API de producción ya devuelve las preguntas 7 y 8 de <code>prog/u5</code> con el bloque de código (<strong>comprobado</strong>: petición a <code>/api/questions/prog/u5.txt</code>). Es decir, el <code>git push</code> desplegó solo y esta auditoría llega después. Nada de lo que sigue es crítico, pero conviene arreglarlo ahora.</li>
+<li><strong>El repositorio de GitHub es público</strong> (<strong>comprobado</strong>: la página del repo se abre sin iniciar sesión). Todo lo que está en git lo puede leer cualquiera, no solo lo que sirve la web. Ver M3.</li>
+</ol>
+<hr />
+<h2 id="resumen-ejecutivo">Resumen ejecutivo</h2>
+<p><strong>No hay hallazgos críticos ni altos.</strong> Hay tres de severidad media y seis bajos.</p>
 <table>
 <thead>
-<tr>
+<tr class="header">
 <th>ID</th>
 <th>Severidad</th>
 <th>Hallazgo</th>
@@ -21,19 +34,304 @@ code{font-family:'Courier New',monospace;background:#F2F2F2;padding:1px 4px;bord
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
+<td>M1</td>
+<td>Medio</td>
+<td>Dependencias con vulnerabilidades conocidas (<code>npm audit</code>: 1 crítica, 1 alta, 1 moderada). El alcance real es menor de lo que dice la etiqueta</td>
+<td><code>package-lock.json</code>, <code>server.js:10</code></td>
+</tr>
+<tr class="even">
+<td>M2</td>
+<td>Medio</td>
+<td>El bloque de código no tiene estilo en la pantalla de repaso: en móvil se sale de la tarjeta</td>
+<td><code>public/index.html:222</code> vs <code>:407</code> y <code>:1284</code></td>
+</tr>
+<tr class="odd">
+<td>M3</td>
+<td>Medio</td>
+<td>Repo público con <code>data/</code> completo (preguntas con respuestas y resúmenes), <code>CLAUDE.md</code>, planes y scripts</td>
+<td>git (índice), GitHub</td>
+</tr>
+<tr class="even">
+<td>B1</td>
+<td>Bajo</td>
+<td>Un ``` sin cerrar descarta la pregunta en silencio</td>
+<td><code>server.js:28-38</code> y <code>:48</code></td>
+</tr>
+<tr class="odd">
+<td>B2</td>
+<td>Bajo</td>
+<td>Tres sitios insertan datos propios en HTML sin <code>esc()</code></td>
+<td><code>index.html:879</code>, <code>:1394-1413</code>, <code>summaries.html:504</code></td>
+</tr>
+<tr class="even">
+<td>B3</td>
+<td>Bajo</td>
+<td>Las fuentes se piden a Google Fonts en cada visita</td>
+<td><code>style.css:1</code></td>
+</tr>
+<tr class="odd">
+<td>B4</td>
+<td>Bajo</td>
+<td>Sin cabeceras de seguridad y con <code>express.json()</code> sin uso</td>
+<td><code>server.js:5</code>, <code>:10</code></td>
+</tr>
+<tr class="even">
+<td>B5</td>
+<td>Bajo</td>
+<td>En móvil, la pregunta 7 del examen obliga a hacer scroll horizontal dentro del bloque</td>
+<td><code>index.html:222-234</code></td>
+</tr>
+<tr class="odd">
+<td>B6</td>
+<td>Bajo</td>
+<td><code>verify_u5.js</code> suelto en la raíz y subido a git; <code>playwright</code> entre las dependencias de desarrollo</td>
+<td><code>verify_u5.js</code>, <code>package.json</code></td>
+</tr>
+<tr class="even">
+<td>E1–E3</td>
+<td>Bajo</td>
+<td>Hallazgos de la auditoría anterior (24/10). No los he vuelto a revisar</td>
+<td>ver al final</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-seguridad">1. Seguridad</h2>
+<p><strong>XSS</strong> (<em>cross-site scripting</em>): ocurre cuando un texto se inserta en la página como HTML y el navegador ejecuta el código que venía dentro. Se evita con <code>esc()</code>, que sustituye <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> y comillas, o con <code>textContent</code>.</p>
+<h3 id="lo-del-cambio-de-hoy-seguro">Lo del cambio de hoy: seguro</h3>
+<ul>
+<li><strong>(comprobado)</strong> <code>renderQuestionText()</code> (<code>index.html:783-792</code>) separa el texto en trozos con una expresión regular. El trozo de código pasa por <code>esc()</code> antes de ir dentro de <code>&lt;pre&gt;&lt;code&gt;</code>, y el resto del texto también pasa por <code>esc()</code>:</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> parts <span class="op">=</span> <span class="bu">String</span>(s)<span class="op">.</span><span class="fu">split</span>(<span class="ss">/</span><span class="sc">(</span><span class="ss">```</span><span class="sc">[\s\S]*?</span><span class="ss">```</span><span class="sc">)</span><span class="ss">/</span>)<span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> parts<span class="op">.</span><span class="fu">map</span>(part <span class="kw">=&gt;</span> {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (part<span class="op">.</span><span class="fu">startsWith</span>(<span class="st">&#39;```&#39;</span>)) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> code <span class="op">=</span> part<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">^</span><span class="ss">```</span><span class="sc">\w*\n?</span><span class="ss">/</span><span class="op">,</span> <span class="st">&#39;&#39;</span>)<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\n?</span><span class="ss">```</span><span class="sc">$</span><span class="ss">/</span><span class="op">,</span> <span class="st">&#39;&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&#39;&lt;pre&gt;&lt;code&gt;&#39;</span> <span class="op">+</span> <span class="fu">esc</span>(code) <span class="op">+</span> <span class="st">&#39;&lt;/code&gt;&lt;/pre&gt;&#39;</span><span class="op">;</span>   <span class="co">// código escapado</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">esc</span>(part)<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\n</span><span class="ss">/g</span><span class="op">,</span> <span class="st">&#39;&lt;br&gt;&#39;</span>)<span class="op">;</span>                <span class="co">// texto escapado</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>})<span class="op">.</span><span class="fu">join</span>(<span class="st">&#39;&#39;</span>)<span class="op">;</span></span></code></pre></div>
+<ul>
+<li><strong>(comprobado)</strong> Se usa en dos sitios: el examen (<code>index.html:1094</code>) y el repaso (<code>index.html:1284</code>). En ambos solo recibe <code>q.question</code>, y las opciones y la explicación siguen escapadas con <code>esc()</code> (<code>index.html:1107</code>, <code>:1177-1179</code>, <code>:1297</code>).</li>
+<li><strong>(comprobado)</strong> Rutas de la API: <code>subject</code> se valida con <code>^[a-z0-9]+$</code> y el fichero con <code>^(u\d+|ps)\.txt$</code> (<code>server.js:245</code>, <code>:259</code>, <code>:275</code>, <code>:302</code>), así que no hay recorrido de directorios. El parámetro <code>?subject=&amp;unit=</code> de la URL (<code>index.html:1446-1457</code>) solo se usa para buscar en la lista del servidor y para formar un nombre de fichero que el servidor vuelve a validar.</li>
+<li><strong>(comprobado)</strong> No hay secretos: barrido de <code>api key</code>, <code>secret</code>, <code>token</code>, claves privadas, prefijos <code>AKIA</code>/<code>ghp_</code>/<code>sk-</code>, correos y DNI en <code>server.js</code>, <code>public/</code>, <code>data/</code>, <code>scripts/</code> y configuración. Lo que aparece son ejemplos didácticos, como <code>emaildeprueba@prueba.com</code> en <code>data/lm/u3.resumen.json:81</code> o <code>password</code> en código JDBC de ejemplo. <code>.claude/settings.local.json</code> contiene solo reglas de permisos (164 reglas <code>allow</code>), sin claves, y <strong>no está en git</strong> (el índice no lo contiene).</li>
+</ul>
+<h3 id="m1--dependencias-con-vulnerabilidades-medio">M1 — Dependencias con vulnerabilidades (Medio)</h3>
+<p><strong>(comprobado)</strong> <code>npm audit --omit=dev</code> sobre tu <code>package-lock.json</code> (Express 4.22.1) da tres avisos en dependencias de Express:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Paquete</th>
+<th>Etiqueta de npm</th>
+<th>Qué dice el aviso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>body-parser</code> ≤ 1.20.8</td>
+<td>alta</td>
+<td>DoS (denegación de servicio) por bytes sobrantes tras un cuerpo comprimido, GHSA-27r3-jxmh-p828</td>
+</tr>
+<tr class="even">
+<td><code>proxy-addr</code> &lt; 2.0.8</td>
+<td>crítica</td>
+<td>Suplantación de IP con subredes IPv4 mapeadas a IPv6, GHSA-jqcg-44mw-7w3h</td>
+</tr>
+<tr class="odd">
+<td><code>qs</code> ≤ 6.16.0</td>
+<td>moderada</td>
+<td>Varios DoS al procesar claves o arrays, p. ej. GHSA-4mjr-xmp4-gh2g</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Alcance real (interpretación):</strong></p>
+<ul>
+<li><code>proxy-addr</code> solo importa si usas <code>req.ip</code> o <code>trust proxy</code>. <strong>(comprobado)</strong> <code>server.js</code> no usa ninguna de las dos cosas, así que esta no es alcanzable.</li>
+<li><code>body-parser</code> entra por <code>app.use(express.json())</code> (<code>server.js:10</code>). <strong>(comprobado)</strong> Ninguna ruta lee <code>req.body</code>, así que esa línea no sirve para nada y es la que abre la puerta. Quitarla elimina la exposición.</li>
+<li><code>qs</code> lo usa Express para interpretar la cadena de consulta de cualquier petición. Es una DoS moderada, y en Vercel el efecto se limita a esa función.</li>
+<li>Por eso lo clasifico como Medio y no como Crítico: las etiquetas de npm no tienen en cuenta qué partes usa tu app. Aun así, <code>npm audit fix</code> es barato.</li>
+</ul>
+<h3 id="m3--repo-público-medio-decisión-tuya">M3 — Repo público (Medio, decisión tuya)</h3>
+<p><strong>(comprobado)</strong> El índice de git contiene, además del código: <code>data/</code> entero (todas las preguntas con su respuesta correcta y todos los resúmenes de las cinco asignaturas), <code>CLAUDE.md</code>, <code>README.md</code>, <code>docs/superpowers/</code> (plan y especificación del proyecto), <code>docs/auditoria.*</code>, <code>scripts/</code> y <code>verify_u5.js</code>. No contiene <code>.claude/settings.local.json</code>, <code>.superpowers/</code>, las capturas <code>.png</code>, <code>docs/stitch/</code> ni <code>extract_pdfs.py</code> (el <code>.gitignore</code> los excluye, y lo he cruzado con el índice).</p>
+<p><strong>(interpretación)</strong> No hay datos personales ni secretos, así que no es un riesgo de seguridad como tal. Lo que tienes que decidir es si quieres que el banco de preguntas y los resúmenes, que parten del material de UNIVERSAE, sean públicos. Si no, hacer el repo privado es la medida más simple y Vercel puede seguir desplegando desde él.</p>
+<p><strong>No puedo confirmar esto:</strong> si en el historial de commits hubo alguna vez un secreto o un archivo que ya no está. No tengo <code>git</code> disponible. Si quieres comprobarlo, <code>git log --all --stat</code> o una herramienta como gitleaks lo mostrarían.</p>
+<h3 id="b2--interpolaciones-sin-escapar-de-datos-propios-bajo">B2 — Interpolaciones sin escapar de datos propios (Bajo)</h3>
+<p><strong>(comprobado)</strong> Tres sitios insertan texto en HTML sin <code>esc()</code>:</p>
+<ul>
+<li><code>index.html:1394-1413</code>: el historial lee de <code>localStorage</code> y pinta <code>entry.modeLabel</code>, <code>entry.unit</code> y <code>entry.subject</code> (este, vía <code>subjectName</code>).</li>
+<li><code>index.html:879</code> y <code>:776</code>: <code>subjectName()</code> devuelve el nombre de la carpeta de <code>data/</code> en mayúsculas si no está en el diccionario.</li>
+<li><code>summaries.html:504</code>: <code>d.subject.toUpperCase()</code> viene del JSON del resumen.</li>
+</ul>
+<p><strong>(interpretación)</strong> Para explotarlo, alguien tendría que manipular su propio <code>localStorage</code> (solo afecta a su navegador) o subir al repo una carpeta o un JSON con HTML dentro. No hay ningún camino para que un visitante afecte a otro. Aun así, envolverlo en <code>esc()</code> cuesta una palabra por sitio. <code>summaries.html:449-453</code> ya lo hace bien para las mismas funciones.</p>
+<h3 id="b3--google-fonts-bajo">B3 — Google Fonts (Bajo)</h3>
+<p><strong>(comprobado)</strong> <code>style.css:1</code> importa las fuentes desde <code>fonts.googleapis.com</code>. <strong>(interpretación)</strong> Cada visita envía la IP del estudiante a Google y bloquea el pintado hasta que responde. Alojar las fuentes en <code>public/</code> evitaría ambas cosas.</p>
+<h3 id="b4--cabeceras-y-expressjson-bajo">B4 — Cabeceras y <code>express.json()</code> (Bajo)</h3>
+<p><strong>(comprobado)</strong> <code>server.js</code> no usa <code>helmet</code> ni cabeceras de seguridad propias (<code>grep</code> sin resultados) y Express envía <code>X-Powered-By</code>. <strong>No puedo confirmar esto:</strong> qué cabeceras añade Vercel por su cuenta. Con una app de solo lectura y sin cookies, el impacto es pequeño.</p>
+<h3 id="qué-se-publica-sin-hacer-falta">Qué se publica sin hacer falta</h3>
+<ul>
+<li><strong>(comprobado)</strong> Lo que sirve el servidor es solo <code>public/</code> (<code>server.js:9</code>) más las rutas <code>/api/...</code>. <code>CLAUDE.md</code>, <code>docs/</code>, <code>scripts/</code>, <code>.git</code> y el código fuente no se sirven por HTTP.</li>
+<li><strong>(comprobado)</strong> <code>vercel.json</code> usa <code>builds</code> con <code>@vercel/node</code> y una ruta que lo envía todo a <code>server.js</code>; no hay ningún otro punto de entrada estático.</li>
+<li>Intenté pedir a producción <code>/CLAUDE.md</code>, <code>/.git/config</code>, <code>/server.js</code> y <code>/data/prog/u5.txt</code>. La herramienta devolvió un error genérico en las cuatro, sin el código HTTP. <strong>No puedo confirmar esto</strong> como prueba en vivo; la conclusión sale del código de arriba.</li>
+<li>Lo que sí se publica a propósito por la API: <code>/api/questions/...</code> incluye el índice de la respuesta correcta de cada pregunta. <strong>(interpretación)</strong> Es coherente con una herramienta de estudio que corrige en el navegador.</li>
+</ul>
+<hr />
+<h2 id="2-diseño-responsive">2. Diseño responsive</h2>
+<p><strong>Breakpoint</strong>: una regla <code>@media (max-width: …)</code> que cambia el diseño a partir de cierto ancho.</p>
+<ul>
+<li><strong>(comprobado)</strong> Hay un solo breakpoint por página: 600 px en <code>index.html:524</code> y 640 px en <code>summaries.html:331</code>. No hay ninguno específico a 768 px, y el diseño de tablet usa el de escritorio con contenedores centrados (<code>max-width</code> de 700 a 1180 px, <code>index.html:73</code>, <code>:173</code>, <code>:321</code>).</li>
+<li><strong>(comprobado)</strong> No hay anchos fijos en píxeles que no quepan en 375 px: el barrido solo encuentra <code>max-width</code>. Las tablas y bloques de código del visor tienen su propio <code>overflow-x: auto</code> (<code>summaries.html:253</code>, <code>:255</code>).</li>
+<li><strong>(interpretación)</strong> A 375, 768 y 1440 px no veo desbordes en el resto de las pantallas. No lo he probado en un navegador; las capturas de <code>docs/qa/</code> son de pruebas anteriores.</li>
+</ul>
+<h3 id="m2--el-bloque-de-código-en-el-repaso-medio">M2 — El bloque de código en el repaso (Medio)</h3>
+<p><strong>(comprobado)</strong> La regla de estilo del bloque está escrita solo para el examen:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* index.html:222 */</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.question-text</span> pre { <span class="kw">font-family</span>: <span class="fu">var(</span><span class="va">--font-mono</span><span class="fu">)</span><span class="op">;</span> <span class="kw">background</span>: ...<span class="op">;</span> <span class="kw">overflow-x</span>: <span class="bu">auto</span><span class="op">;</span> <span class="fu">...</span> }</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">/* index.html:407 — el repaso usa otra clase y no tiene regla para &lt;pre&gt; */</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">.review-q-text</span> { <span class="kw">font-size</span>: <span class="dv">1</span><span class="dt">rem</span><span class="op">;</span> <span class="kw">font-weight</span>: <span class="dv">500</span><span class="op">;</span> <span class="kw">line-height</span>: <span class="dv">1.6</span><span class="op">;</span> <span class="kw">margin-bottom</span>: <span class="dv">16</span><span class="dt">px</span><span class="op">;</span> }</span></code></pre></div>
+<p>Pero el repaso pinta el mismo bloque dentro de <code>.review-q-text</code> (<code>index.html:1284</code>). Ahí el <code>&lt;pre&gt;</code> queda con los estilos por defecto del navegador: sin fondo, sin <code>overflow-x</code> y a 16 px.</p>
+<p><strong>(interpretación)</strong> La línea más larga de la pregunta 7 (<code>    case 'a': System.out.println("Opción incorrecta");</code>, 52 caracteres) ocupará más de 480 px con una fuente monoespaciada de 16 px. En 375 px la tarjeta del repaso mide unos 300 px de contenido, así que el código se sale de la tarjeta y puede provocar scroll horizontal de toda la página. No lo he visto en un navegador. Arreglo: aplicar la misma regla a <code>.review-q-text pre</code>.</p>
+<h3 id="b5--scroll-horizontal-dentro-del-bloque-en-el-examen-bajo">B5 — Scroll horizontal dentro del bloque en el examen (Bajo)</h3>
+<p><strong>(comprobado)</strong> <code>.question-text pre</code> usa <code>white-space: pre</code> y <code>overflow-x: auto</code> (<code>index.html:227</code>, <code>:232</code>). <strong>(interpretación)</strong> En 375 px la pregunta 7 hace scroll horizontal dentro del bloque, que es lo normal para código. Si prefieres que se vea entero, bastaría con reducir la letra en pantallas pequeñas o con <code>white-space: pre-wrap</code>.</p>
+<hr />
+<h2 id="3-problemas-de-despliegue">3. Problemas de despliegue</h2>
+<p><strong>Ruta absoluta</strong>: una ruta que empieza por <code>/</code> y asume que la app vive en la raíz del dominio.</p>
+<ul>
+<li><strong>(comprobado)</strong> Las llamadas a la API son absolutas (<code>/api/...</code>, <code>index.html:818-833</code>, <code>summaries.html:696</code> y <code>:966</code>). Funciona porque Vercel sirve la app en la raíz de <code>exam-generator-daw.vercel.app</code>. Los enlaces a páginas y estilos son relativos (<code>index.html</code>, <code>style.css</code>, <code>subjects-config.js</code>).</li>
+<li><strong>(comprobado)</strong> Mayúsculas y minúsculas: los nombres de los ficheros de <code>public/</code> coinciden con los que se referencian. No hay riesgo de que Windows lo tolere y Linux no.</li>
+<li><strong>(comprobado)</strong> Punto de entrada: <code>public/index.html</code> existe, y <code>/</code> en producción carga la app (pantallas de inicio, asignaturas y examen).</li>
+<li><strong>(comprobado)</strong> Carga de datos: <code>/api/subjects</code> en producción lista las cinco asignaturas con sus unidades (ip, ipe, lm, prog con 15 unidades, si), y <code>/api/questions/prog/u5.txt</code> devuelve el formato nuevo. Ya hay datos servidos desde <code>data/</code>, sin configuración extra.</li>
+<li><strong>(comprobado)</strong> No hay <code>.vercelignore</code>.</li>
+<li><strong>(interpretación)</strong> Con <code>vercel.json</code> en modo <code>builds</code>, los ficheros de <code>data/</code> solo llegan a la función si Vercel detecta que se leen. En producción ya funciona, pero si añades una asignatura nueva y no aparece, es lo primero que comprobaría.</li>
+<li><strong>No puedo confirmar esto:</strong> si Vercel instala <code>playwright</code> (dependencia de desarrollo, <code>package.json</code>) en cada despliegue y cuánto tarda.</li>
+</ul>
+<h3 id="b1--un--sin-cerrar-bajo">B1 — Un ``` sin cerrar (Bajo)</h3>
+<p><strong>(comprobado)</strong> El parser alterna <code>inCodeBlock</code> con cada línea que empieza por ``` (<code>server.js:30-31</code>). Si falta el cierre, el resto del bloque se trata como código: <code>A:</code>, <code>B:</code> y <code>RESPUESTA:</code> no se reconocen y la regla de <code>server.js:48</code> (<code>!fields.A || !fields.RESPUESTA</code>) descarta la pregunta <strong>sin avisar</strong>. Hoy no pasa: <strong>(comprobado)</strong> los ficheros <code>data/*/*.txt</code> tienen fences balanceados (solo <code>prog/u5.txt</code> tiene, 4, es decir, 2 bloques). Para que no pase en el futuro, el validador debería avisar de los fences impares.</p>
+<h3 id="b6--ficheros-sueltos-bajo">B6 — Ficheros sueltos (Bajo)</h3>
+<p><strong>(comprobado)</strong> <code>verify_u5.js</code> está en la raíz y en git: es una copia del parser para una comprobación puntual y se queda desincronizada en cuanto cambie <code>server.js</code>.</p>
+<hr />
+<h2 id="4-arquitectura">4. Arquitectura</h2>
+<h3 id="archivos-y-de-qué-depende-cada-uno">Archivos y de qué depende cada uno</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>Qué hace</th>
+<th>Depende de</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>server.js</code></td>
+<td>Servidor Express: sirve <code>public/</code>, lee <code>data/</code> y expone la API</td>
+<td><code>express</code>, <code>fs</code>, <code>path</code>, <code>data/</code></td>
+</tr>
+<tr class="even">
+<td><code>vercel.json</code></td>
+<td>Dice a Vercel que ejecute <code>server.js</code> y le envíe todas las rutas</td>
+<td><code>server.js</code></td>
+</tr>
+<tr class="odd">
+<td><code>public/index.html</code></td>
+<td>Simulador de exámenes (6 pantallas, HTML, CSS y JS en un solo fichero)</td>
+<td><code>style.css</code>, <code>subjects-config.js</code>, <code>/api/...</code></td>
+</tr>
+<tr class="even">
+<td><code>public/summaries.html</code></td>
+<td>Visor de resúmenes interactivos</td>
+<td><code>style.css</code>, <code>subjects-config.js</code>, <code>/api/subjects</code>, <code>/api/summary/...</code></td>
+</tr>
+<tr class="odd">
+<td><code>public/style.css</code></td>
+<td>Variables de tema y fuentes (Google Fonts)</td>
+<td>Google Fonts</td>
+</tr>
+<tr class="even">
+<td><code>public/subjects-config.js</code></td>
+<td>Mapa asignatura → bloque</td>
+<td>nada</td>
+</tr>
+<tr class="odd">
+<td><code>data/&lt;asignatura&gt;/uN.txt</code> y <code>ps.txt</code></td>
+<td>Preguntas en formato <code>PREGUNTA:</code></td>
+<td><code>server.js</code> (los lee)</td>
+</tr>
+<tr class="even">
+<td><code>data/&lt;asignatura&gt;/uN.resumen.json</code></td>
+<td>Resúmenes con quiz</td>
+<td><code>server.js</code>, <code>scripts/validate-summaries.js</code></td>
+</tr>
+<tr class="odd">
+<td><code>scripts/</code></td>
+<td>Validador y QA con Playwright (solo en local)</td>
+<td><code>data/</code>, <code>playwright</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="flujo-de-una-pregunta-con-código">Flujo de una pregunta con código</h3>
+<p><code>data/prog/u5.txt</code> → <code>loadQuestions()</code> (<code>server.js:197</code>) → <code>parseQuestionsNew()</code> (<code>server.js:18</code>, conserva los saltos dentro de ```) → <code>GET /api/questions/prog/u5.txt</code> (<code>server.js:242</code>) → <code>fetchUnitQuestions()</code> (<code>index.html:822</code>) → <code>startUnitExam()</code> (<code>index.html:1022</code>) → <code>renderQuestion()</code> (<code>index.html:1094</code>) → <code>renderQuestionText()</code> (<code>index.html:783</code>) → <code>esc()</code> → <code>&lt;pre&gt;&lt;code&gt;</code> en el DOM. En el repaso el camino es el mismo, pero acaba en <code>index.html:1284</code>.</p>
+<p><strong>(comprobado)</strong> La separación entre datos y pantalla se cumple: el servidor no genera HTML y el front no lee ficheros. El único acoplamiento a vigilar es el formato de fences, que ahora vive en dos sitios (parser y <code>renderQuestionText</code>) y debe cambiar a la vez.</p>
+<hr />
+<h2 id="arreglos-rápidos-antes-de-seguir-publicando">Arreglos rápidos antes de seguir publicando</h2>
+<p>En orden de prioridad:</p>
+<ol type="1">
+<li><strong>Quitar <code>app.use(express.json());</code> (<code>server.js:10</code>)</strong> y ejecutar <code>npm audit fix</code>. Después, <code>npm audit --omit=dev</code> debería salir limpio y <code>npm run validate</code> seguir en verde. (M1)</li>
+<li><strong>Compartir el estilo del bloque de código:</strong> cambiar <code>.question-text pre</code> por <code>.question-text pre, .review-q-text pre</code> en <code>index.html:222</code>. Revisar en un navegador la pregunta 7 y la 8 en el repaso, a 375 px. (M2)</li>
+<li><strong>Decidir si el repo sigue público.</strong> Si no quieres el banco de preguntas a la vista, pasarlo a privado en los ajustes de GitHub. Si quieres sacar archivos concretos, <code>git rm --cached</code> más <code>.gitignore</code> los quita de las próximas versiones, pero no del historial. (M3)</li>
+<li><strong>Hacer que <code>npm run validate</code> avise de fences impares</strong> en <code>data/*/*.txt</code>. (B1)</li>
+<li>Opcionales: <code>esc()</code> en los tres sitios de B2, alojar las fuentes (B3), <code>app.disable('x-powered-by')</code> (B4), mover <code>verify_u5.js</code> a <code>scripts/</code> o borrarlo (B6).</li>
+</ol>
+<h3 id="vercelignore-listo-para-usar"><code>.vercelignore</code> listo para usar</h3>
+<p>Aplica a los despliegues hechos con <code>vercel deploy</code> desde tu equipo. <strong>No puedo confirmar esto:</strong> si Vercel lo respeta también en los despliegues que dispara un <code>git push</code>. Nada de lo que lista se sirve por HTTP, así que es higiene y no protección.</p>
+<pre><code># Control de versiones y configuración local: nunca deben subirse
+.git
+.claude/
+.superpowers/
+.env
+node_modules/
+
+# Trabajo interno que el servidor no usa
+docs/
+scripts/
+qa_screenshots/
+qa_capture*.js
+verify_u5.js
+extract_pdfs.py
+CLAUDE.md
+README.md</code></pre>
+<p>No ignorar <code>data/</code>, <code>public/</code>, <code>server.js</code>, <code>package.json</code>, <code>package-lock.json</code> ni <code>vercel.json</code>: sin ellos la app no funciona.</p>
+<hr />
+<h2 id="auditorías-anteriores">Auditorías anteriores</h2>
+<p>El contenido es el de la auditoría del 24/10, tal cual; solo he bajado un nivel los títulos para que cuelguen de este apartado.</p>
+<h3 id="auditoría-del-24102026">Auditoría del 24/10/2026</h3>
+<p><strong>Fecha:</strong> 24/10/2026 · <strong>Alcance:</strong> cambios pendientes de push, que son la funcionalidad "Test extra" (<code>extraQuiz</code>) y el resumen prog/u6. Esta auditoría actualiza la del 10/10/2026. Del resto del código revisado entonces no ha cambiado nada relevante. <strong>Destino:</strong> Vercel (<code>vercel.json</code> enruta todo a <code>server.js</code>). Publicar = <code>git push</code> a <code>master</code>.</p>
+<p>En cada hallazgo se indica si está <strong>(comprobado)</strong>, es decir, visto en el código con archivo y línea, o si es <strong>(interpretación)</strong>, es decir, mi lectura del riesgo.</p>
+<hr />
+<h4 id="resumen-ejecutivo-1">Resumen ejecutivo</h4>
+<p><strong>No hay hallazgos críticos, altos ni medios.</strong> Solo tres de severidad baja, que no bloquean el push.</p>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Severidad</th>
+<th>Hallazgo</th>
+<th>Ubicación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
 <td>E1</td>
 <td>Bajo</td>
 <td>Las opciones del quiz son <code>&lt;div role="button"&gt;</code>, no radios accesibles. Ya pasaba antes y el test extra hereda el mismo patrón</td>
 <td><code>summaries.html</code> (renderQuizSection)</td>
 </tr>
-<tr>
+<tr class="even">
 <td>E2</td>
 <td>Bajo</td>
 <td>La validación de <code>extraQuiz</code> depende del validador local (<code>npm run validate</code>), no del servidor. Igual que el resto del JSON</td>
 <td><code>scripts/validate-summaries.js</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>E3</td>
 <td>Bajo</td>
 <td><code>public/subjects-config.js</code> (mapa asignatura→bloque) se sirve en público. Solo contiene códigos de asignatura, nada sensible</td>
@@ -42,7 +340,7 @@ code{font-family:'Courier New',monospace;background:#F2F2F2;padding:1px 4px;bord
 </tbody>
 </table>
 <hr />
-<h2>1. Seguridad</h2>
+<h4 id="1-seguridad-1">1. Seguridad</h4>
 <p><strong>XSS</strong> (<em>cross-site scripting</em>): se produce cuando un texto se inserta en la página como HTML y el navegador ejecuta código que venía dentro de él.</p>
 <ul>
 <li><strong>(comprobado)</strong> El renderer del quiz ahora es genérico: <code>renderQuizSection(questions, answers, submitted, title, actNs)</code>. Sigue escapando todo con <code>esc()</code>: preguntas, opciones y explicación del quiz, y el título del test extra, tanto en el <code>&lt;h2&gt;</code> de la sección como en el nav (<code>summaries.html</code>, ~línea 545).</li>
@@ -51,19 +349,19 @@ code{font-family:'Courier New',monospace;background:#F2F2F2;padding:1px 4px;bord
 <li><strong>(comprobado)</strong> No hay secretos en los cambios. <code>server.js</code> no ha cambiado desde la auditoría anterior.</li>
 <li><strong>(interpretación)</strong> El contenido de <code>extraQuiz</code> lo escribes tú en el repo y pasa por <code>esc()</code>. No hay ninguna entrada del usuario que llegue al DOM.</li>
 </ul>
-<h2>2. Responsive</h2>
+<h4 id="2-responsive">2. Responsive</h4>
 <ul>
 <li><strong>(comprobado)</strong> El nav gana un elemento ("Test extra U6–U7 · 10 Q"). A ≤640 px el nav ya es una tira horizontal con scroll (<code>summaries.html</code>, breakpoint 640 px), así que un elemento más no desborda la página.</li>
 <li><strong>(comprobado)</strong> La pantalla del test extra usa las mismas clases que el quiz (<code>quiz-item</code>, <code>quiz-option</code>, <code>quiz-score-card</code>), cuyo comportamiento en móvil ya estaba revisado.</li>
 <li><strong>(interpretación)</strong> A 375, 768 y 1440 px no debería cambiar nada respecto al quiz actual. Solo he visto la captura de escritorio de <code>docs/qa/fase3/prog-u6-extra-quiz.png</code>; no he probado en un navegador a 375 px.</li>
 </ul>
-<h2>3. Despliegue</h2>
+<h4 id="3-despliegue">3. Despliegue</h4>
 <ul>
 <li><strong>(comprobado)</strong> <code>data/prog/u6.resumen.json</code> está en el índice de git. No hace falta ningún cambio en el servidor: <code>/api/summary/prog/6</code> sirve el JSON completo, con <code>extraQuiz</code> incluido.</li>
 <li><strong>(comprobado)</strong> Las unidades sin <code>extraQuiz</code> no muestran el elemento en el nav. Lo dice el QA negativo de Claude Code sobre las otras 17 unidades; lo he contrastado con el código (<code>${d.extraQuiz ? … : ''}</code>).</li>
 <li><strong>(comprobado)</strong> El índice de git incluye además <code>data/lm/u3.txt</code>, <code>data/lm/u4.txt</code>, <code>data/prog/u4.txt</code> y <code>data/prog/u5.txt</code>, que son los tests que añadiste tú. Si alguno no estaba publicado todavía, saldrá en producción con este push.</li>
 </ul>
-<h2>4. Arquitectura (cambio)</h2>
+<h4 id="4-arquitectura-cambio">4. Arquitectura (cambio)</h4>
 <ul>
 <li><strong>Flujo del test extra:</strong> clic en el nav "Test extra" (<code>nav-section</code>, <code>extra-quiz</code>) → <code>renderActiveSection()</code> → <code>&lt;div id="eq-section"&gt;</code> + <code>renderQuizSection(eq.questions, state.eqAnswers, state.eqSubmitted, eq.title, 'eq')</code>.</li>
 <li><strong>Acciones:</strong> <code>select-answer-eq</code>, <code>submit-eq</code> y <code>retry-eq</code> vuelven a pintar solo <code>#eq-section</code>.</li>
@@ -71,14 +369,15 @@ code{font-family:'Courier New',monospace;background:#F2F2F2;padding:1px 4px;bord
 <li><strong>Esquema:</strong> <code>extraQuiz</code> es un campo opcional documentado en <code>CLAUDE.md</code>. El validador lo comprueba sin el límite de 6–10 preguntas y sin el aviso de sesgo, porque las opciones no se reordenan (hay respuestas tipo "a) y c)").</li>
 </ul>
 <hr />
-<h2>Arreglos antes de publicar</h2>
+<h4 id="arreglos-antes-de-publicar">Arreglos antes de publicar</h4>
 <p><strong>Ninguno es obligatorio.</strong> Opcional, para más adelante: convertir las opciones de los dos quizzes en un grupo de radios accesible (<code>role="radiogroup"</code> / <code>role="radio"</code> + <code>aria-checked</code>), es decir, E1.</p>
 <hr />
-<h2>Anexo (24/10/2026, tarde): saltos de línea en el visor + ip/u4</h2>
+<h4 id="anexo-24102026-tarde-saltos-de-línea-en-el-visor--ipu4">Anexo (24/10/2026, tarde): saltos de línea en el visor + ip/u4</h4>
 <p><strong>Cambio auditado:</strong> en <code>public/summaries.html</code>, <code>white-space: pre-line</code> en <code>.block-text</code>, <code>.block-card .card-d</code> y <code>.accordion-body</code> (líneas 193, 199 y 211), y el contenido del accordion insertado en línea con la etiqueta (línea 911). Además, el contenido nuevo de <code>data/ip/u4.resumen.json</code>.</p>
 <ul>
 <li><strong>(comprobado)</strong> Seguridad: no cambia nada. El contenido sigue pasando por <code>esc()</code> (línea 911) y el cambio es solo de CSS y de colocación en la plantilla.</li>
 <li><strong>(comprobado)</strong> Render: lo he probado en local con Playwright sobre los ficheros del repo, en ip/u4 s2, prog/u6 s4 y lm/u4 s3 con accordions abiertos. Los saltos <code>\n</code> se ven como líneas separadas y no aparecen líneas en blanco extra en accordions ni tarjetas. Las capturas son de 1280 px de ancho.</li>
 <li><strong>(interpretación)</strong> Responsive: <code>pre-line</code> mantiene el ajuste de línea automático, así que el texto largo no desborda a 375 px. No lo he probado en un navegador a 375 px.</li>
 <li><strong>Resultado:</strong> sin hallazgos nuevos.</li>
-</ul></body></html>
+</ul>
+</body></html>
