@@ -1,0 +1,333 @@
+PREGUNTA: ¿Qué es XQuery?
+A: Lenguaje de consultas especializado en datos XML.
+B: Lenguaje de procesamiento de documentos XML.
+C: Lenguaje de verificación empleado por DTD
+D: Todas las anteriores son incorrecta.
+RESPUESTA: A
+EXPLICACION: XQuery es un lenguaje de consultas diseñado específicamente para buscar, filtrar y extraer información de documentos y bases de datos XML. Es al XML lo que SQL es a las bases de datos relacionales. Permite navegar por la estructura jerárquica del XML usando expresiones de ruta XPath y construir nuevas estructuras de datos con la sintaxis FLWOR (For, Let, Where, Order by, Return).
+
+PREGUNTA: Como se denomina el elemento que modifica o añade información a una etiqueta
+A: Elemento.
+B: Gramática.
+C: Etiqueta.
+D: Atributo.
+RESPUESTA: D
+EXPLICACION: Un atributo es la información adicional que se escribe dentro de la etiqueta de apertura para proporcionar metadatos o características del elemento. Se escribe en formato nombre="valor", por ejemplo: <libro idioma="español">. Los atributos modifican o complementan el significado del elemento al que pertenecen, pero no forman parte del contenido textual del documento.
+
+PREGUNTA: Con que programa podemos crear un documento HTML
+A: Kompozer
+B: Bloc de Notas.
+C: HTML Online Editor.
+D: Todas las anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: Un documento HTML es simplemente un fichero de texto con etiquetas, por lo que se puede crear con cualquier editor de texto plano, como el Bloc de Notas de Windows. También existen editores especializados como KompoZer (editor visual WYSIWYG) y editores en línea como HTML Online Editor. Cualquier herramienta que guarde texto sin formato es válida para crear HTML.
+
+PREGUNTA: CSS son las siglas de:
+A: Code Sheets Style.
+B: Code Style Sheets.
+C: Cascading Style Sheets.
+D: Cascading Sheets Style.
+RESPUESTA: C
+EXPLICACION: CSS significa Cascading Style Sheets (Hojas de Estilo en Cascada). Es el lenguaje estándar para aplicar estilos visuales a documentos HTML y XML. El término "cascada" hace referencia a la jerarquía de reglas: cuando varias reglas afectan al mismo elemento, se aplica la de mayor especificidad, y en caso de empate, la última declarada. Fue creado por el W3C para separar el contenido (HTML) de la presentación (CSS).
+
+PREGUNTA: ¿Cuál de las siguientes extensiones no corresponde con un archivo de lenguaje de marcas?
+A: .css.
+B: .sgml.
+C: .html.
+D: .xml.
+RESPUESTA: A
+EXPLICACION: Los lenguajes de marcas utilizan etiquetas para estructurar y dar significado al contenido; .html, .xml y .sgml son extensiones de lenguajes de marcas. CSS (.css) es un lenguaje de hojas de estilo, no un lenguaje de marcas: define cómo se presentan visualmente los documentos pero no utiliza el concepto de etiquetas de marcado para estructurar contenido semántico.
+
+PREGUNTA: ¿Cuál de las siguientes etiquetas no pertenece al lenguaje XSLT?
+A: <xsl:value-of>
+B: <xsl:for-each>
+C: <xsl:boolean›
+D: <xsl:choose>
+RESPUESTA: C
+EXPLICACION: Las instrucciones XSLT estándar incluyen <xsl:value-of> (extrae el valor de un nodo), <xsl:for-each> (itera sobre un conjunto de nodos) y <xsl:choose> (estructura condicional múltiple, equivalente a switch). <xsl:boolean> no existe como instrucción XSLT. Para operaciones booleanas en XSLT se usan las funciones XPath como boolean(), true() o false() dentro de los atributos, no como elementos propios.
+
+PREGUNTA: ¿Cuál de los siguientes no es un formato para el intercambio y almacenamiento de los datos?
+A: Ficheros CSV.
+B: Ficheros JSON.
+C: Ficheros XML.
+D: Fichero TEMP.
+RESPUESTA: D
+EXPLICACION: CSV (Comma-Separated Values), JSON (JavaScript Object Notation) y XML (eXtensible Markup Language) son formatos estándar ampliamente usados para el intercambio y almacenamiento de datos entre sistemas. Los ficheros TEMP (temporales) son ficheros auxiliares que genera el sistema operativo o una aplicación durante su ejecución; no tienen un formato específico de datos ni están diseñados para el intercambio de información.
+
+PREGUNTA: Cuál es el símbolo faltante, marcado con (…), en esta etiqueta xsl, <xsl(…)value-of:
+A: =, igual.
+B: ?, interrogación.
+C: _, barra baja.
+D: :, Dos punto.
+RESPUESTA: D
+EXPLICACION: En XSLT, las instrucciones usan el prefijo de espacio de nombres xsl seguido de dos puntos (:) y el nombre de la instrucción: <xsl:value-of>. Los dos puntos son el separador estándar entre el prefijo del namespace y el nombre local del elemento en XML y XSLT. La sintaxis correcta completa sería <xsl:value-of select="expresión_xpath"/>.
+
+PREGUNTA: Documento que permite validar un documento XML:
+A: DTD.
+B: OS/2.
+C: SASS.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: A
+EXPLICACION: DTD (Document Type Definition) es el documento que define la estructura y las reglas que debe cumplir un documento XML: qué elementos pueden existir, en qué orden, qué atributos tienen y si son obligatorios u opcionales. Un validador XML compara el documento con su DTD para verificar que cumple la gramática definida. También puede usarse XML Schema (XSD) como alternativa más potente a DTD. OS/2 es un sistema operativo y SASS es un preprocesador CSS.
+
+PREGUNTA: DTD es:
+A: Un sistema numérico.
+B: Un tipo de atributo.
+C: Un documento de verificación.
+D: Un tipo de etiqueta.
+RESPUESTA: C
+EXPLICACION: DTD (Document Type Definition) es un documento de verificación o validación que especifica la gramática de un documento XML: define los elementos permitidos, su estructura jerárquica, los atributos de cada elemento y si son obligatorios o facultativos. Sirve para verificar que un documento XML es válido (bien formado y conforme a la estructura definida). Se puede incluir dentro del propio XML (DTD interna) o en un fichero externo (DTD externa).
+
+PREGUNTA: El atributo CDATA de DTD implica que el valor:
+A: Es un contenido único e inequívoco.
+B: Refiere a otro elemento
+C: Es alfanumérico.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: C
+EXPLICACION: En DTD, el tipo de atributo CDATA (Character DATA) indica que el valor del atributo puede contener cualquier cadena de caracteres alfanumérica, incluyendo texto, números y caracteres especiales. No impone restricciones de formato ni referencia a otros elementos. Es el tipo más genérico. No debe confundirse con las secciones CDATA del cuerpo del XML (<![[CDATA[...]]>), que sirven para escapar bloques de texto que contienen caracteres especiales.
+
+PREGUNTA: El módulo encargado de permitir la venta online mediante el pago electrónico es:
+A: Módulo de TPV.
+B: Módulo de Marketing.
+C: Módulo de proyectos.
+D: Módulo de gestión de almacenes.
+RESPUESTA: A
+EXPLICACION: El módulo de TPV (Terminal Punto de Venta) es el componente de los sistemas ERP/CRM que gestiona las transacciones de venta, incluyendo el pago electrónico online. Integra los procesos de cobro, ya sea mediante tarjeta de crédito, transferencia u otros medios de pago digital, permitiendo la operativa de comercio electrónico. Los módulos de Marketing, proyectos o almacenes tienen funciones diferentes y no gestionan directamente el pago.
+
+PREGUNTA: En un DTD, #IMPLIED implica que el atributo:
+A: Es obligatorio.
+B: Es opcional.
+C: Es fijo.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: B
+EXPLICACION: En DTD, los atributos tienen tres posibles valores de presencia: #REQUIRED (obligatorio, el documento no es válido sin él), #IMPLIED (opcional, puede estar o no) y #FIXED (fijo, siempre tiene el mismo valor predefinido). Cuando un atributo se declara como #IMPLIED, el validador no exige su presencia en el documento XML y, si no aparece, la aplicación que lo procesa decide qué valor usar por defecto.
+
+PREGUNTA: Elementos básicos de un feed que se deben introducir en channel:
+A: Title, link y URL.
+B: Title, link e imagen.
+C: Title, URL y description.
+D: Title, link y description.
+RESPUESTA: D
+EXPLICACION: En la especificación RSS 2.0, los tres elementos obligatorios del elemento <channel> son: <title> (nombre del canal o sitio web), <link> (URL del sitio web al que corresponde el feed) y <description> (descripción breve del canal). Estos tres campos son requeridos para que un feed RSS sea válido. Otros elementos como <image>, <language> o <pubDate> son opcionales y complementan la información del canal.
+
+PREGUNTA: En el lenguaje XPath, la expresión de ruta "/" se utiliza para seleccionar:
+A: El nodo con un nombre específico.
+B: El nodo raíz.
+C: El nodo actual.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: B
+EXPLICACION: En XPath, el símbolo "/" al inicio de una expresión de ruta selecciona el nodo raíz del documento XML (el nodo documento, no el elemento raíz). Es equivalente a "empezar desde el principio". Por ejemplo, /biblioteca/libro selecciona todos los elementos <libro> que son hijos directos del elemento raíz <biblioteca>. El punto "." selecciona el nodo actual y "//" selecciona descendientes a cualquier nivel.
+
+PREGUNTA: En esta regla de CSS: h2 { color: #B6E1F9; } definimos "color" como:
+A: Selector
+B: Declaración
+C: Propiedad.
+D: Valor
+RESPUESTA: C
+EXPLICACION: En la sintaxis de CSS, una regla se compone de: selector (h2 — indica a qué elemento HTML se aplica), bloque de declaraciones (lo que va entre llaves), y dentro del bloque, declaraciones formadas por propiedad (color — el aspecto a modificar) y valor (#B6E1F9 — el valor concreto), separados por dos puntos. "color" es la propiedad CSS que controla el color del texto. La declaración completa sería "color: #B6E1F9".
+
+PREGUNTA: En HTML la etiqueta <link> determina:
+A: La versión.
+B: Estándar empleado.
+C: Recursos externos, hojas de estilo.
+D: Estilos empleados.
+RESPUESTA: C
+EXPLICACION: La etiqueta HTML <link> se usa dentro del <head> para vincular el documento HTML con recursos externos. Su uso más común es enlazar hojas de estilo CSS externas: <link rel="stylesheet" href="estilos.css">. También se usa para iconos (favicon), fuentes web y otros recursos relacionados. No define la versión del documento (eso lo hace <!DOCTYPE>) ni el estándar empleado.
+
+PREGUNTA: En las hojas de estilo XSL el símbolo / en solitario indica:
+A: Un comentario.
+B: Un atributo.
+C: Un valor.
+D: Todos los anteriores son correctos.
+RESPUESTA: C
+EXPLICACION: En el contexto de XSL/XPath, el símbolo "/" se usa en expresiones de ruta para seleccionar nodos del documento XML. Cuando "/" aparece en solitario (sin nada antes ni después en el contexto adecuado) hace referencia al nodo raíz, que representa un valor o punto de partida en la jerarquía del documento. No es un comentario (que en XML se escribe <!-- -->) ni un atributo (que va dentro de las etiquetas).
+
+PREGUNTA: En XML los valores siempre deben:
+A: Ser numéricos.
+B: Entrecomillarse.
+C: Ir entre símbolos de igual.
+D: Acotarse con los símbolos "<" y ">".
+RESPUESTA: B
+EXPLICACION: En XML, los valores de los atributos siempre deben ir entre comillas: pueden ser comillas dobles (atributo="valor") o simples (atributo='valor'), pero nunca sin comillas. Esta es una diferencia importante respecto a HTML, donde algunos atributos pueden usarse sin comillas. El incumplimiento de esta regla hace que el documento XML no esté bien formado (not well-formed) y los parsers XML lo rechazarán.
+
+PREGUNTA: En XPath "|" permite:
+A: Computar dos nodos simultáneos.
+B: Dividir los valores de dos nodos.
+C: Marcar una disyunción entre uno o más nodos entre los que elegir.
+D: Ninguna de las anteriores es correcta ese símbolo no se emplea.
+RESPUESTA: A
+EXPLICACION: En XPath, el operador "|" es el operador de unión de conjuntos de nodos: permite seleccionar la unión de dos expresiones de nodos, es decir, computa (devuelve) los nodos de ambas expresiones simultáneamente. Por ejemplo, //titulo | //autor selecciona todos los nodos <titulo> y todos los nodos <autor> del documento a la vez. No divide ni representa disyunción excluyente; simplemente combina los resultados de ambas expresiones.
+
+PREGUNTA: Entre los elementos secundarios de channel, el elemento ttl:
+A: Marca la fecha de publicación.
+B: El tipo de licencia.
+C: Marca el tiempo de actualización en el caché.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: C
+EXPLICACION: En RSS 2.0, el elemento <ttl> (Time To Live) dentro de <channel> especifica el número de minutos durante los cuales un agregador puede cachear el canal antes de volver a consultarlo. Por ejemplo, <ttl>60</ttl> indica que el feed puede almacenarse en caché durante 60 minutos. La fecha de publicación se indica con <pubDate> y la última actualización con <lastBuildDate>.
+
+PREGUNTA: HTML son las siglas de:
+A: Hypertext Markup Language
+B: Hypertext Medium Language.
+C: Hyperlink Meta List.
+D: Hiperlink Mask Line
+RESPUESTA: A
+EXPLICACION: HTML significa HyperText Markup Language (Lenguaje de Marcado de Hipertexto). Es el lenguaje estándar para crear páginas web. "HyperText" hace referencia a los hipervínculos que conectan páginas entre sí, y "Markup Language" indica que usa etiquetas (marcas) para estructurar el contenido. Fue creado por Tim Berners-Lee en 1991 y es mantenido por el W3C y el WHATWG.
+
+PREGUNTA: La estructura de XML consta de:
+A: Prólogo y directorio.
+B: Índice y cuerpo.
+C: Prólogo y cuerpo.
+D: Todas las anteriores son incorrectas
+RESPUESTA: C
+EXPLICACION: Un documento XML se divide en dos partes principales: el prólogo y el cuerpo. El prólogo incluye la declaración XML (<?xml version="1.0" encoding="UTF-8"?>) y opcionalmente la referencia a un DTD o esquema. El cuerpo contiene el elemento raíz y toda la jerarquía de elementos del documento. No existe el concepto de "directorio" ni "índice" en la estructura formal de XML.
+
+PREGUNTA: La información XML se puede almacenar en forma de:
+A: Archivos javascript
+B: Ficheros
+C: JSON
+D: Bases de en MySQL
+RESPUESTA: B
+EXPLICACION: La información XML se almacena físicamente en ficheros con extensión .xml. Estos ficheros son archivos de texto plano que contienen la estructura de etiquetas y el contenido del documento. Aunque la información puede intercambiarse con JSON o almacenarse en bases de datos, el formato nativo de almacenamiento de XML son los ficheros. JSON y MySQL son formatos/tecnologías distintas, no formas de almacenar XML.
+
+PREGUNTA: La seguridad de los ERP:
+A: No es muy alta, por lo que se deben implementar medidas por parte de la empresa.
+B: No es muy alta, pero un mínimo cuidado por parte de la empresa es suficiente.
+C: Es muy alta, por lo que no requiere de otras medidas por parte de la empresa.
+D: Es muy alta, pero, además, se recomienda que la empresa tome sus propias medidas de seguridad adicional
+RESPUESTA: D
+EXPLICACION: Los sistemas ERP (Enterprise Resource Planning) incorporan mecanismos de seguridad avanzados (control de acceso, cifrado, auditoría), lo que hace que su nivel de seguridad sea alto. Sin embargo, ningún sistema es completamente invulnerable, y la buena práctica de ciberseguridad establece que las empresas deben complementar la seguridad del ERP con sus propias medidas adicionales: políticas de contraseñas, copias de seguridad, formación de usuarios y monitorización.
+
+PREGUNTA: La sintaxis FLOWR es un acrónimo de For, Let, Where, Order by y....
+A: Rearrange.
+B: React.
+C: Return.
+D: Remove.
+RESPUESTA: C
+EXPLICACION: FLWOR (pronunciado "flower") es el acrónimo de las cinco cláusulas de la sintaxis de consulta de XQuery: For (itera sobre una secuencia de nodos), Let (asigna variables), Where (filtra según condiciones), Order by (ordena los resultados) y Return (define el resultado a devolver). Es la estructura fundamental de XQuery, equivalente al SELECT...FROM...WHERE de SQL. La R final corresponde a Return, no a Rearrange, React ni Remove.
+
+PREGUNTA: Las bases de datos XML enabled son:
+A: Bases de datos no nativas.
+B: Bases de datos relacionales.
+C: Bases de datos que trabajan con XML.
+D: Todas las anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: Las bases de datos XML-enabled son aquellas que, sin ser bases de datos XML nativas, han incorporado soporte para almacenar y consultar datos XML. Son bases de datos relacionales (como Oracle, SQL Server o MySQL) que han añadido extensiones para manejar XML. Por tanto, son simultáneamente: bases de datos no nativas XML (pues su modelo principal es relacional), bases de datos relacionales, y bases de datos que trabajan con XML.
+
+PREGUNTA: Las marcas de cierre:
+A: Son iguales que las de apertura.
+B: Se marcan con ?.
+C: Se marcan con =.
+D: Se marcan con /.
+RESPUESTA: D
+EXPLICACION: En HTML y XML, las etiquetas de cierre se distinguen de las de apertura por la barra diagonal (/) antes del nombre del elemento: si la apertura es <titulo>, el cierre es </titulo>. Esta barra oblicua es obligatoria en XML (que es estricto) e indica al parser que ese elemento termina. Los elementos vacíos en XML pueden usar la barra al final: <br/>.
+
+PREGUNTA: Los agregadores pueden ser:
+A: Online.
+B: De escritorio.
+C: De clientes de correo web y navegadores web.
+D: Todas las anteriores son correctas.
+RESPUESTA: D
+EXPLICACION: Los agregadores de feeds RSS/ATOM son herramientas que recopilan y muestran contenido de múltiples fuentes. Existen en tres modalidades: online o web (como Feedly o The Old Reader, accesibles desde cualquier navegador), de escritorio (aplicaciones instaladas en el ordenador, como RSSOwl) y como complemento de clientes de correo y navegadores (como la función de feeds de Thunderbird o extensiones de Chrome/Firefox). Las tres categorías son válidas.
+
+PREGUNTA: Los lenguajes de marcas se pueden utilizar en:
+A: Páginas web.
+B: Mensajería instantánea.
+C: Sindicación de contenidos.
+D: Todas son correctas.
+RESPUESTA: D
+EXPLICACION: Los lenguajes de marcas tienen aplicaciones muy variadas. En páginas web se usa HTML/XHTML. En mensajería instantánea se usan variantes de XML (como XMPP/Jabber para chat). En sindicación de contenidos se usan RSS y ATOM (basados en XML). Además, se emplean en documentos ofimáticos (OpenDocument), configuraciones (XML), datos estructurados (JSON es su alternativa) y muchos otros ámbitos. Las tres opciones son usos reales de lenguajes de marcas.
+
+PREGUNTA: Los sistemas de gestión empresarial requieren de múltiples herramientas, por lo que:
+A: Se recomienda emplear múltiples herramientas específicas individuales.
+B: Se recomiendo realizarlo todo en una única herramienta, aunque no sea lo ideal.
+C: Se recomienda emplear un único sistema con diversas herramientas incorporadas, para evitar problemas de incompatibilidad.
+D: Lo sistemas de gestión empresarial deben hacer uso de una única herramienta.
+RESPUESTA: C
+EXPLICACION: La gestión empresarial requiere funciones de contabilidad, RRHH, ventas, compras, producción, etc. La recomendación es usar un ERP (Enterprise Resource Planning): un sistema integrado que incorpora todos estos módulos en una única plataforma. Esto evita problemas de incompatibilidad entre herramientas distintas, facilita el intercambio de datos entre departamentos y mantiene una base de datos centralizada y coherente.
+
+PREGUNTA: Los tres pilares de los CRM son:
+A: Marketing, venta y servicio postventa.
+B: Marketing, compra y servicio postventa.
+C: Marketing, venta y análisis.
+D: Marketing, compra y análisis.
+RESPUESTA: A
+EXPLICACION: Los CRM (Customer Relationship Management) se estructuran en torno a tres pilares del ciclo de vida del cliente: Marketing (captación y fidelización de clientes, campañas), Ventas (gestión del proceso de venta, oportunidades, pipeline) y Servicio postventa (atención al cliente, soporte, reclamaciones). Estos tres pilares cubren el ciclo completo de la relación empresa-cliente, desde la captación hasta la fidelización.
+
+PREGUNTA: ¿Qué debe incluir el prólogo del documento XML?
+A: Presentación.
+B: Versión.
+C: Estructura del documento.
+D: Ninguna es correcta.
+RESPUESTA: B
+EXPLICACION: El prólogo de un documento XML debe incluir obligatoriamente la declaración XML con la versión del estándar utilizado: <?xml version="1.0"?>. Opcionalmente puede incluir la codificación de caracteres (encoding="UTF-8") y si el documento es independiente (standalone="yes/no"). La "presentación" y la "estructura del documento" no son partes formales del prólogo XML; la estructura se define en el cuerpo o en el DTD/Schema.
+
+PREGUNTA: ¿Qué tipo de estructura jerárquica tiene un documento XML?
+A: Estructura ascendente arbórea.
+B: Estructura descendente canórea.
+C: Estructura descendente arbórea.
+D: Ninguna de las anteriores es correcta.
+RESPUESTA: C
+EXPLICACION: Un documento XML tiene una estructura jerárquica descendente arbórea (en forma de árbol). Parte de un único nodo raíz del que descienden todos los demás elementos en niveles anidados: el nodo raíz tiene hijos, estos tienen sus propios hijos, y así sucesivamente. La dirección es descendente (de padre a hijo, de arriba abajo) y la forma es arbórea (como un árbol invertido). Esta estructura se modela mediante el DOM (Document Object Model).
+
+PREGUNTA: Qué tipo de sindicación se utiliza en este documento XML:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>
+  </title>
+  <entry>
+  </entry>
+  <entry>
+  </entry>
+  <entry>
+  </entry>
+</feed>
+```
+A: FeedTe.
+B: RSS.
+C: ATOM.
+D: Todos los anteriores son incorrectos.
+RESPUESTA: C
+EXPLICACION: El formato ATOM (RFC 4287) es un estándar de sindicación de contenidos basado en XML, alternativo al RSS. Se distingue visualmente de RSS por el elemento raíz <feed> con el namespace xmlns="http://www.w3.org/2005/Atom", y sus entradas se llaman <entry> (en RSS son <item>). ATOM es más moderno y estricto que RSS 2.0, con especificaciones más precisas sobre los campos obligatorios y los tipos de contenido.
+
+PREGUNTA: RSS hace referencia a:
+A: Really Simple Syndication.
+B: Real Sindication Simple .
+C: Real Sindicate Simplified.
+D: Todas las anteriores son incorrectas.
+RESPUESTA: A
+EXPLICACION: RSS son las siglas de Really Simple Syndication (Sindicación Realmente Simple). Es un formato estándar basado en XML para distribuir y agregar contenido web actualizado frecuentemente, como noticias, blogs o podcasts. Los usuarios se suscriben al feed RSS de un sitio y reciben automáticamente las nuevas publicaciones en su agregador, sin necesidad de visitar manualmente cada web.
+
+PREGUNTA: Un texto que se encuentra en un símbolo menor que (<) y otro símbolo mayor que (>) se denomina:
+A: Elemento.
+B: Gramática.
+C: Etiqueta.
+D: Atributo.
+RESPUESTA: C
+EXPLICACION: Una etiqueta es el texto encerrado entre los símbolos < y >. Por ejemplo, <titulo> es una etiqueta de apertura y </titulo> es una etiqueta de cierre. Las etiquetas son la sintaxis fundamental de HTML y XML para marcar el inicio y fin de los elementos. Un elemento completo comprende la etiqueta de apertura + contenido + etiqueta de cierre. Los atributos van dentro de las etiquetas de apertura.
+
+PREGUNTA: XML se incluye en el tipo de lenguaje de marcas:
+A: Tipo 1 o de procedimiento.
+B: Tipo 2 o de presentación.
+C: Tipo 3 o descriptivos o semánticos.
+D: En todos los anteriores.
+RESPUESTA: C
+EXPLICACION: Los lenguajes de marcas se clasifican en tres tipos: Tipo 1 o de procedimiento (indican cómo se debe mostrar el contenido, como LaTeX), Tipo 2 o de presentación (mezclan presentación y contenido), y Tipo 3 o descriptivos/semánticos (describen la estructura y el significado del contenido sin indicar cómo presentarlo). XML pertenece al Tipo 3: sus etiquetas describen qué es el contenido, no cómo mostrarlo; la presentación se delega a XSLT o CSS.
+
+PREGUNTA: XSL-FOR son las siglas de:
+A: extensible stylesheet language formatting.
+B: extensible stylesheet language formatting objects reload.
+C: XML stylesheets language for transformation.
+D: XSL-FOR no existe.
+RESPUESTA: D
+EXPLICACION: XSL-FOR no existe como estándar. La familia XSL (eXtensible Stylesheet Language) consta de tres componentes reales: XSLT (XSL Transformations) para transformar documentos XML, XPath para navegar por la estructura XML, y XSL-FO (XSL Formatting Objects) para formatear documentos XML para su presentación impresa. XSL-FOR es una denominación inventada que no corresponde a ningún estándar del W3C.
+
+PREGUNTA: XSLT requiere la entrada de:
+A: Una hoja de estilo.
+B: Dos hojas de estilo.
+C: Una hoja de estilo y un documento XML.
+D: Dos documentos XML.
+RESPUESTA: C
+EXPLICACION: El procesador XSLT necesita exactamente dos entradas para funcionar: un documento XML de origen (que contiene los datos a transformar) y una hoja de estilo XSLT (que contiene las reglas de transformación, con extensión .xsl o .xslt). La combinación de ambos produce un documento de salida, que puede ser otro XML, HTML, texto plano u otros formatos. Sin ambas entradas el proceso de transformación no puede ejecutarse.
+

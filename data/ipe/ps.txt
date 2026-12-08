@@ -1,0 +1,320 @@
+PREGUNTA: ¿Cuál de las siguientes es una tendencia actual relativa a la comunicación interna?:
+A: Motor de digitalización.
+B: Employer Branding.
+C: Apps internas.
+D: Todas son correctas.
+RESPUESTA: D
+EXPLICACION: Las tres opciones son tendencias actuales en comunicación interna empresarial. El motor de digitalización impulsa la transformación digital de los procesos comunicativos. El Employer Branding gestiona la marca empleadora para atraer y retener talento. Las apps internas (como Slack, Teams o aplicaciones corporativas propias) facilitan la comunicación ágil entre equipos. Las tres coexisten como tendencias en la comunicación interna moderna.
+
+PREGUNTA: ¿Cuál de las siguientes no es una de las 5 fuerzas de Porter?:
+A: El flujo del proceso de compraventa.
+B: La amenaza de productos sustitutivos.
+C: El poder de negociación de los proveedores.
+D: Las barreras de entrada.
+RESPUESTA: A
+EXPLICACION: Las 5 fuerzas de Porter son: 1) Amenaza de nuevos competidores (barreras de entrada), 2) Poder de negociación de los proveedores, 3) Poder de negociación de los clientes, 4) Amenaza de productos o servicios sustitutivos, y 5) Rivalidad entre competidores existentes. El "flujo del proceso de compraventa" no es ninguna de las cinco fuerzas; es un concepto operativo de ventas ajeno al modelo de Porter.
+
+PREGUNTA: ¿Cuál de las siguientes no sería una estrategia del plan de marketing en función del producto?:
+A: Estrategia de penetración.
+B: Estrategia de desarrollo de producto.
+C: Estrategia de enraizamiento.
+D: Estrategia de diversificación.
+RESPUESTA: C
+EXPLICACION: La matriz de Ansoff clasifica las estrategias de crecimiento en función del producto y el mercado: penetración de mercado (producto actual, mercado actual), desarrollo de producto (producto nuevo, mercado actual), desarrollo de mercado (producto actual, mercado nuevo) y diversificación (producto nuevo, mercado nuevo). La "estrategia de enraizamiento" no existe en ninguna clasificación estándar de marketing; es un término inventado que no corresponde a ninguna estrategia reconocida.
+
+PREGUNTA: ¿Cuál es el objetivo principal del marketing relacional?:
+A: Incrementar las ventas a corto plazo.
+B: Mantener una relación significativa a largo plazo con el público objetivo.
+C: Realizar promociones y descuentos.
+D: Atraer nuevos clientes a través de la publicidad masiva.
+RESPUESTA: B
+EXPLICACION: El marketing relacional se centra en construir y mantener relaciones duraderas y de valor con los clientes a largo plazo, en lugar de buscar transacciones puntuales. Su objetivo es fidelizar al cliente mediante el conocimiento de sus necesidades, la personalización de la oferta y la creación de vínculos de confianza. Se opone al marketing transaccional, que busca la venta inmediata. El CRM (Customer Relationship Management) es la herramienta principal del marketing relacional.
+
+PREGUNTA: ¿Cuál es la definición más completa de marketing?:
+A: El proceso de ventas de bienes y servicios.
+B: El estudio de la competencia y el comportamiento del consumidor.
+C: La actividad de publicidad y análisis de mercado.
+D: La planificación y ejecución de la concepción del producto, fijación de precios, promoción y distribución de ideas, bienes y servicios para crear relaciones de intercambio que satisfagan objetivos individuales y organizacionales.
+RESPUESTA: D
+EXPLICACION: La definición oficial de la American Marketing Association (AMA) recoge que el marketing es la planificación y ejecución de la concepción del producto, fijación de precios, promoción y distribución de ideas, bienes y servicios para crear relaciones de intercambio que satisfagan objetivos individuales y organizacionales. Esta definición engloba las 4P (producto, precio, promoción y distribución) y va mucho más allá de las ventas o la publicidad por sí solas.
+
+PREGUNTA: ¿Cuál es la principal diferencia entre marketing estratégico y marketing operativo?:
+A: El marketing estratégico se centra en el corto plazo, mientras que el operativo se centra en el largo plazo.
+B: El marketing estratégico se ocupa de la implementación de acciones, mientras que el operativo se ocupa del análisis de necesidades del público objetivo.
+C: El marketing estratégico se ocupa de la publicidad, mientras que el marketing operativo se centra en las ventas.
+D: El marketing estratégico se centra en el análisis continuo y la identificación de necesidades del público objetivo, mientras que el marketing operativo se focaliza en la puesta en marcha de medidas para aprovechar oportunidades.
+RESPUESTA: D
+EXPLICACION: El marketing estratégico (largo plazo) analiza el entorno, identifica necesidades del mercado, segmenta y posiciona la marca, y establece objetivos. El marketing operativo (corto/medio plazo) implementa las acciones concretas del mix de marketing (las 4P) para alcanzar los objetivos fijados por el estratégico. Son complementarios: el estratégico piensa y el operativo actúa.
+
+PREGUNTA: ¿Cuál es la principal herramienta del marketing estratégico?:
+A: Análisis DAFO.
+B: Plan de marketing.
+C: Investigación de mercado.
+D: Estrategia de precios.
+RESPUESTA: B
+EXPLICACION: El plan de marketing es la herramienta principal del marketing estratégico: es el documento que recoge el análisis de situación (DAFO, PEST, competencia), define los objetivos, establece las estrategias y planifica las acciones tácticas con sus presupuestos y métricas. El análisis DAFO y la investigación de mercado son herramientas que se usan dentro del plan de marketing, pero el plan en sí es la herramienta integradora y rectora del marketing estratégico.
+
+PREGUNTA: ¿En qué se basa la decisión que se toma para cubrir necesidades?:
+A: En un impulso.
+B: En una comparativa.
+C: En una encuesta.
+D: En una imitación de lo que hace la sociedad.
+RESPUESTA: B
+EXPLICACION: Cuando una persona identifica una necesidad y evalúa opciones para cubrirla, la decisión de compra se basa en una comparativa: compara distintas alternativas (productos, precios, calidad, marca) antes de elegir. Este proceso de evaluación comparativa es la base del comportamiento del consumidor racional. Los impulsos existen pero no son la base del proceso de decisión; las encuestas son herramientas de investigación, no de decisión personal.
+
+PREGUNTA: ¿Qué análisis no forma parte del análisis de la situación en el plan de marketing?:
+A: Análisis de la demanda.
+B: Análisis de la competencia.
+C: Análisis del producto.
+D: Análisis interno de la empresa.
+RESPUESTA: C
+EXPLICACION: El análisis de la situación en un plan de marketing comprende: el análisis externo (demanda, competencia, entorno PEST, proveedores) y el análisis interno (recursos de la empresa, capacidades, resultados previos). El "análisis del producto" no es una categoría independiente dentro del análisis de situación; las características del producto forman parte del análisis interno de la empresa. Los análisis de demanda, competencia e interno sí son partes estándar del diagnóstico situacional.
+
+PREGUNTA: ¿Qué herramienta permite analizar las debilidades, amenazas, fortalezas y oportunidades de una empresa?:
+A: Análisis PEST.
+B: Análisis DAFO.
+C: Investigación de mercado.
+D: Matriz de crecimiento.
+RESPUESTA: B
+EXPLICACION: El análisis DAFO (o FODA/SWOT en inglés) es la herramienta que estructura el diagnóstico estratégico de una empresa en cuatro dimensiones: Debilidades y Fortalezas (factores internos, controlables) y Amenazas y Oportunidades (factores externos, del entorno). El análisis PEST analiza solo el macroentorno (Político, Económico, Social, Tecnológico). La matriz de crecimiento de Ansoff planifica estrategias producto-mercado. El DAFO integra ambos análisis.
+
+PREGUNTA: A las personas que, sin haber sido dotadas de autoridad, tienen la capacidad de influenciar sobre los demás por su carisma y personalidad, se les denomina:
+A: Líderes.
+B: Directores.
+C: Jefes.
+D: Mandos.
+RESPUESTA: A
+EXPLICACION: El liderazgo es la capacidad de influir en otros sin necesidad de autoridad formal. Un líder es seguido por convicción, no por obligación jerárquica. Los directores, jefes y mandos tienen autoridad formal conferida por la organización, pero no necesariamente son líderes. La diferencia clave es que el liderazgo se basa en la influencia personal (carisma, credibilidad, visión), mientras que la dirección se basa en la autoridad organizacional.
+
+PREGUNTA: Al responsable de recursos humanos se le presuponen varias habilidades, entre ellas:
+A: Tener motivación y ser capaz de trasmitirla al equipo.
+B: Comunicar efectivamente.
+C: Ser resolutivo y determinado en la toma de decisiones.
+D: Todas son correctas.
+RESPUESTA: D
+EXPLICACION: El responsable de RRHH necesita un perfil competencial amplio. La motivación y su transmisión son clave para mantener equipos comprometidos. La comunicación efectiva es imprescindible para gestionar personas, conflictos y cambios organizacionales. La capacidad de tomar decisiones con determinación es necesaria en procesos de selección, despido, promoción o resolución de conflictos. Las tres habilidades son igualmente importantes y complementarias en el rol de RRHH.
+
+PREGUNTA: Cuando hablamos de segmentación, la estrategia de expansión de mercado:
+A: Se centrará en más de un segmento, pero con un solo producto.
+B: Actuará en un solo segmento con un solo producto.
+C: Ofrecerá distintos productos a un solo segmento.
+D: Adaptará el producto a las particularidades de cada segmento.
+RESPUESTA: A
+EXPLICACION: Las estrategias de segmentación se clasifican según cuántos segmentos y productos se trabajan. La estrategia de expansión de mercado lleva el mismo producto a múltiples segmentos (más de uno), buscando ampliar la cobertura sin modificar el producto. La estrategia concentrada actúa en un segmento con un producto. La diferenciada ofrece productos distintos a segmentos distintos. La personalizada adapta el producto a cada segmento específico.
+
+PREGUNTA: Dentro de las teorías del liderazgo, la teoría del gran hombre afirma que:
+A: Los rasgos del líder son innatos y no se pueden adquirir ni con entrenamiento ni con experiencia.
+B: El comportamiento del líder depende de la percepción que tenga de la naturaleza de sus subordinados.
+C: Solo puede existir un líder en la organización, que ejercerá su mando con mano de hierro.
+D: El líder teje una malla gerencial para desarrollar sus funciones.
+RESPUESTA: A
+EXPLICACION: La teoría del gran hombre (siglo XIX, Thomas Carlyle) postula que los líderes nacen, no se hacen: sus cualidades de liderazgo son innatas, rasgos de personalidad con los que se nace y que no pueden adquirirse mediante formación ni experiencia. Esta teoría fue superada por las teorías conductuales (que sí creen en el desarrollo del liderazgo) y las situacionales. La opción B corresponde a la Teoría X/Y de McGregor y la D a la rejilla gerencial de Blake y Mouton.
+
+PREGUNTA: Documento formal que incorpora una orden de pago, por la que una persona ordena pagar una determinada cantidad de dinero al poseedor de esta a su vencimiento:
+A: Cheque.
+B: Letra de cambio.
+C: Recibo normalizado.
+D: Transferencia bancaria.
+RESPUESTA: B
+EXPLICACION: La letra de cambio es un título valor que contiene una orden incondicional de pago: el librador ordena al librado que pague una cantidad determinada al tenedor (poseedor) en la fecha de vencimiento. Se diferencia del cheque en que este es pagadero a la vista (inmediatamente), mientras que la letra tiene un vencimiento futuro. Es un instrumento de crédito comercial ampliamente usado en transacciones entre empresas.
+
+PREGUNTA: El Estado puede conseguir los ingresos públicos de:
+A: Las donaciones y la deuda pública.
+B: La extracción o expropiación.
+C: Los ingresos contractuales.
+D: Todas son correctas.
+RESPUESTA: D
+EXPLICACION: El Estado obtiene ingresos públicos por múltiples vías: ingresos tributarios (impuestos, tasas, contribuciones), ingresos patrimoniales (rendimientos de bienes del Estado), ingresos contractuales (precio de servicios prestados), deuda pública (emisión de bonos y obligaciones), donaciones y transferencias, y en casos excepcionales, expropiaciones forzosas con indemnización. Las tres opciones presentadas son fuentes reales de ingresos públicos, por lo que todas son correctas.
+
+PREGUNTA: El estilo de liderazgo en el que el líder interviene solo cuando lo cree conveniente, dejando máxima libertad a sus empleados y controlando lo mínimo imprescindible, se denomina:
+A: Liderazgo laissez faire.
+B: Liderazgo democrático.
+C: Liderazgo paternalista.
+D: Liderazgo visionario.
+RESPUESTA: A
+EXPLICACION: El liderazgo laissez faire (del francés "dejar hacer") es el estilo más permisivo: el líder delega totalmente en su equipo, interviene mínimamente y deja que los empleados tomen sus propias decisiones. Es eficaz con equipos muy cualificados y autónomos, pero puede generar falta de dirección en equipos menos experimentados. El democrático consulta al equipo, el paternalista cuida y protege a los empleados, y el visionario marca una dirección clara hacia una meta.
+
+PREGUNTA: El estilo de liderazgo en el que el líder tiene claro dónde quiere ir e intenta que el equipo visualice su meta y la comparta, se denomina:
+A: Liderazgo laissez faire.
+B: Liderazgo democrático.
+C: Liderazgo paternalista.
+D: Liderazgo visionario.
+RESPUESTA: D
+EXPLICACION: El liderazgo visionario se caracteriza porque el líder tiene una visión clara del futuro hacia el que quiere dirigir a la organización y es capaz de comunicarla de forma inspiradora para que el equipo la comprenda, la comparta y se comprometa con ella. Es uno de los estilos más valorados en contextos de cambio organizacional o innovación. Se diferencia del democrático (que decide por consenso) y del paternalista (que prioriza el bienestar del equipo).
+
+PREGUNTA: El factor que impulsa a las personas a iniciar, mantener o terminar una actividad, un comportamiento o una actitud se denomina:
+A: Motivación.
+B: Pirámide de necesidades.
+C: Autoestima.
+D: Higiénico.
+RESPUESTA: A
+EXPLICACION: La motivación es el proceso psicológico que activa, orienta y mantiene el comportamiento de las personas hacia el logro de un objetivo o la satisfacción de una necesidad. Puede ser intrínseca (surge del interior, por satisfacción personal) o extrínseca (provocada por factores externos como el salario o el reconocimiento). La pirámide de Maslow es un modelo de necesidades, no la motivación en sí. Los factores higiénicos son elementos de la teoría de Herzberg.
+
+PREGUNTA: El impuesto que se encarga de gravar el consumo es:
+A: El IVA.
+B: El IRPF.
+C: El Impuesto sobre Sociedades.
+D: La declaración censal.
+RESPUESTA: A
+EXPLICACION: El IVA (Impuesto sobre el Valor Añadido) es un impuesto indirecto que grava el consumo de bienes y servicios en cada fase de la cadena productiva y comercial. Lo paga el consumidor final en el precio de cada compra. El IRPF grava la renta de las personas físicas (trabajo, capital, actividades económicas). El Impuesto sobre Sociedades grava el beneficio de las empresas. La declaración censal no es un impuesto, sino un trámite de alta ante la Agencia Tributaria.
+
+PREGUNTA: El Impuesto sobre Sociedades:
+A: Tiene carácter indirecto.
+B: Grava la ganancia de rentas por parte de personas físicas y entidades públicas.
+C: Es de naturaleza personal porque tiene en cuenta determinadas circunstancias particulares de cada contribuyente.
+D: Ninguna es correcta.
+RESPUESTA: C
+EXPLICACION: El Impuesto sobre Sociedades (IS) es un tributo directo (no indirecto) que grava la renta obtenida por personas jurídicas (sociedades y entidades), no por personas físicas (eso es el IRPF). Es de naturaleza personal porque, aunque recae sobre entidades, tiene en cuenta circunstancias específicas del contribuyente, como su residencia fiscal, el tipo de actividad o su tamaño. El tipo general es del 25%, aunque existen tipos reducidos para pymes y entidades sin ánimo de lucro.
+
+PREGUNTA: El presupuesto familiar se compone de:
+A: Gastos fijos.
+B: Gastos corrientes.
+C: Gastos ocasionales.
+D: Todas son correctas.
+RESPUESTA: D
+EXPLICACION: El presupuesto familiar clasifica los gastos en tres categorías: gastos fijos (se repiten con la misma cantidad cada mes: alquiler, hipoteca, seguros), gastos corrientes o variables (necesarios pero con importe variable: alimentación, suministros, transporte) y gastos ocasionales (esporádicos o imprevistos: reparaciones, vacaciones, médicos). Un presupuesto familiar completo debe contemplar las tres categorías para planificar correctamente los ingresos y gastos del hogar.
+
+PREGUNTA: Engloba todas las tareas dirigidas a la obtención y transformación de los recursos que permiten desarrollar la actividad de la empresa y aprovechar las oportunidades de mercado, delimitando el plan de actuación que llevará a la generación de beneficios económicos:
+A: Ciclo de explotación.
+B: Sistema de mercado.
+C: Aprovisionamiento.
+D: Marketing relacional.
+RESPUESTA: A
+EXPLICACION: El ciclo de explotación es el proceso completo que sigue una empresa desde que adquiere las materias primas o recursos hasta que cobra por los productos o servicios vendidos. Comprende todas las fases: aprovisionamiento, producción, almacenamiento, venta y cobro. Su duración define el período medio de maduración de la empresa. El ciclo de explotación es el núcleo de la actividad empresarial y la fuente principal de generación de beneficios ordinarios.
+
+PREGUNTA: Entre los objetivos del análisis de los puestos de trabajo se encuentra:
+A: Ayudar al reclutamiento y selección de personal.
+B: Detectar necesidades de formación.
+C: Prever los costes salariales.
+D: Todas son correctas.
+RESPUESTA: D
+EXPLICACION: El análisis de puestos de trabajo (APT) es una herramienta fundamental de RRHH que persigue múltiples objetivos: facilita el reclutamiento al definir el perfil necesario, permite detectar brechas de competencias para diseñar planes de formación, y proporciona la base para la valoración de puestos y la previsión de costes salariales. Además sirve para la evaluación del desempeño, la planificación de carreras y la organización del trabajo. Las tres opciones son objetivos reales del APT.
+
+PREGUNTA: Es una modificación de la jerarquía de Maslow que clasifica las necesidades básicas en tres subgrupos (existencia, relación y crecimiento):
+A: Teoría de McGregor.
+B: Pirámide de las tres esquinas.
+C: Teoría ERG.
+D: Jerarquía de Adams.
+RESPUESTA: C
+EXPLICACION: La Teoría ERG de Clayton Alderfer (1969) es una reformulación de la pirámide de Maslow que agrupa las necesidades en tres niveles: Existencia (E: fisiológicas y de seguridad), Relación (R: sociales y de estima), y Crecimiento (G de Growth: autorrealización). A diferencia de Maslow, Alderfer no establece una jerarquía estricta y permite que varias necesidades estén activas simultáneamente. La Teoría X/Y es de McGregor y la Teoría de la equidad es de Adams.
+
+PREGUNTA: La Agencia Tributaria:
+A: Es una entidad de derecho público adscrita al Ministerio de Hacienda.
+B: Se misión es aplicar el sistema tributario y hacer cumplir el artículo 31 de la Constitución.
+C: Se creó en 1992.
+D: Todas son correctas.
+RESPUESTA: D
+EXPLICACION: La Agencia Estatal de Administración Tributaria (AEAT) fue creada en 1992 como entidad de derecho público con personalidad jurídica propia, adscrita al Ministerio de Hacienda. Su misión es aplicar el sistema tributario estatal y aduanero y hacer efectivo el deber de contribuir establecido en el artículo 31 de la Constitución Española ("Todos contribuirán al sostenimiento de los gastos públicos..."). Las tres afirmaciones son correctas simultáneamente.
+
+PREGUNTA: La demanda dependerá, entre otros, de:
+A: El comportamiento del consumidor.
+B: El precio del producto.
+C: La renta disponible y su distribución.
+D: Todas son correctas.
+RESPUESTA: D
+EXPLICACION: La demanda de un producto está determinada por múltiples factores: el precio del propio bien (relación inversa: a mayor precio, menor demanda), la renta disponible de los consumidores (a mayor renta, mayor capacidad de compra), el comportamiento y preferencias del consumidor (gustos, tendencias, cultura), los precios de bienes sustitutivos y complementarios, y las expectativas futuras. Los tres factores mencionados son determinantes reconocidos de la función de demanda.
+
+PREGUNTA: La organización formal:
+A: Es aquella donde la estructura organizativa la definen los directivos y se refleja en un organigrama con los puestos de trabajo, relaciones jerárquicas y funciones.
+B: Es aquella donde la estructura organizativa está conformada según las relaciones personales que surgen de forma natural entre los trabajadores.
+C: Es aquella que procura que su estructura esté en todo momento provista de personal, en sentido tanto cuantitativo como cualitativo.
+D: Es aquella que impulsa la transformación digital implicando a todos los integrantes en el uso de la tecnología para fomentar un ecosistema abierto y digitalizado.
+RESPUESTA: A
+EXPLICACION: La organización formal es la estructura oficialmente diseñada y establecida por la dirección de la empresa, que se representa mediante el organigrama. Define los puestos de trabajo, las relaciones de autoridad y dependencia jerárquica, las responsabilidades y los canales de comunicación oficiales. Se opone a la organización informal, que surge espontáneamente de las relaciones personales entre trabajadores, al margen del diseño oficial.
+
+PREGUNTA: La organización informal:
+A: Es aquella donde la estructura organizativa la define la dirección y se refleja en un organigrama con los puestos de trabajo, relaciones jerárquicas y funciones.
+B: Es aquella donde la estructura organizativa está conformada según las relaciones personales que surgen de forma natural entre los trabajadores.
+C: Es aquella que procura que su estructura esté en todo momento provista de personal, en sentido tanto cuantitativo como cualitativo.
+D: Es aquella que impulsa la transformación digital implicando a todos los integrantes en el uso de la tecnología para fomentar un ecosistema abierto y digitalizado.
+RESPUESTA: B
+EXPLICACION: La organización informal emerge de forma espontánea a partir de las relaciones personales, sociales y afectivas que se crean naturalmente entre los trabajadores, independientemente de la jerarquía oficial. No está diseñada ni controlada por la dirección; surge de afinidades, amistades, intereses comunes y la convivencia cotidiana. Puede ser muy influyente en la cultura organizacional y en el flujo real de información, coexistiendo con la estructura formal.
+
+PREGUNTA: La planificación para establecer el personal de una organización se realiza en dos direcciones:
+A: Expansión laboral y fusión de centros.
+B: Aumento de personal y reducción de personal.
+C: Renovación de puestos y reciclaje de puestos actuales.
+D: Ninguna empresa realiza ya planificaciones de los recursos humanos.
+RESPUESTA: B
+EXPLICACION: La planificación de plantillas en RRHH se aborda en dos sentidos opuestos según las necesidades de la organización: aumento de personal (cuando la empresa crece, abre nuevas líneas de negocio o necesita nuevas competencias — mediante selección externa o promoción interna) y reducción de personal (cuando hay sobredimensionamiento, restructuraciones o cambios tecnológicos — mediante EREs, jubilaciones anticipadas o no renovación de contratos).
+
+PREGUNTA: La T.A.E. (Tasa Anual Equivalente) es la suma de:
+A: Comisión de apertura, comisión de estudio y comisión por cancelación.
+B: Interés nominal, comisiones y gastos.
+C: Amortización fija, amortización permanente e impuestos.
+D: Préstamos, créditos y sus correspondientes tipos de interés.
+RESPUESTA: B
+EXPLICACION: La TAE (Tasa Anual Equivalente) es el indicador que refleja el coste real efectivo de un producto financiero de crédito o el rendimiento real de un producto de ahorro. Incluye el tipo de interés nominal (TIN), las comisiones (apertura, estudio, mantenimiento) y los gastos asociados a la operación, todo ello referido a un año. Es el dato más completo para comparar productos financieros, ya que el TIN por sí solo no incluye comisiones ni gastos.
+
+PREGUNTA: Las normas internas que son establecidas por la dirección para determinar objetivos y prácticas de comunicación comunes para toda la empresa son lo que se denomina:
+A: Planificación de RRHH.
+B: Política de comunicación.
+C: Comunicación vertical.
+D: Flujo comunicativo.
+RESPUESTA: B
+EXPLICACION: La política de comunicación es el conjunto de normas, directrices y procedimientos que la dirección establece para regular cómo, cuándo y por qué canales se comunica la empresa, tanto internamente (entre departamentos y empleados) como externamente (con clientes, proveedores y stakeholders). Define objetivos comunicativos, mensajes clave, portavoces autorizados y protocolos. No debe confundirse con la comunicación vertical (dirección del flujo) ni con el flujo comunicativo (recorrido del mensaje).
+
+PREGUNTA: Las prestaciones pecuniarias exigidas por una Administración pública, como consecuencia de la realización del supuesto de hecho al que la ley vincula el deber de contribuir, se denominan:
+A: Tesorerías.
+B: Recibos.
+C: Tributos.
+D: Letras de cambio.
+RESPUESTA: C
+EXPLICACION: Los tributos son las prestaciones económicas (en dinero) que los ciudadanos y empresas están obligados a pagar a la Administración pública cuando realizan el hecho imponible definido por la ley. Se clasifican en impuestos (sin contraprestación directa, como el IRPF o IVA), tasas (por uso de un servicio público, como tasas universitarias) y contribuciones especiales (por obras que benefician al contribuyente). Son la principal fuente de ingresos del Estado.
+
+PREGUNTA: Los grupos profesionales se definen por:
+A: Las características del trabajador.
+B: La titulación del trabajador.
+C: Las aptitudes del trabajador.
+D: Todas son correctas.
+RESPUESTA: D
+EXPLICACION: Según el Estatuto de los Trabajadores español, los grupos profesionales se definen atendiendo a criterios conjuntos de aptitudes profesionales (habilidades y competencias), titulaciones (formación académica o profesional acreditada) y características del puesto de trabajo y del trabajador. La clasificación profesional mediante grupos permite determinar el salario, las funciones y las condiciones laborales aplicables a cada trabajador dentro del convenio colectivo correspondiente.
+
+PREGUNTA: Los indicadores más habituales en el balance social son:
+A: Las variables, los tipos y las consecuencias.
+B: La eficiencia, la eficacia y el impacto.
+C: Inputs, outputs e insiders.
+D: Locales, regionales, nacionales e internacionales.
+RESPUESTA: B
+EXPLICACION: El balance social es el documento que las organizaciones usan para medir y comunicar su responsabilidad social corporativa (RSC). Los tres indicadores clave que se evalúan son: eficiencia (relación entre recursos utilizados y resultados obtenidos), eficacia (grado de consecución de los objetivos sociales marcados) e impacto (efecto real y duradero producido en la sociedad o en los grupos de interés). Estos tres indicadores permiten valorar el desempeño social de la organización de forma integral.
+
+PREGUNTA: Los préstamos personales:
+A: Suelen tener un plazo máximo de amortización de hasta 15 años.
+B: Sus intereses siempre son inferiores a los de los créditos hipotecarios.
+C: Se conocen normalmente como préstamos al consumo.
+D: Todas son correctas.
+RESPUESTA: C
+EXPLICACION: Los préstamos personales se denominan habitualmente préstamos al consumo porque financian gastos personales o familiares (vehículo, reformas, electrodomésticos, vacaciones) sin garantía hipotecaria. Su plazo de amortización suele ser inferior al de los hipotecarios (generalmente hasta 8-10 años, no 15). Sus tipos de interés suelen ser más altos que los hipotecarios (no más bajos), ya que al no contar con garantía real el riesgo para el prestamista es mayor.
+
+PREGUNTA: Los recursos humanos se conciben desde tres enfoques:
+A: Político-legal, socioeconómico y laboral.
+B: Personal, empresarial y social.
+C: Administrativo-legal, contable-costes y de gestión.
+D: Actitudinal, competencial y aptitudinal.
+RESPUESTA: C
+EXPLICACION: La gestión de los recursos humanos se aborda desde tres enfoques complementarios: el enfoque administrativo-legal (cumplimiento de la normativa laboral, contratos, nóminas, Seguridad Social), el enfoque contable-costes (los RRHH como coste empresarial que hay que optimizar: salarios, formación, selección) y el enfoque de gestión (los RRHH como factor estratégico: desarrollo del talento, cultura organizacional, liderazgo). Los tres enfoques conviven en cualquier departamento de RRHH moderno.
+
+PREGUNTA: Para la planificación de los recursos humanos:
+A: Es necesario plantear constantes aumentos de personal.
+B: Se marcan objetivos logísticos y estratégicos.
+C: Las desviaciones tienen siempre motivos extraordinarios.
+D: Todas son correctas.
+RESPUESTA: B
+EXPLICACION: La planificación de RRHH establece objetivos logísticos (asegurar que la empresa dispone del personal necesario en cantidad y calidad en el momento oportuno) y objetivos estratégicos (alinear la gestión del capital humano con la estrategia a largo plazo de la organización). No implica necesariamente aumentos de personal (puede incluir reducción o reconversión) y las desviaciones respecto al plan pueden tener causas ordinarias, no solo extraordinarias.
+
+PREGUNTA: Para poder elaborar un presupuesto familiar lo más fiel posible a la realidad, el primer paso es:
+A: Identificar gastos e ingresos.
+B: Contactar con un asesor fiscal.
+C: Establecer el ahorro con un ingreso fijo.
+D: Descargar el programa Excel.
+RESPUESTA: A
+EXPLICACION: El primer paso para elaborar un presupuesto familiar es identificar y registrar todos los ingresos (salarios, rentas, pensiones) y todos los gastos (fijos, variables y ocasionales) del hogar. Sin este inventario previo es imposible conocer la situación financiera real de partida. Solo después de identificar ingresos y gastos se puede analizar el saldo, detectar desajustes, establecer objetivos de ahorro y planificar. No es necesario un asesor fiscal ni una herramienta específica para empezar.
+
+PREGUNTA: Renunciar a consumir hoy para consumir más en el futuro, ¿a qué concepto hace referencia?:
+A: Consumo.
+B: Financiación.
+C: Planificación.
+D: Ahorro.
+RESPUESTA: D
+EXPLICACION: El ahorro es, por definición, la parte de la renta que no se destina al consumo presente, con el fin de disponer de mayor capacidad de consumo en el futuro o de hacer frente a imprevistos. Esta renuncia al consumo inmediato a cambio de consumo futuro es exactamente la definición económica del ahorro. Se diferencia de la financiación (obtener recursos prestados) y de la planificación (el proceso de organizar los recursos), aunque el ahorro es la base de una buena planificación financiera personal.
+
