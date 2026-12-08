@@ -14,14 +14,6 @@ D: Documentos que incluyen automáticamente elementos multimedia como imágenes 
 RESPUESTA: C
 EXPLICACION: El texto plano (plain text) contiene únicamente caracteres legibles sin ningún tipo de formato, estilo, metadatos ni marcado adicional. Es la base sobre la que se construyen los lenguajes de marcas: un fichero XML o HTML es texto plano al que se añaden etiquetas que le dan estructura y significado.
 
-PREGUNTA: El tipo de lenguaje de marca que se usa para describir datos de manera estructurada y semántica en documentos y aplicaciones web es:
-A: Tipo 1 o de procedimiento.
-B: Tipo 2 o de presentación.
-C: Tipo 3 o descriptivos o semánticos.
-D: En todos los anteriores.
-RESPUESTA: C
-EXPLICACION: Los lenguajes de marcas de Tipo 3 o descriptivos/semánticos describen el significado y la estructura del contenido, no su apariencia ni los procedimientos para procesarlo. XML y HTML son los ejemplos más representativos: definen qué es cada elemento (un título, un párrafo, un dato) sin determinar cómo debe mostrarse visualmente.
-
 PREGUNTA: La década en la que se empezaron a utilizar los lenguajes de marcado es:
 A: 1950.
 B: 1960.
